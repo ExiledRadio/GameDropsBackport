@@ -42,7 +42,7 @@ import java.util.Random;
  *   <li>{@code facing} as the mushroom's; {@code stage} 0 to 2. A random tick grows it a stage about one time in four,
  *       bone meal at once; from its last stage it becomes the small shelf mushroom, with the same facing, once its
  *       support would hold that mushroom (a full face, or a whole-log Dynamic Trees branch), and waits until then.</li>
- *   <li>Held by a full face behind it or a Dynamic Trees branch of radius 6 or more (its model reaches 2 pixels into
+ *   <li>Held by a full face behind it or a Dynamic Trees branch of radius 4 or more (its model reaches 4 pixels into
  *       the block behind, so it meets a branch that thick); it pops off without it.</li>
  *   <li>Breaking it drops nothing, silk touch included: it is not yet a mushroom. Picking it gives the mushroom.</li>
  *   <li>Too small to bounce anything; its outline and collision are its own small boxes.</li>
@@ -51,8 +51,8 @@ import java.util.Random;
 public class BlockShelfMushroomSprout extends Block implements IGrowable {
 
     public static final PropertyInteger STAGE = PropertyInteger.create("stage", 0, 2);
-    /** The thinnest Dynamic Trees branch a sprout stands against without floating (its model reaches 2 pixels back). */
-    public static final int MIN_BRANCH_RADIUS = 6;
+    /** The thinnest Dynamic Trees branch a sprout stands against without floating (its model reaches 4 pixels back). */
+    public static final int MIN_BRANCH_RADIUS = 4;
     /** One random tick in this many grows it a stage. */
     public static final int GROWTH_CHANCE = 4;
 
@@ -62,7 +62,7 @@ public class BlockShelfMushroomSprout extends Block implements IGrowable {
 
     static {
         // North-facing, in pixels (x0, y0, z0, x1, y1): out from the support at z 16, as the models are (which reach
-        // 2 pixels on into the support).
+        // 4 pixels on into the support).
         double[][] stages = {{6.5, 8.5, 13, 9.5, 9.5}, {5, 8, 12, 11, 10.5}, {4, 8, 10.5, 12, 11}};
         for (int i = 0; i < 3; i++) {
             AxisAlignedBB north = new AxisAlignedBB(stages[i][0] / 16, stages[i][1] / 16, stages[i][2] / 16, stages[i][3] / 16,

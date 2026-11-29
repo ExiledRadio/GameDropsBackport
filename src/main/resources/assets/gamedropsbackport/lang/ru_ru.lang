@@ -5,6 +5,7 @@
 config.gamedropsbackport.babies.tooltip=Золотой одуванчик, новые детёныши, рецепты бирок и звуковые варианты взрослых животных.
 config.gamedropsbackport.babies.enabled.tooltip=При выключенной настройке ничего не регистрируется, а мир, в котором они есть, их теряет.
 config.gamedropsbackport.babies.babyModels.tooltip=Модели и текстуры детёнышей из 26.1 для детёнышей 1.12.2 и других бэкпортов (верблюды, нюхачи и броненосцы из Trails & Tales). Если выключено, детёныши — уменьшенные взрослые.
+config.gamedropsbackport.babies.adultRabbit.tooltip=Взрослый кролик из 26.1: модель, текстуры и анимации — прыжок и отдыхающий кролик, который садится и оглядывается. Если выключено, взрослые кролики как в 1.12.2.
 config.gamedropsbackport.sulfur.tooltip=Блоки серы и киновари, активная сера, серные шипы и пластинка Bounce.
 config.gamedropsbackport.sulfur.enabled.tooltip=При выключенной настройке ничего не регистрируется, а мир, в котором они есть, их теряет.
 config.gamedropsbackport.sulfurCube.tooltip=Серный куб.
@@ -257,6 +258,7 @@ subtitles.gamedropsbackport.entity.cushion.place=Подушка размещен
 subtitles.gamedropsbackport.entity.cushion.sit=На подушку сели
 # --- babies ---
 config.gamedropsbackport.babies.babyModels=Модели детёнышей
+config.gamedropsbackport.babies.adultRabbit=Взрослый кролик
 tile.gamedropsbackport.golden_dandelion.name=Золотой одуванчик
 tile.gamedropsbackport.potted_golden_dandelion.name=Золотой одуванчик в горшке
 subtitles.gamedropsbackport.block.note_block.note=Звучание нотного блока

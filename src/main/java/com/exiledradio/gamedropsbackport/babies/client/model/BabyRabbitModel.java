@@ -1,37 +1,10 @@
 package com.exiledradio.gamedropsbackport.babies.client.model;
 
-import net.minecraft.entity.passive.EntityRabbit;
-
-import java.util.Map;
-import java.util.Random;
-import java.util.WeakHashMap;
-
-/**
- * 26.3's {@code BabyRabbitModel} with {@code RabbitModel.setupAnim}: the keyframed hop and idle head tilt. 1.12's
- * rabbit has no animation states, so {@code Rabbit.setupAnimationStates} runs here, once per entity tick seen.
- */
-public final class BabyRabbitModel extends BabyModel<EntityRabbit> {
-
-    private static final Random RANDOM = new Random();
-
-    private final ModelPart head;
-    private final KeyframeAnimation hopAnimation;
-    private final KeyframeAnimation idleHeadTiltAnimation;
-    private final Map<EntityRabbit, States> states = new WeakHashMap<EntityRabbit, States>();
-
-    /** A rabbit's client animation state ({@code Rabbit}'s fields). */
-    private static final class States {
-        final AnimationState hop = new AnimationState();
-        final AnimationState idleHeadTilt = new AnimationState();
-        int idleAnimationTimeout;
-        int lastTick = Integer.MIN_VALUE;
-    }
+/** 26.3's {@code BabyRabbitModel}: {@link RabbitModel} with the baby's mesh and animations. */
+public final class BabyRabbitModel extends RabbitModel {
 
     public BabyRabbitModel() {
-        super(createBodyLayer());
-        head = root.getChild("body").getChild("head");
-        hopAnimation = BabyRabbitAnimation.HOP.bake(root);
-        idleHeadTiltAnimation = BabyRabbitAnimation.IDLE_HEAD_TILT.bake(root);
+        super(createBodyLayer(), BabyRabbitAnimation.HOP, BabyRabbitAnimation.IDLE_HEAD_TILT);
     }
 
     static LayerDefinition createBodyLayer() {
@@ -70,47 +43,5 @@ public final class BabyRabbitModel extends BabyModel<EntityRabbit> {
         rightBackLeg.addOrReplaceChild("right_haunch", CubeListBuilder.create().texOffs(0, 17).addBox(-2.0F, -0.5F, 0.0F, 2.0F, 1.0F, 3.0F),
                 PartPose.offsetAndRotation(0.5F, 0.0F, -0.9F, 0.0F, 0.7854F, 0.0F));
         return LayerDefinition.create(mesh, 32, 32);
-    }
-
-    @Override
-    protected void setupAnim(EntityRabbit e, float pos, float speed, float ageInTicks, float yRot, float xRot) {
-        States s = tick(e);
-        if (!s.idleHeadTilt.isStarted()) {
-            head.yRot = yRot * RAD;
-            head.xRot = xRot * RAD;
-        }
-        hopAnimation.apply(s.hop, ageInTicks);
-        idleHeadTiltAnimation.apply(s.idleHeadTilt, ageInTicks);
-    }
-
-    /** {@code Rabbit.setupAnimationStates}, from the client's {@code baseTick}. */
-    private States tick(EntityRabbit e) {
-        States s = states.get(e);
-        if (s == null) {
-            s = new States();
-            states.put(e, s);
-        }
-        int now = e.ticksExisted;
-        if (s.lastTick == now) {
-            return s;
-        }
-        int elapsed = s.lastTick == Integer.MIN_VALUE ? 1 : Math.max(1, now - s.lastTick);
-        s.lastTick = now;
-        boolean jumping = e.getJumpCompletion(0.0F) > 0.0F;
-        if (s.idleAnimationTimeout <= 0 && !e.getLeashed() && !e.isAIDisabled()) {
-            s.idleAnimationTimeout = RANDOM.nextInt(40) + 180;
-            s.idleHeadTilt.start(now);
-        } else if (jumping) {
-            s.hop.startIfStopped(now);
-            s.idleHeadTilt.stop();
-        } else {
-            s.idleAnimationTimeout -= elapsed;
-            s.hop.stop();
-        }
-        if (e.getLeashed()) {
-            // Rabbit.setLeashData stops the tilt.
-            s.idleHeadTilt.stop();
-        }
-        return s;
     }
 }

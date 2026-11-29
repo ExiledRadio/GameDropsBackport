@@ -5,6 +5,7 @@
 config.gamedropsbackport.babies.tooltip=O dente-de-leão dourado, os novos filhotes, receitas de etiquetas e as variantes de som dos adultos.
 config.gamedropsbackport.babies.enabled.tooltip=Desativado, nada é registrado, e um mundo que já os tem os perde.
 config.gamedropsbackport.babies.babyModels.tooltip=Os modelos e texturas de filhotes da 26.1 para os filhotes da 1.12.2 e os dos outros backports (camelos, farejadores e tatus de Trails & Tales). Desativado, os filhotes são adultos encolhidos.
+config.gamedropsbackport.babies.adultRabbit.tooltip=O coelho adulto da 26.1: modelo, texturas e animações, o pulo e um coelho em repouso que se levanta para olhar ao redor. Desativado, os coelhos adultos são os da 1.12.2.
 config.gamedropsbackport.sulfur.tooltip=Blocos de enxofre e cinábrio, enxofre potente, espeleotemas de enxofre e o disco Bounce.
 config.gamedropsbackport.sulfur.enabled.tooltip=Desativado, nada é registrado, e um mundo que já os tem os perde.
 config.gamedropsbackport.sulfurCube.tooltip=O cubo de enxofre.
@@ -257,6 +258,7 @@ subtitles.gamedropsbackport.entity.cushion.place=Almofada colocada
 subtitles.gamedropsbackport.entity.cushion.sit=Almofada ocupada
 # --- babies ---
 config.gamedropsbackport.babies.babyModels=Modelos de filhotes
+config.gamedropsbackport.babies.adultRabbit=Coelho adulto
 tile.gamedropsbackport.golden_dandelion.name=Dente-de-Leão Dourado
 tile.gamedropsbackport.potted_golden_dandelion.name=Dente-de-Leão Dourado Envasado
 subtitles.gamedropsbackport.block.note_block.note=Bloco Musical toca

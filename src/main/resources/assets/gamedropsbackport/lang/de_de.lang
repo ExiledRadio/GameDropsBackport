@@ -5,6 +5,7 @@
 config.gamedropsbackport.babies.tooltip=Der goldene Löwenzahn, die neuen Jungtiere, Rezepte für Namensschilder und die Geräuschvarianten ausgewachsener Tiere.
 config.gamedropsbackport.babies.enabled.tooltip=Ausgeschaltet wird nichts registriert, und eine Welt, die sie enthält, verliert sie.
 config.gamedropsbackport.babies.babyModels.tooltip=Die Jungtiermodelle und -texturen aus 26.1 für die Jungtiere von 1.12.2 und die der anderen Backports (Kamele, Schnüfflerjunge und Gürteltiere von Trails & Tales). Ausgeschaltet sind Jungtiere verkleinerte ausgewachsene Tiere.
+config.gamedropsbackport.babies.adultRabbit.tooltip=Das ausgewachsene Kaninchen aus 26.1: Modell, Texturen und Animationen, der Hoppelsprung und ein ruhendes Kaninchen, das sich aufrichtet und umschaut. Ausgeschaltet sind ausgewachsene Kaninchen die von 1.12.2.
 config.gamedropsbackport.sulfur.tooltip=Schwefel- und Zinnoberblöcke, reaktiver Schwefel, Schwefelspitzen und die Schallplatte Bounce.
 config.gamedropsbackport.sulfur.enabled.tooltip=Ausgeschaltet wird nichts registriert, und eine Welt, die sie enthält, verliert sie.
 config.gamedropsbackport.sulfurCube.tooltip=Der Schwefelwürfel.
@@ -257,6 +258,7 @@ subtitles.gamedropsbackport.entity.cushion.place=Kissen platziert
 subtitles.gamedropsbackport.entity.cushion.sit=Setzt sich auf Kissen
 # --- babies ---
 config.gamedropsbackport.babies.babyModels=Jungtiermodelle
+config.gamedropsbackport.babies.adultRabbit=Ausgewachsenes Kaninchen
 tile.gamedropsbackport.golden_dandelion.name=Goldener Löwenzahn
 tile.gamedropsbackport.potted_golden_dandelion.name=Eingetopfter goldener Löwenzahn
 subtitles.gamedropsbackport.block.note_block.note=Notenblock spielt

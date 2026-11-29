@@ -5,6 +5,7 @@
 config.gamedropsbackport.babies.tooltip=El diente de león dorado, las nuevas crías, recetas de etiquetas y las variantes de sonido de los adultos.
 config.gamedropsbackport.babies.enabled.tooltip=Si está desactivado, no se registra nada y un mundo que ya los tenga los pierde.
 config.gamedropsbackport.babies.babyModels.tooltip=Los modelos y texturas de crías de la 26.1 para las crías de la 1.12.2 y las de los demás backports (camellos, rastreadores y armadillos de Trails & Tales). Desactivado, las crías son adultos encogidos.
+config.gamedropsbackport.babies.adultRabbit.tooltip=El conejo adulto de la 26.1: su modelo, texturas y animaciones, el salto y un conejo en reposo que se incorpora para mirar a su alrededor. Desactivado, los conejos adultos son los de la 1.12.2.
 config.gamedropsbackport.sulfur.tooltip=Bloques de azufre y cinabrio, azufre potente, azufre puntiagudo y el disco Bounce.
 config.gamedropsbackport.sulfur.enabled.tooltip=Si está desactivado, no se registra nada y un mundo que ya los tenga los pierde.
 config.gamedropsbackport.sulfurCube.tooltip=El cubo de azufre.
@@ -257,6 +258,7 @@ subtitles.gamedropsbackport.entity.cushion.place=Cojín colocado
 subtitles.gamedropsbackport.entity.cushion.sit=Se sienta sobre un cojín
 # --- babies ---
 config.gamedropsbackport.babies.babyModels=Modelos de crías
+config.gamedropsbackport.babies.adultRabbit=Conejo adulto
 tile.gamedropsbackport.golden_dandelion.name=Diente de león dorado
 tile.gamedropsbackport.potted_golden_dandelion.name=Maceta con diente de león dorado
 subtitles.gamedropsbackport.block.note_block.note=Bloque musical suena

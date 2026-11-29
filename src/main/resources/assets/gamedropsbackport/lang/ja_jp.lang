@@ -5,6 +5,7 @@
 config.gamedropsbackport.babies.tooltip=金のタンポポ、新しい子どもの姿、名札のレシピ、大人の鳴き声のバリエーション。
 config.gamedropsbackport.babies.enabled.tooltip=オフにすると何も登録されず、これらがあるワールドからは失われます。
 config.gamedropsbackport.babies.babyModels.tooltip=1.12.2の子供と、ほかのバックポートの子供（Trails & Talesのラクダ、スニッファー、アルマジロ）に26.1の子供のモデルとテクスチャを使います。オフにすると、子供は大人を縮めた姿になります。
+config.gamedropsbackport.babies.adultRabbit.tooltip=26.1の大人のウサギ：モデル、テクスチャ、アニメーション（跳ねる動きと、休んでいるウサギが体を起こして辺りを見回す動き）。オフにすると、大人のウサギは1.12.2のものになります。
 config.gamedropsbackport.sulfur.tooltip=硫黄と辰砂のブロック、強力な硫黄、尖った硫黄、レコード「Bounce」。
 config.gamedropsbackport.sulfur.enabled.tooltip=オフにすると何も登録されず、これらがあるワールドからは失われます。
 config.gamedropsbackport.sulfurCube.tooltip=サルファーキューブ。
@@ -257,6 +258,7 @@ subtitles.gamedropsbackport.entity.cushion.place=クッションが設置され�
 subtitles.gamedropsbackport.entity.cushion.sit=クッションに座る
 # --- babies ---
 config.gamedropsbackport.babies.babyModels=子供のモデル
+config.gamedropsbackport.babies.adultRabbit=大人のウサギ
 tile.gamedropsbackport.golden_dandelion.name=金のタンポポ
 tile.gamedropsbackport.potted_golden_dandelion.name=金のタンポポ入り植木鉢
 subtitles.gamedropsbackport.block.note_block.note=音符ブロックが鳴る

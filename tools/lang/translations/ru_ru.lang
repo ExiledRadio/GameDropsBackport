@@ -144,3 +144,4 @@ config.gamedropsbackport.changes.steeringBoost=Ускорение верхом
 config.gamedropsbackport.changes.steeringBoost.tooltip=Удочка с морковкой ускоряет свинью на 7–35 секунд вместо 7–49 (26.4).
 config.gamedropsbackport.changes.dragonPerchThrown=Сидящий дракон не замечает брошенного
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=Сидящий эндер-дракон не получает урона от снежков, яиц, ледышек и других брошенных предметов (26.4).
+tile.gamedropsbackport.shelf_mushroom_sprout.name=Росток трутовика

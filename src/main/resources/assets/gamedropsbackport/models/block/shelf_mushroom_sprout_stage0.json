@@ -1,0 +1,68 @@
+{
+  "textures": {
+    "particle": "gamedropsbackport:block/shelf_mushroom_particle",
+    "small": "gamedropsbackport:block/shelf_mushroom_stage0"
+  },
+  "elements": [
+    {
+      "name": "bud",
+      "from": [
+        6.5,
+        8.5,
+        13
+      ],
+      "to": [
+        9.5,
+        9.5,
+        18
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            2,
+            10,
+            3
+          ],
+          "texture": "#small"
+        },
+        "east": {
+          "uv": [
+            5,
+            0,
+            8.5,
+            1
+          ],
+          "texture": "#small"
+        },
+        "west": {
+          "uv": [
+            5,
+            1,
+            8.5,
+            2
+          ],
+          "texture": "#small"
+        },
+        "up": {
+          "uv": [
+            5,
+            3.5,
+            0,
+            0
+          ],
+          "texture": "#small"
+        },
+        "down": {
+          "uv": [
+            5,
+            3.5,
+            0,
+            7
+          ],
+          "texture": "#small"
+        }
+      }
+    }
+  ]
+}

@@ -144,3 +144,4 @@ config.gamedropsbackport.changes.steeringBoost=Spinta in sella
 config.gamedropsbackport.changes.steeringBoost.tooltip=Un bastone e carota accelera un maiale per 7-35 secondi invece di 7-49 (26.4).
 config.gamedropsbackport.changes.dragonPerchThrown=Il drago appollaiato ignora i lanci
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=Un Enderdrago appollaiato non subisce danni da palle di neve, uova, palle di ghiaccio o altri oggetti lanciati (26.4).
+tile.gamedropsbackport.shelf_mushroom_sprout.name=Germoglio di fungo a mensola

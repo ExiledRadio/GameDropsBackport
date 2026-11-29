@@ -144,3 +144,4 @@ config.gamedropsbackport.changes.steeringBoost=Przyspieszenie przy jeździe
 config.gamedropsbackport.changes.steeringBoost.tooltip=Marchewka na patyku przyspiesza świnię na 7 do 35 sekund zamiast 7 do 49 (26.4).
 config.gamedropsbackport.changes.dragonPerchThrown=Siedzący smok ignoruje rzucane rzeczy
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=Siedzący Smok Endu nie otrzymuje obrażeń od śnieżek, jajek, kul lodu ani innych rzucanych rzeczy (26.4).
+tile.gamedropsbackport.shelf_mushroom_sprout.name=Młoda huba

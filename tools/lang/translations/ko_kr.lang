@@ -144,3 +144,4 @@ config.gamedropsbackport.changes.steeringBoost=탑승 가속
 config.gamedropsbackport.changes.steeringBoost.tooltip=당근 낚싯대가 돼지를 7~49초 대신 7~35초 동안 가속합니다 (26.4).
 config.gamedropsbackport.changes.dragonPerchThrown=앉은 드래곤은 던진 것을 무시
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=앉아 있는 엔더 드래곤은 눈덩이, 달걀, 얼음덩이 등 던진 것에 피해를 입지 않습니다 (26.4).
+tile.gamedropsbackport.shelf_mushroom_sprout.name=선반 버섯 싹

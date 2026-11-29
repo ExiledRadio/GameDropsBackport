@@ -144,3 +144,4 @@ config.gamedropsbackport.changes.steeringBoost=Accélération en monture
 config.gamedropsbackport.changes.steeringBoost.tooltip=Une carotte sur un bâton accélère un cochon pendant 7 à 35 secondes au lieu de 7 à 49 (26.4).
 config.gamedropsbackport.changes.dragonPerchThrown=Le dragon posé ignore les projectiles lancés
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=Un Ender Dragon posé ne subit aucun dégât des boules de neige, œufs, boules de glace ou autres objets lancés (26.4).
+tile.gamedropsbackport.shelf_mushroom_sprout.name=Pousse de polypore

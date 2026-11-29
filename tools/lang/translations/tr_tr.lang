@@ -144,3 +144,4 @@ config.gamedropsbackport.changes.steeringBoost=Binek Hızlandırması
 config.gamedropsbackport.changes.steeringBoost.tooltip=Havuçlu olta bir domuzu 7 ila 49 yerine 7 ila 35 saniye hızlandırır (26.4).
 config.gamedropsbackport.changes.dragonPerchThrown=Konan Ejderha Atılanları Yok Sayar
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=Konmuş bir Ender Ejderhası kar toplarından, yumurtalardan, buz toplarından veya atılan diğer şeylerden hasar almaz (26.4).
+tile.gamedropsbackport.shelf_mushroom_sprout.name=Kav Mantarı Filizi

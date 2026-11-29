@@ -76,6 +76,8 @@ public final class PoplarContent {
     public static BlockPotted pottedSapling;
     public static BlockRedShrub redShrub;
     public static BlockShelfMushroom shelfMushroom;
+    /** The shelf mushroom still growing: no item, drops nothing (Dynamic Trees - Backport's young poplars carry it). */
+    public static BlockShelfMushroomSprout shelfMushroomSprout;
     /** Null when the stream is off or the biome is switched off. */
     public static BiomeDappledForest biome;
 
@@ -100,7 +102,8 @@ public final class PoplarContent {
                     "stripped_poplar_wood", "poplar_planks", "poplar_stairs", "poplar_slab", "poplar_double_slab",
                     "poplar_fence", "poplar_fence_gate", "poplar_door", "poplar_trapdoor", "poplar_pressure_plate",
                     "poplar_button", "poplar_sign", "poplar_wall_sign", "red_poplar_leaves", "orange_poplar_leaves",
-                    "yellow_poplar_leaves", "poplar_sapling", "potted_poplar_sapling", "red_shrub", "shelf_mushroom");
+                    "yellow_poplar_leaves", "poplar_sapling", "potted_poplar_sapling", "red_shrub", "shelf_mushroom",
+                    "shelf_mushroom_sprout");
         }
     }
 
@@ -141,6 +144,7 @@ public final class PoplarContent {
         pottedSapling.setCreativeTab(null);
         redShrub = Content.block(event.getRegistry(), "red_shrub", new BlockRedShrub(), null);
         shelfMushroom = Content.block(event.getRegistry(), "shelf_mushroom", new BlockShelfMushroom(), null);
+        shelfMushroomSprout = Content.block(event.getRegistry(), "shelf_mushroom_sprout", new BlockShelfMushroomSprout(), null);
 
         // 26.3's FireBlock table: leaves 30/60, the red shrub 60/100.
         for (Block b : new Block[] {redLeaves, orangeLeaves, yellowLeaves}) {

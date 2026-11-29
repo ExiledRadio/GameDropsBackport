@@ -144,3 +144,4 @@ config.gamedropsbackport.changes.steeringBoost=Rijversnelling
 config.gamedropsbackport.changes.steeringBoost.tooltip=Een wortel aan een stok versnelt een varken 7 tot 35 seconden in plaats van 7 tot 49 (26.4).
 config.gamedropsbackport.changes.dragonPerchThrown=Zittende draak negeert gegooide dingen
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=Een zittende Enderdraak krijgt geen schade van sneeuwballen, eieren, ijsbrokken of andere gegooide dingen (26.4).
+tile.gamedropsbackport.shelf_mushroom_sprout.name=Jong elfenbankje

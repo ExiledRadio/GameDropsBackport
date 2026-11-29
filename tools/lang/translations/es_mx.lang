@@ -144,3 +144,4 @@ config.gamedropsbackport.changes.steeringBoost=Impulso al montar
 config.gamedropsbackport.changes.steeringBoost.tooltip=Una caña con zanahoria impulsa a un cerdo de 7 a 35 segundos en vez de 7 a 49 (26.4).
 config.gamedropsbackport.changes.dragonPerchThrown=El dragón posado ignora lo lanzado
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=Un Enderdragón posado no recibe daño de bolas de nieve, huevos, bolas de hielo ni otras cosas lanzadas (26.4).
+tile.gamedropsbackport.shelf_mushroom_sprout.name=Brote de políporo

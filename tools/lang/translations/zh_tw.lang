@@ -144,3 +144,4 @@ config.gamedropsbackport.changes.steeringBoost=騎乘加速
 config.gamedropsbackport.changes.steeringBoost.tooltip=胡蘿蔔釣竿讓豬加速 7 到 35 秒，而不是 7 到 49 秒 (26.4)。
 config.gamedropsbackport.changes.dragonPerchThrown=棲息的龍無視投擲物
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=棲息的終界龍不會受到雪球、雞蛋、冰球或其他投擲物的傷害 (26.4)。
+tile.gamedropsbackport.shelf_mushroom_sprout.name=層孔菇芽

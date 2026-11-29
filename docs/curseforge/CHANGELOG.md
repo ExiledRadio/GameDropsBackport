@@ -10,6 +10,7 @@ Minecraft's 26.4 game drop, Deep Freeze, and fixes. 26.4 is still in pre-release
 *   **The cold sulfur cube**: a cube that swallows blue ice slides like packed ice and freezes the water under it.
 *   **Jukebox playlists**: a jukebox under a chest plays the chest's discs in order, and loops. The jukebox has 26.4's look.
 *   **The music disc Flurry**, in igloo chests.
+*   **Growing shelf mushrooms**: a shelf mushroom sprout grows through three stages into the small shelf mushroom. Breaking one before then drops nothing.
 *   **26.4's changes**: ice, packed ice, frosted ice and blue ice have their own sounds; snow settles on packed ice; mushrooms grow in any light; snowballs push players; carrot on a stick boosts are shorter; a perching ender dragon ignores thrown things; strays spawn in more cold biomes; straw beds break with their own sound.
 *   A primed sulfur cube swallows nothing, so a dispenser can no longer swap the TNT out of a lit one.
 *   Blocks and heads worn by baby zombies, husks, frostbites, zombie villagers, villagers and zombified piglins are drawn smaller, as in 26.4.

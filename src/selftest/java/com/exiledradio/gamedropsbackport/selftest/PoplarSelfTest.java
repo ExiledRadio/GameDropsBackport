@@ -7,6 +7,7 @@ import com.exiledradio.gamedropsbackport.poplar.BiomeDappledForest;
 import com.exiledradio.gamedropsbackport.poplar.BlockPoplarLeaves;
 import com.exiledradio.gamedropsbackport.poplar.BlockPoplarSapling;
 import com.exiledradio.gamedropsbackport.poplar.BlockShelfMushroom;
+import com.exiledradio.gamedropsbackport.poplar.BlockShelfMushroomSprout;
 import com.exiledradio.gamedropsbackport.poplar.Content;
 import com.exiledradio.gamedropsbackport.poplar.PoplarContent;
 import com.exiledradio.gamedropsbackport.poplar.PoplarFeatures;
@@ -56,7 +57,7 @@ final class PoplarSelfTest implements SelfTest {
             "poplar_planks", "poplar_stairs", "poplar_slab", "poplar_double_slab", "poplar_fence", "poplar_fence_gate",
             "poplar_door", "poplar_trapdoor", "poplar_pressure_plate", "poplar_button", "poplar_sign", "poplar_wall_sign",
             "red_poplar_leaves", "orange_poplar_leaves", "yellow_poplar_leaves", "poplar_sapling", "potted_poplar_sapling",
-            "red_shrub", "shelf_mushroom"};
+            "red_shrub", "shelf_mushroom", "shelf_mushroom_sprout"};
 
     private WorldServer world;
     private Check check;
@@ -83,6 +84,7 @@ final class PoplarSelfTest implements SelfTest {
         fallen();
         shrub();
         mushroom();
+        sprout();
         dynamicPoplar();
         bounce();
         biome();
@@ -159,6 +161,7 @@ final class PoplarSelfTest implements SelfTest {
             check.ok(ForgeRegistries.ITEMS.containsKey(Content.id(name)), "item " + name);
         }
         check.ok(!ForgeRegistries.ITEMS.containsKey(Content.id("poplar_wall_sign")), "no wall sign item");
+        check.ok(!ForgeRegistries.ITEMS.containsKey(Content.id("shelf_mushroom_sprout")), "no shelf mushroom sprout item");
         check.ok(!ForgeRegistries.ITEMS.containsKey(Content.id("poplar_hanging_sign")), "no hanging sign of ours (Trails & Tales')");
         check.ok(!ForgeRegistries.BLOCKS.containsKey(Content.id("poplar_shelf")), "no shelf of ours (Tricky Trials')");
         boolean wild = Loader.isModLoaded("wildupdatebackport");
@@ -452,6 +455,45 @@ final class PoplarSelfTest implements SelfTest {
         world.setBlockToAir(wall);
         check.ok(world.getBlockState(at).getBlock() != m, "pops off without its support");
         check.ok(m.getDefaultState().getCollisionBoundingBox(world, at) != null, "it has collision");
+    }
+
+    /** The growing shelf mushroom: three stages to the small mushroom, nothing dropped before it is one. */
+    private void sprout() {
+        BlockShelfMushroomSprout sp = PoplarContent.shelfMushroomSprout;
+        BlockPos at = area(15).add(4, 0, 60);
+        floor(at, 3, 4);
+        BlockPos wall = at.south();
+        world.setBlockState(wall, PoplarContent.set.log.getDefaultState(), 2);
+        check.ok(BlockShelfMushroomSprout.canStay(world, at, EnumFacing.NORTH), "sprout: stands on a log behind it");
+        IBlockState s = sp.getDefaultState().withProperty(BlockHorizontal.FACING, EnumFacing.NORTH);
+        world.setBlockState(at, s, 3);
+        for (int stage = 0; stage < 2; stage++) {
+            check.eq(stage, world.getBlockState(at).getValue(BlockShelfMushroomSprout.STAGE), "sprout: stage " + stage);
+            NonNullList<ItemStack> drops = NonNullList.create();
+            sp.getDrops(drops, world, at, world.getBlockState(at), 0);
+            check.ok(drops.isEmpty() && sp.quantityDropped(new Random(1)) == 0, "sprout: drops nothing at stage " + stage);
+            check.ok(sp.canGrow(world, at, world.getBlockState(at), false), "sprout: grows on from stage " + stage);
+            sp.grow(world, new Random(1), at, world.getBlockState(at));
+        }
+        check.eq(2, world.getBlockState(at).getValue(BlockShelfMushroomSprout.STAGE), "sprout: last stage");
+        check.ok(!sp.canSilkHarvest(world, at, world.getBlockState(at), null), "sprout: no silk touch drop");
+        sp.grow(world, new Random(1), at, world.getBlockState(at));
+        IBlockState grown = world.getBlockState(at);
+        check.ok(grown.getBlock() == PoplarContent.shelfMushroom && grown.getValue(BlockShelfMushroom.AGE) == 0
+                && grown.getValue(BlockHorizontal.FACING) == EnumFacing.NORTH, "sprout: becomes the small mushroom, facing the same way: " + grown);
+        // Random ticks grow it too, about one in four.
+        world.setBlockState(at, s, 3);
+        Random r = new Random(7);
+        int ticks = 0;
+        while (world.getBlockState(at).getBlock() == sp && ticks < 400) {
+            sp.updateTick(world, at, world.getBlockState(at), r);
+            ticks++;
+        }
+        check.ok(world.getBlockState(at).getBlock() == PoplarContent.shelfMushroom && ticks >= 3, "sprout: random ticks grow it in " + ticks);
+        world.setBlockState(at, s, 3);
+        world.setBlockToAir(wall);
+        check.ok(world.getBlockState(at).getBlock() != sp, "sprout: pops off without its support");
+        check.ok(!sp.canPlaceBlockAt(world, at), "sprout: no support, no place");
     }
 
     private void bounce() {

@@ -144,3 +144,4 @@ config.gamedropsbackport.changes.steeringBoost=騎乗ブースト
 config.gamedropsbackport.changes.steeringBoost.tooltip=ニンジン付きの棒でブタが加速する時間が7～49秒から7～35秒になります (26.4)。
 config.gamedropsbackport.changes.dragonPerchThrown=止まっているドラゴンは投げ物を無視
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=止まっているエンダードラゴンは、雪玉、卵、氷玉などの投げられた物からダメージを受けません (26.4)。
+tile.gamedropsbackport.shelf_mushroom_sprout.name=サルノコシカケの芽

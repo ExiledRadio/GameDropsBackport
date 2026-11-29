@@ -144,3 +144,4 @@ config.gamedropsbackport.changes.steeringBoost=Прискорення верхи
 config.gamedropsbackport.changes.steeringBoost.tooltip=Морква на паличці прискорює свиню на 7–35 секунд замість 7–49 (26.4).
 config.gamedropsbackport.changes.dragonPerchThrown=Дракон, що сидить, не зважає на кинуте
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=Дракон Енду, що сидить, не отримує шкоди від сніжок, яєць, льодяних куль та інших кинутих речей (26.4).
+tile.gamedropsbackport.shelf_mushroom_sprout.name=Паросток трутовика

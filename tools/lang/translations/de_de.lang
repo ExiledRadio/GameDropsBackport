@@ -144,3 +144,4 @@ config.gamedropsbackport.changes.steeringBoost=Reit-Schub
 config.gamedropsbackport.changes.steeringBoost.tooltip=Eine Karottenrute beschleunigt ein Schwein 7 bis 35 Sekunden lang statt 7 bis 49 (26.4).
 config.gamedropsbackport.changes.dragonPerchThrown=Sitzender Drache ignoriert Geworfenes
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=Ein sitzender Enderdrache nimmt keinen Schaden durch Schneebälle, Eier, Eiskugeln oder andere geworfene Dinge (26.4).
+tile.gamedropsbackport.shelf_mushroom_sprout.name=Baumpilz-Spross

@@ -144,3 +144,4 @@ config.gamedropsbackport.changes.steeringBoost=Impulso ao montar
 config.gamedropsbackport.changes.steeringBoost.tooltip=Uma vara com cenoura impulsiona um porco por 7 a 35 segundos em vez de 7 a 49 (26.4).
 config.gamedropsbackport.changes.dragonPerchThrown=Dragão pousado ignora arremessos
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=Um Dragão de Ender pousado não sofre dano de bolas de neve, ovos, bolas de gelo ou outras coisas arremessadas (26.4).
+tile.gamedropsbackport.shelf_mushroom_sprout.name=Broto de políporo

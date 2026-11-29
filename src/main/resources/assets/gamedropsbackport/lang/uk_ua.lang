@@ -345,6 +345,7 @@ tile.gamedropsbackport.potted_poplar_sapling.name=Паросток тополі 
 tile.gamedropsbackport.red_poplar_leaves.name=Червоне тополеве листя
 tile.gamedropsbackport.red_shrub.name=Червоний кущ
 tile.gamedropsbackport.shelf_mushroom.name=Трутовик
+tile.gamedropsbackport.shelf_mushroom_sprout.name=Паросток трутовика
 tile.gamedropsbackport.stripped_poplar_log.name=Обтесана тополева колода
 tile.gamedropsbackport.stripped_poplar_wood.name=Обтесана тополева деревина
 tile.gamedropsbackport.yellow_poplar_leaves.name=Жовте тополеве листя

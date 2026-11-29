@@ -96,6 +96,7 @@ config.gamedropsbackport.lookAndFeel.titleScreen=26.2 Title Screen
 config.gamedropsbackport.lookAndFeel.worldOptions=World Options Screen
 config.gamedropsbackport.babies.babyModels=Baby Models
 config.gamedropsbackport.poplar.generateBiome=Generate Dappled Forests
+tile.gamedropsbackport.shelf_mushroom_sprout.name=Shelf Mushroom Sprout
 config.gamedropsbackport.changes=Changes to Existing Things
 config.gamedropsbackport.changes.enabled=Enabled
 config.gamedropsbackport.changes.timeCommand=World Clocks in /time

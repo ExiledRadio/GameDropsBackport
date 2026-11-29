@@ -467,6 +467,10 @@ final class PoplarSelfTest implements SelfTest {
         check.ok(BlockShelfMushroomSprout.canStay(world, at, EnumFacing.NORTH), "sprout: stands on a log behind it");
         IBlockState s = sp.getDefaultState().withProperty(BlockHorizontal.FACING, EnumFacing.NORTH);
         world.setBlockState(at, s, 3);
+        check.eq(0, world.getBlockState(at).getActualState(world, at).getValue(BlockShelfMushroomSprout.INSET), "sprout: flush on a log (inset 0)");
+        net.minecraft.util.math.AxisAlignedBB nub = world.getBlockState(at).getBoundingBox(world, at);
+        check.ok(Math.abs(nub.maxZ - 1.0D) < 1e-9 && Math.abs((nub.maxX - nub.minX) * 16 - 2) < 1e-9 && Math.abs((nub.maxZ - nub.minZ) * 16 - 2) < 1e-9,
+                "sprout: a 2x2x2 nub against the log: " + nub);
         for (int stage = 0; stage < 2; stage++) {
             check.eq(stage, world.getBlockState(at).getValue(BlockShelfMushroomSprout.STAGE), "sprout: stage " + stage);
             NonNullList<ItemStack> drops = NonNullList.create();

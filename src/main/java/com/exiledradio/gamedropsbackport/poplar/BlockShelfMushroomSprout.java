@@ -33,17 +33,17 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * A shelf mushroom still growing ({@code shelf_mushroom_sprout}): three stages before the small mushroom, a bud, then
- * a small cap with its stem, then a cap nearly the small mushroom's size, made from the small mushroom's shapes scaled
- * down. It is ours, not 26.3's: Dynamic Trees - Backport's young poplars carry these until their trunk is thick enough
+ * A shelf mushroom still growing ({@code shelf_mushroom_sprout}): three stages before the small mushroom, a nub, then
+ * a small cap on its stem, then a cap a little smaller than the small mushroom's, its shapes in whole pixels and its
+ * texture shown one texel a pixel (tools/poplar/sprouts.py). It is ours, not 26.3's: Dynamic Trees - Backport's young poplars carry these until their trunk is thick enough
  * for the mushroom.
  *
  * <ul>
  *   <li>{@code facing} as the mushroom's; {@code stage} 0 to 2. A random tick grows it a stage about one time in four,
  *       bone meal at once; from its last stage it becomes the small shelf mushroom, with the same facing, once its
  *       support would hold that mushroom (a full face, or a whole-log Dynamic Trees branch), and waits until then.</li>
- *   <li>Held by a full face behind it or a Dynamic Trees branch of radius 4 or more (its model reaches 4 pixels into
- *       the block behind, so it meets a branch that thick); it pops off without it.</li>
+ *   <li>Held by a full face behind it or a Dynamic Trees branch of radius 4 or more; it sits {@link #INSET} pixels
+ *       toward a thinner branch than a whole log, so its back rests on the wood; it pops off without it.</li>
  *   <li>Breaking it drops nothing, silk touch included: it is not yet a mushroom. Picking it gives the mushroom.</li>
  *   <li>Too small to bounce anything; its outline and collision are its own small boxes.</li>
  * </ul>
@@ -51,24 +51,31 @@ import java.util.Random;
 public class BlockShelfMushroomSprout extends Block implements IGrowable {
 
     public static final PropertyInteger STAGE = PropertyInteger.create("stage", 0, 2);
-    /** The thinnest Dynamic Trees branch a sprout stands against without floating (its model reaches 4 pixels back). */
+    /**
+     * Actual state only: how many pixels the sprout sits toward its support, so its back rests on the wood: 8 minus a
+     * Dynamic Trees branch's radius behind it (radius 4 to 8), 0 against a full face.
+     */
+    public static final PropertyInteger INSET = PropertyInteger.create("inset", 0, 4);
+    /** The thinnest Dynamic Trees branch a sprout stands against (it sits up to 4 pixels in, on the wood). */
     public static final int MIN_BRANCH_RADIUS = 4;
     /** One random tick in this many grows it a stage. */
     public static final int GROWTH_CHANCE = 4;
 
     private static final EnumFacing[] HORIZONTAL = {EnumFacing.NORTH, EnumFacing.EAST, EnumFacing.SOUTH, EnumFacing.WEST};
-    /** [stage][horizontal index]: the sprout's outline, made for north (its support to the south) and turned. */
-    private static final AxisAlignedBB[][] OUTLINE = new AxisAlignedBB[3][4];
+    /** [stage][inset][horizontal index]: the sprout's outline, made for north (its support to the south) and turned. */
+    private static final AxisAlignedBB[][][] OUTLINE = new AxisAlignedBB[3][5][4];
 
     static {
-        // North-facing, in pixels (x0, y0, z0, x1, y1): out from the support at z 16, as the models are (which reach
-        // 4 pixels on into the support).
-        double[][] stages = {{6.5, 8.5, 13, 9.5, 9.5}, {5, 8, 12, 11, 10.5}, {4, 8, 10.5, 12, 11}};
+        // North-facing, in pixels (x0, y0, z0, x1, y1, z1), as the models (tools/poplar/sprouts.py): a 2x2x2 nub; a
+        // 4x2x3 cap on a 2x1x2 stem; an 8x2x5 cap on a 4x1x3 stem. inset moves it that many pixels toward its support.
+        double[][] stages = {{7, 9, 14, 9, 11, 16}, {6, 8, 13, 10, 11, 16}, {4, 8, 11, 12, 11, 16}};
         for (int i = 0; i < 3; i++) {
-            AxisAlignedBB north = new AxisAlignedBB(stages[i][0] / 16, stages[i][1] / 16, stages[i][2] / 16, stages[i][3] / 16,
-                    stages[i][4] / 16, 1);
-            for (int f = 0; f < 4; f++) {
-                OUTLINE[i][f] = rotate(north, HORIZONTAL[f]);
+            for (int inset = 0; inset <= 4; inset++) {
+                AxisAlignedBB north = new AxisAlignedBB(stages[i][0] / 16, stages[i][1] / 16, (stages[i][2] + inset) / 16, stages[i][3] / 16,
+                        stages[i][4] / 16, (stages[i][5] + inset) / 16);
+                for (int f = 0; f < 4; f++) {
+                    OUTLINE[i][inset][f] = rotate(north, HORIZONTAL[f]);
+                }
             }
         }
     }
@@ -96,7 +103,25 @@ public class BlockShelfMushroomSprout extends Block implements IGrowable {
 
     @Override
     protected BlockStateContainer createBlockState() {
-        return new BlockStateContainer(this, BlockHorizontal.FACING, STAGE);
+        return new BlockStateContainer(this, BlockHorizontal.FACING, STAGE, INSET);
+    }
+
+    /** {@link #INSET} from what is behind it. */
+    @Override
+    @SuppressWarnings("deprecation")
+    public IBlockState getActualState(IBlockState state, IBlockAccess world, BlockPos pos) {
+        return state.withProperty(INSET, inset(world, pos, state.getValue(BlockHorizontal.FACING)));
+    }
+
+    /** 8 minus the radius of a Dynamic Trees branch behind it (4 to 8), 0 against anything else. */
+    public static int inset(IBlockAccess world, BlockPos pos, EnumFacing facing) {
+        BlockPos support = pos.offset(facing.getOpposite());
+        IBlockState state = world.getBlockState(support);
+        int r = branchRadius(state);
+        if (r <= 0 || state.getBlockFaceShape(world, support, facing) == BlockFaceShape.SOLID) {
+            return 0;
+        }
+        return Math.max(0, Math.min(4, 8 - r));
     }
 
     @Override
@@ -233,14 +258,16 @@ public class BlockShelfMushroomSprout extends Block implements IGrowable {
     @Override
     @SuppressWarnings("deprecation")
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
-        return OUTLINE[state.getValue(STAGE)][index(state)];
+        return OUTLINE[state.getValue(STAGE)][inset(source, pos, state.getValue(BlockHorizontal.FACING))][index(state)];
     }
 
     @Override
     @SuppressWarnings("deprecation")
     public void addCollisionBoxToList(IBlockState state, World world, BlockPos pos, AxisAlignedBB entityBox,
                                       List<AxisAlignedBB> collidingBoxes, @Nullable Entity entity, boolean actualState) {
-        addCollisionBoxToList(pos, entityBox, collidingBoxes, OUTLINE[state.getValue(STAGE)][index(state)]);
+        AxisAlignedBB box = OUTLINE[state.getValue(STAGE)][inset(world, pos, state.getValue(BlockHorizontal.FACING))][index(state)];
+        // Within its own block: the part sitting in toward a thinner branch is in the gap beside it.
+        addCollisionBoxToList(pos, entityBox, collidingBoxes, box.intersect(Block.FULL_BLOCK_AABB));
     }
 
     @Override

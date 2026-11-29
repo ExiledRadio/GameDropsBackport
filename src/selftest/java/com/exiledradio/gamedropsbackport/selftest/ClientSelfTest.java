@@ -340,10 +340,10 @@ public final class ClientSelfTest {
                     "textures/map/decorations/player_off_limits.png")) != null, "map: the pointed sprite was drawn (texture loaded)");
             return 5;
         });
-        // 1.21.5's spawn eggs (Core's SpawnEggModels): at 26.3 each egg is its own texture, ours (the sulfur cube) too.
+        // 1.21.5's spawn eggs (Core's SpawnEggModels): at 26.3 each egg is its own texture, ours (the sulfur cube, the frostbite) too.
         this.steps.add(() -> {
             net.minecraft.entity.player.EntityPlayerMP sp = mc.getIntegratedServer().getPlayerList().getPlayerByUUID(mc.player.getUniqueID());
-            String[] mobs = {GameDropsBackport.MOD_ID + ":sulfur_cube", "minecraft:zombie", "minecraft:creeper", "minecraft:pig",
+            String[] mobs = {GameDropsBackport.MOD_ID + ":sulfur_cube", GameDropsBackport.MOD_ID + ":frostbite", "minecraft:zombie", "minecraft:creeper", "minecraft:pig",
                     "minecraft:mooshroom", "minecraft:zombie_pigman", "minecraft:ghast", "minecraft:chicken", "minecraft:villager"};
             mc.getIntegratedServer().addScheduledTask(() -> {
                 for (int i = 0; i < mobs.length; i++) {
@@ -359,6 +359,7 @@ public final class ClientSelfTest {
         });
         this.steps.add(() -> {
             String[][] want = {{GameDropsBackport.MOD_ID + ":sulfur_cube", "minecraft:item/sulfur_cube_spawn_egg"},
+                    {GameDropsBackport.MOD_ID + ":frostbite", "minecraft:item/frostbite_spawn_egg"},
                     {"minecraft:zombie", "minecraft:item/zombie_spawn_egg"}, {"minecraft:zombie_pigman", "minecraft:item/zombified_piglin_spawn_egg"}};
             for (String[] w : want) {
                 net.minecraft.item.ItemStack egg = new net.minecraft.item.ItemStack(net.minecraft.init.Items.SPAWN_EGG);

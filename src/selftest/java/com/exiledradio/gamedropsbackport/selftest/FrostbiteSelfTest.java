@@ -137,6 +137,17 @@ final class FrostbiteSelfTest implements SelfTest {
         check.eq(25, weight(Biomes.FROZEN_OCEAN, EntityFrostbite.class), "frozen ocean frostbite 25");
         check.eq(95, weight(Biomes.FROZEN_RIVER, EntityStray.class), "frozen river stray 95 (26.4)");
         check.eq(95, weight(Biomes.FROZEN_OCEAN, EntityStray.class), "frozen ocean stray 95 (26.4)");
+        // Nowhere else (bug report: "frostbites appear everywhere").
+        java.util.Set<String> cold = new java.util.HashSet<>(java.util.Arrays.asList("minecraft:ice_flats", "minecraft:mutated_ice_flats",
+                "minecraft:frozen_river", "minecraft:frozen_ocean", "updateaquaticbackport:deep_frozen_ocean",
+                "cavesandcliffsbackport:frozen_peaks", "cavesandcliffsbackport:jagged_peaks", "cavesandcliffsbackport:snowy_slopes", "gamedropsbackport:ice_caves"));
+        StringBuilder stray = new StringBuilder();
+        for (Biome biome : net.minecraftforge.fml.common.registry.ForgeRegistries.BIOMES) {
+            if (weight(biome, EntityFrostbite.class) > 0 && !cold.contains(String.valueOf(biome.getRegistryName()))) {
+                stray.append(biome.getRegistryName()).append(' ');
+            }
+        }
+        check.ok(stray.length() == 0, "frostbites in no other biome: " + stray);
 
         // Loot and advancements.
         LootTable table = w.getLootTableManager().getLootTableFromLocation(EntityFrostbite.LOOT);

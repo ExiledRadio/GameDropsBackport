@@ -52,15 +52,23 @@ A new cave biome under low land, banded with sulfur and cinnabar, with pools of 
 
 26.4's ice caves lie under frozen oceans and snowy land, with icicles, ice crystals, brittle ice and crevasses. With Caves & Cliffs Backport 1.2.0, new worlds place them exactly where 26.4 does.
 
+![An ice cave](https://media.forgecdn.net/attachments/2307/812/17-gd-ice-cave-jpg.jpg)
+
+![Icicles on a frozen peak](https://media.forgecdn.net/attachments/2307/810/15-gd-frozen-peak-jpg.jpg)
+
 The frostbite is a cold zombie that throws ice balls. Zombies in powder snow turn into frostbites. Ice balls give Freezing, which also comes as potions and tipped arrows.
 
 Packed ice bricks, chiseled packed ice and snow bricks come in every shape. A sulfur cube that swallows blue ice slides like packed ice and freezes the water under it. A jukebox under a chest plays the chest's discs in order, and the music disc Flurry turns up in igloo chests.
+
+Ice blocks get their own sounds, snow settles on packed ice, mushrooms grow in any light and snowballs push players.
+
+![A shrine of packed ice and snow bricks](https://media.forgecdn.net/attachments/2307/811/16-gd-ice-shrine-jpg.jpg)
 
 ## Poplar and the dappled forest
 
 The dappled forest grows in the plains of cool regions: orange grass, poplars in red, orange and yellow, fallen poplars, red shrubs and shelf mushrooms.
 
-Poplar has every wood shape, signs and boats. Red shrubs spread with bone meal. Shelf mushrooms grow on the sides of blocks and bounce you like a bed.
+Poplar has every wood shape, signs and boats. Red shrubs spread with bone meal. Shelf mushrooms grow on the sides of blocks from a sprout and bounce you like a bed.
 
 ![The dappled forest](https://media.forgecdn.net/attachments/2256/286/04-gd-dappled-forest-jpg.jpg)
 
@@ -82,7 +90,7 @@ Abandoned camps turn up in 18 biomes, each built to suit its biome, with loot of
 
 ## Menus and screens
 
-26.3's title screen panorama, menu music and splashes. The pause menu has World Options, with 26.3's Game Rules screen and its search, and a LAN switch that turns sharing off again. Optimize World is on the world's edit screen. Borderless fullscreen is the default, as in 26.x, and F3 has its own GUI scale. Every creative tab is in 26.3's order.
+26.4's Deep Freeze title screen panorama, 26.3's menu music and splashes. The pause menu has World Options, with 26.3's Game Rules screen and its search, and a LAN switch that turns sharing off again. Optimize World is on the world's edit screen. Borderless fullscreen is the default, as in 26.x, and F3 has its own GUI scale. Every creative tab is in 26.3's order.
 
 ![World Options in the pause menu](https://media.forgecdn.net/attachments/2256/835/12-gd-world-options-jpg.jpg)
 
@@ -90,7 +98,7 @@ Abandoned camps turn up in 18 biomes, each built to suit its biome, with loot of
 
 ## The rest of 26.x
 
-You also get 26.x's smaller changes to things 1.12.2 already has, such as `/time` with world clocks, bed bounce, riding endermen, ocelots on Peaceful, separate chat and command spam limits, `/swing`, and 26.3's replies to `/advancement` and `/team`.
+You also get 26.x's smaller changes to things 1.12.2 already has, such as 26.1's adult rabbit, teleport trails, `/time` with world clocks, bed bounce, riding endermen, ocelots on Peaceful, separate chat and command spam limits, `/swing`, and 26.3's replies to `/advancement` and `/team`.
 
 Every feature can be turned off in Backport Core's settings screen, under Mod Options.
 
@@ -100,7 +108,7 @@ Every feature can be turned off in Backport Core's settings screen, under Mod Op
 
 *   Online services from 26.x: the friends list, Realms invite codes, chat restrictions and player reporting. 1.12.2 has none of them.
 *   The Vulkan graphics option. 1.12.2 runs on OpenGL.
-*   Drops after 26.3. They join this mod as they ship.
+*   Drops after 26.4. They join this mod as they ship.
 
 ## Compatibility
 

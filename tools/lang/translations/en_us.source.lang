@@ -2,6 +2,7 @@
 config.gamedropsbackport.babies.tooltip=The golden dandelion, the new babies, name tag recipes and the adult sound variants.
 config.gamedropsbackport.babies.enabled.tooltip=Off, nothing is registered, and a world that has them loses them.
 config.gamedropsbackport.babies.babyModels.tooltip=26.1's baby models and textures for 1.12.2's babies and the other backports' (Trails & Tales' camels, snifflets and armadillos). Off, babies are shrunken adults.
+config.gamedropsbackport.babies.adultRabbit.tooltip=26.1's adult rabbit: its model, textures and animations, the hop and a resting rabbit sitting up to look around. Off, adult rabbits are 1.12.2's.
 config.gamedropsbackport.sulfur.tooltip=Sulfur and cinnabar blocks, potent sulfur, sulfur spikes and the music disc Bounce.
 config.gamedropsbackport.sulfur.enabled.tooltip=Off, nothing is registered, and a world that has them loses them.
 config.gamedropsbackport.sulfurCube.tooltip=The sulfur cube.
@@ -95,6 +96,7 @@ config.gamedropsbackport.lookAndFeel.pauseMenu=26.2 Pause Menu
 config.gamedropsbackport.lookAndFeel.titleScreen=26.2 Title Screen
 config.gamedropsbackport.lookAndFeel.worldOptions=World Options Screen
 config.gamedropsbackport.babies.babyModels=Baby Models
+config.gamedropsbackport.babies.adultRabbit=Adult Rabbit
 config.gamedropsbackport.poplar.generateBiome=Generate Dappled Forests
 tile.gamedropsbackport.shelf_mushroom_sprout.name=Shelf Mushroom Sprout
 config.gamedropsbackport.changes=Changes to Existing Things

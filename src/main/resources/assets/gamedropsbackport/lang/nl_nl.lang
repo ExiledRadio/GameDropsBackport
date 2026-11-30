@@ -5,6 +5,7 @@
 config.gamedropsbackport.babies.tooltip=De gouden paardenbloem, de nieuwe jongen, recepten voor naamkaartjes en de geluidsvarianten van volwassen dieren.
 config.gamedropsbackport.babies.enabled.tooltip=Uit wordt er niets geregistreerd, en een wereld die ze heeft, raakt ze kwijt.
 config.gamedropsbackport.babies.babyModels.tooltip=De jongenmodellen en -texturen van 26.1 voor de jongen van 1.12.2 en die van de andere backports (kamelen, snuffeljongen en gordeldieren van Trails & Tales). Uit zijn jongen verkleinde volwassen dieren.
+config.gamedropsbackport.babies.adultRabbit.tooltip=Het volwassen konijn uit 26.1: model, texturen en animaties, de sprong en een rustend konijn dat rechtop gaat zitten om rond te kijken. Uit zijn volwassen konijnen die van 1.12.2.
 config.gamedropsbackport.sulfur.tooltip=Zwavel- en cinnaberblokken, reactief zwavel, zwaveldruipsteen en de muziekplaat Bounce.
 config.gamedropsbackport.sulfur.enabled.tooltip=Uit wordt er niets geregistreerd, en een wereld die ze heeft, raakt ze kwijt.
 config.gamedropsbackport.sulfurCube.tooltip=De zwavelkubus.
@@ -257,6 +258,7 @@ subtitles.gamedropsbackport.entity.cushion.place=Kussen wordt geplaatst
 subtitles.gamedropsbackport.entity.cushion.sit=Kussen geeft mee
 # --- babies ---
 config.gamedropsbackport.babies.babyModels=Jongenmodellen
+config.gamedropsbackport.babies.adultRabbit=Volwassen konijn
 tile.gamedropsbackport.golden_dandelion.name=Gouden paardenbloem
 tile.gamedropsbackport.potted_golden_dandelion.name=Opgepotte gouden paardenbloem
 subtitles.gamedropsbackport.block.note_block.note=Nootblok speelt

@@ -5,6 +5,7 @@
 config.gamedropsbackport.babies.tooltip=황금 민들레, 새로운 새끼 모습, 이름표 조합법, 성체 소리 변형.
 config.gamedropsbackport.babies.enabled.tooltip=끄면 아무것도 등록되지 않으며, 이것들이 있는 세계에서는 사라집니다.
 config.gamedropsbackport.babies.babyModels.tooltip=1.12.2의 새끼와 다른 백포트의 새끼(Trails & Tales의 낙타, 스니퍼, 아르마딜로)에게 26.1의 새끼 모델과 텍스처를 사용합니다. 끄면 새끼는 작게 줄인 어른 모습이 됩니다.
+config.gamedropsbackport.babies.adultRabbit.tooltip=26.1의 다 자란 토끼: 모델, 텍스처, 애니메이션(깡충 뛰기와 쉬고 있는 토끼가 일어나 앉아 주위를 둘러보는 동작). 끄면 다 자란 토끼는 1.12.2의 것입니다.
 config.gamedropsbackport.sulfur.tooltip=유황과 진사 블록, 독한 유황, 유황 가시, 음반 Bounce.
 config.gamedropsbackport.sulfur.enabled.tooltip=끄면 아무것도 등록되지 않으며, 이것들이 있는 세계에서는 사라집니다.
 config.gamedropsbackport.sulfurCube.tooltip=유황 큐브.
@@ -257,6 +258,7 @@ subtitles.gamedropsbackport.entity.cushion.place=방석이 놓임
 subtitles.gamedropsbackport.entity.cushion.sit=방석에 앉음
 # --- babies ---
 config.gamedropsbackport.babies.babyModels=새끼 모델
+config.gamedropsbackport.babies.adultRabbit=다 자란 토끼
 tile.gamedropsbackport.golden_dandelion.name=황금 민들레
 tile.gamedropsbackport.potted_golden_dandelion.name=화분에 심은 황금 민들레
 subtitles.gamedropsbackport.block.note_block.note=소리 블록이 연주됨

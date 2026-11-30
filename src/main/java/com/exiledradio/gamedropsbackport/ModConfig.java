@@ -133,6 +133,11 @@ public final class ModConfig {
         @Config.Comment("26.1's baby models and textures for 1.12.2's babies and the other backports' (Trails & Tales' camels, snifflets and armadillos). Off, babies are shrunken adults.")
         @Config.LangKey("config.gamedropsbackport.babies.babyModels")
         public boolean babyModels = true;
+
+        @Setting.Look("backports")
+        @Config.Comment("26.1's adult rabbit: its model, textures and animations, the hop and a resting rabbit sitting up to look around. Off, adult rabbits are 1.12.2's.")
+        @Config.LangKey("config.gamedropsbackport.babies.adultRabbit")
+        public boolean adultRabbit = true;
         // --- end Babies ---
     }
 

@@ -1,6 +1,10 @@
 package com.exiledradio.gamedropsbackport.babies.client;
 
+import com.exiledradio.backportcore.presentation.LookArea;
+import com.exiledradio.backportcore.presentation.Presentation;
 import com.exiledradio.gamedropsbackport.GameDropsBackport;
+import com.exiledradio.gamedropsbackport.ModConfig;
+import com.exiledradio.gamedropsbackport.babies.client.model.AdultRabbitModel;
 import com.exiledradio.gamedropsbackport.babies.client.model.BabyChickenModel;
 import com.exiledradio.gamedropsbackport.babies.client.model.BabyEquineModel;
 import com.exiledradio.gamedropsbackport.babies.client.model.BabyFelineModel;
@@ -28,6 +32,7 @@ import net.minecraft.client.renderer.entity.RenderCow;
 import net.minecraft.client.renderer.entity.RenderHorse;
 import net.minecraft.client.renderer.entity.RenderHusk;
 import net.minecraft.client.renderer.entity.RenderLlama;
+import net.minecraft.client.renderer.entity.RenderLivingBase;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.RenderMooshroom;
 import net.minecraft.client.renderer.entity.RenderOcelot;
@@ -67,8 +72,10 @@ import net.minecraft.item.EnumDyeColor;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.fml.common.Loader;
+import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 import java.lang.reflect.Method;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -97,6 +104,7 @@ public final class BabyRenderers {
     static final String[] FARM_VARIANTS = {"temperate", "warm", "cold"};
 
     private static Method ttVariant;
+    private static java.lang.reflect.Field layerRenderers;
 
     private BabyRenderers() {
     }
@@ -200,13 +208,7 @@ public final class BabyRenderers {
                         return CAT[skin >= 0 && skin < CAT.length ? skin : 0];
                     }
                 }));
-        wrap(map, EntityRabbit.class, RenderRabbit.class,
-                new BabyRender<EntityRabbit>(rm, new BabyRabbitModel(), 0.3F, new BabyRender.Texture<EntityRabbit>() {
-                    @Override
-                    public ResourceLocation get(EntityRabbit e) {
-                        return BabyRender.tex("rabbit/rabbit_" + rabbitType(e) + "_baby");
-                    }
-                }));
+        rabbits(rm, map);
         horses(rm, map);
         wrap(map, EntityLlama.class, RenderLlama.class,
                 new BabyRender<EntityLlama>(rm, new BabyLlamaModel(), 0.7F, new BabyRender.Texture<EntityLlama>() {
@@ -225,6 +227,60 @@ public final class BabyRenderers {
             wrap(map, EntityVillager.class, RenderVillager.class, villager(rm));
         }
         zombies(rm, map);
+    }
+
+    /**
+     * 26.3's {@code RabbitRenderer}: the baby (with the babies) and 26.1's adult, which has its own switch,
+     * {@code babies.adultRabbit}, read each frame.
+     */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static void rabbits(RenderManager rm, Map<Class<? extends Entity>, Render<? extends Entity>> map) {
+        Render<? extends Entity> current = map.get(EntityRabbit.class);
+        if (current == null || current.getClass() != RenderRabbit.class) {
+            GameDropsBackport.LOGGER.info("Baby models: EntityRabbit has renderer {}, not vanilla's; left as it is",
+                    current == null ? "none" : current.getClass().getName());
+            return;
+        }
+        final RenderRabbit vanilla = (RenderRabbit) current;
+        BabyRender<EntityRabbit> baby = new BabyRender<EntityRabbit>(rm, new BabyRabbitModel(), 0.3F, new BabyRender.Texture<EntityRabbit>() {
+            @Override
+            public ResourceLocation get(EntityRabbit e) {
+                return BabyRender.tex("rabbit/rabbit_" + rabbitType(e) + "_baby");
+            }
+        });
+        BabyRender<EntityRabbit> adult = new BabyRender<EntityRabbit>(rm, new AdultRabbitModel(), 0.3F, new BabyRender.Texture<EntityRabbit>() {
+            @Override
+            public ResourceLocation get(EntityRabbit e) {
+                return BabyRender.tex("rabbit/rabbit_" + rabbitType(e));
+            }
+        }) {
+            @Override
+            public boolean handles(EntityRabbit e) {
+                return adultRabbits() && !hasOtherLayers(vanilla);
+            }
+        };
+        map.put(EntityRabbit.class, new BabyWrapper((Render) vanilla, (BabyRender) baby, (BabyRender) adult));
+    }
+
+    /** 26.1's adult rabbit: Core's textures at 26.1 or newer and {@code babies.enabled && babies.adultRabbit}. */
+    public static boolean adultRabbits() {
+        return ModConfig.babies.enabled && ModConfig.babies.adultRabbit && Presentation.isAtLeast(LookArea.TEXTURES, "26.1");
+    }
+
+    /**
+     * Whether another mod has added a layer to vanilla's rabbit renderer (which has none of its own). Such a layer
+     * is drawn for 1.12.2's model, so vanilla's renderer keeps drawing adults and the layer stays right.
+     */
+    static boolean hasOtherLayers(RenderLivingBase<?> vanilla) {
+        try {
+            if (layerRenderers == null) {
+                layerRenderers = ReflectionHelper.findField(RenderLivingBase.class, "layerRenderers", "field_177097_h");
+            }
+            List<?> layers = (List<?>) layerRenderers.get(vanilla);
+            return layers != null && !layers.isEmpty();
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return false;
+        }
     }
 
     private static String rabbitType(EntityRabbit e) {

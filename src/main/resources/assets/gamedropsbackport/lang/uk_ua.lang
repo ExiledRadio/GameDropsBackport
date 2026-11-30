@@ -5,6 +5,7 @@
 config.gamedropsbackport.babies.tooltip=Золота кульбаба, нові малята, рецепти бирок і звукові варіанти дорослих тварин.
 config.gamedropsbackport.babies.enabled.tooltip=Коли налаштування вимкнене, нічого не реєструється, а світ, у якому вони є, їх утрачає.
 config.gamedropsbackport.babies.babyModels.tooltip=Моделі й текстури дитинчат із 26.1 для дитинчат 1.12.2 та інших бекпортів (верблюди, нюхачі й броненосці з Trails & Tales). Якщо вимкнено, дитинчата — зменшені дорослі.
+config.gamedropsbackport.babies.adultRabbit.tooltip=Дорослий кролик із 26.1: модель, текстури й анімації — стрибок і кролик, що відпочиває, сідає та роззирається. Якщо вимкнено, дорослі кролики як у 1.12.2.
 config.gamedropsbackport.sulfur.tooltip=Блоки сірки та кіноварі, концентрована сірка, сірчані шипи та платівка Bounce.
 config.gamedropsbackport.sulfur.enabled.tooltip=Коли налаштування вимкнене, нічого не реєструється, а світ, у якому вони є, їх утрачає.
 config.gamedropsbackport.sulfurCube.tooltip=Сіркокуб.
@@ -257,6 +258,7 @@ subtitles.gamedropsbackport.entity.cushion.place=Подушку розміщен
 subtitles.gamedropsbackport.entity.cushion.sit=Сідає на подушку
 # --- babies ---
 config.gamedropsbackport.babies.babyModels=Моделі дитинчат
+config.gamedropsbackport.babies.adultRabbit=Дорослий кролик
 tile.gamedropsbackport.golden_dandelion.name=Золота кульбаба
 tile.gamedropsbackport.potted_golden_dandelion.name=Золота кульбаба в горщику
 subtitles.gamedropsbackport.block.note_block.note=Нотний блок грає

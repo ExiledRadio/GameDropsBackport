@@ -5,6 +5,7 @@
 config.gamedropsbackport.babies.tooltip=金蒲公英、新的幼體、命名牌配方和成年動物的音效變種。
 config.gamedropsbackport.babies.enabled.tooltip=停用時不會註冊任何內容，已有這些內容的世界會失去它們。
 config.gamedropsbackport.babies.babyModels.tooltip=為 1.12.2 的幼年生物和其他移植模組的幼年生物（Trails & Tales 的駱駝、嗅探獸和犰狳）使用 26.1 的幼年模型和材質。關閉時，幼年生物是縮小的成年生物。
+config.gamedropsbackport.babies.adultRabbit.tooltip=26.1 的成年兔子：模型、材質和動畫，包括跳躍，以及休息中的兔子坐起來四處張望。關閉時，成年兔子為 1.12.2 的樣子。
 config.gamedropsbackport.sulfur.tooltip=硫磺與硃砂方塊、烈性硫磺、硫磺尖錐和唱片 Bounce。
 config.gamedropsbackport.sulfur.enabled.tooltip=停用時不會註冊任何內容，已有這些內容的世界會失去它們。
 config.gamedropsbackport.sulfurCube.tooltip=硫磺立方怪。
@@ -257,6 +258,7 @@ subtitles.gamedropsbackport.entity.cushion.place=放置坐墊
 subtitles.gamedropsbackport.entity.cushion.sit=坐上坐墊
 # --- babies ---
 config.gamedropsbackport.babies.babyModels=幼年生物模型
+config.gamedropsbackport.babies.adultRabbit=成年兔子
 tile.gamedropsbackport.golden_dandelion.name=金蒲公英
 tile.gamedropsbackport.potted_golden_dandelion.name=金蒲公英盆栽
 subtitles.gamedropsbackport.block.note_block.note=播放音階盒

@@ -5,6 +5,7 @@
 config.gamedropsbackport.babies.tooltip=Altın karahindiba, yeni yavrular, isim etiketi tarifleri ve yetişkinlerin ses çeşitleri.
 config.gamedropsbackport.babies.enabled.tooltip=Kapalıyken hiçbir şey kaydedilmez ve bunları içeren bir dünya onları kaybeder.
 config.gamedropsbackport.babies.babyModels.tooltip=1.12.2 yavruları ve diğer backport'ların yavruları (Trails & Tales'in develeri, koklayıcıları ve armadilloları) için 26.1'in yavru modelleri ve dokuları. Kapalıyken yavrular küçültülmüş yetişkinlerdir.
+config.gamedropsbackport.babies.adultRabbit.tooltip=26.1'in yetişkin tavşanı: modeli, dokuları ve animasyonları, zıplaması ve dinlenirken doğrulup etrafına bakan tavşan. Kapalıyken yetişkin tavşanlar 1.12.2'deki gibidir.
 config.gamedropsbackport.sulfur.tooltip=Sülfür ve zincifre blokları, tepkin sülfür, sülfür dikitleri ve Bounce plağı.
 config.gamedropsbackport.sulfur.enabled.tooltip=Kapalıyken hiçbir şey kaydedilmez ve bunları içeren bir dünya onları kaybeder.
 config.gamedropsbackport.sulfurCube.tooltip=Sülfür küpü.
@@ -257,6 +258,7 @@ subtitles.gamedropsbackport.entity.cushion.place=Minder yerleştirildi
 subtitles.gamedropsbackport.entity.cushion.sit=Mindere oturdu
 # --- babies ---
 config.gamedropsbackport.babies.babyModels=Yavru modelleri
+config.gamedropsbackport.babies.adultRabbit=Yetişkin tavşan
 tile.gamedropsbackport.golden_dandelion.name=Altın Karahindiba
 tile.gamedropsbackport.potted_golden_dandelion.name=Altın Karahindiba Saksısı
 subtitles.gamedropsbackport.block.note_block.note=Nota Bloğu çalındı

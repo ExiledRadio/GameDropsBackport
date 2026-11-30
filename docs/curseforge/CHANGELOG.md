@@ -22,6 +22,7 @@ Minecraft's 26.4 game drop, Deep Freeze, and fixes. 26.4 is still in pre-release
 *   **Smaller 26.x fixes**: a lone dark oak sapling can't be bone mealed, players can't trample farmland inside a server's spawn protection, and a named skeleton trap horse no longer vanishes.
 *   **Sulfur cubes, geysers and straw beds**: boats no longer scoop up sulfur cubes, geysers leave the ender dragon alone, a hoe is the straw bed's tool, and sleeping in a straw bed counts as "Times Slept in a Straw Bed".
 *   **Mobs on a lead or riding something no longer despawn**, as in 26.1: leashed squid and ocelots, and the other backports' leashed mobs, stay put.
+*   **26.1's adult rabbit**: the new model and textures for every rabbit (the killer bunny and Toast too), with its hop, and a resting rabbit sits up and looks around now and then.
 *   **Teleport trails**: endermen, shulkers and players eating chorus fruit leave a trail of portal particles where they teleport, as in 26.3.
 *   **Dispensers and sulfur cubes**: a dispenser with shears cuts the block out of a sulfur cube in front of it, and a dispenser no longer puts armor on a sulfur cube, as in 26.2.
 *   **With Backport Core 1.5.0**: placing a cushion and a dispenser shearing a sulfur cube are heard by sculk sensors (with Wild Update Backport), and Adventuring Time asks for the sulfur caves and the dappled forest, as in 26.2 and 26.3.

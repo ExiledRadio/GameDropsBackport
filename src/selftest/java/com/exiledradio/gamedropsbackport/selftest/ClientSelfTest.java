@@ -298,6 +298,8 @@ public final class ClientSelfTest {
         new ClientScenes(this, mc).add(this.steps);
         // The other backports' babies (Trails & Tales, Wild Update), when their dev jars are on the classpath.
         new FamilyBabyScene(this, mc).add(this.steps);
+        // 26.1's adult rabbit: every variant at rest, sitting up, hopping, and with its setting off.
+        new AdultRabbitScene(this, mc).add(this.steps);
         // 26.3's off-map player marker (Core's P43): a map 2000 blocks east, held, shows the pointed marker facing west.
         this.steps.add(() -> {
             net.minecraft.entity.player.EntityPlayerMP sp = mc.getIntegratedServer().getPlayerList().getPlayerByUUID(mc.player.getUniqueID());

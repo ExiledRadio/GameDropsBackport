@@ -104,7 +104,7 @@ public class BlockPoplarSapling extends BlockBush implements IGrowable {
         // the tree does not fit.
         BlockPoplarLeaves.Color color = BlockPoplarLeaves.Color.values()[rand.nextInt(3)];
         world.setBlockState(pos, Blocks.AIR.getDefaultState(), 4);
-        if (!PoplarFeatures.tree(world, rand, pos, color, false)) {
+        if (!PoplarFeatures.tree(world, rand, pos, color, false, false)) {
             world.setBlockState(pos, state, 4);
         }
     }

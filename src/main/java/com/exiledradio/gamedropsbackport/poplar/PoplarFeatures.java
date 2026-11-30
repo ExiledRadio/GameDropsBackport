@@ -130,11 +130,22 @@ public final class PoplarFeatures {
      * @return false if it did not fit (nothing is placed then)
      */
     public static boolean tree(World world, Random rand, BlockPos origin, BlockPoplarLeaves.Color color, boolean leafLitter) {
+        return tree(world, rand, origin, color, leafLitter, true);
+    }
+
+    /**
+     * As {@link #tree(World, Random, BlockPos, BlockPoplarLeaves.Color, boolean)}. worldgen: where Dynamic Trees has
+     * the poplar but refuses the spot, nothing grows (true), or the static poplar does, as a sapling's growth (false).
+     */
+    public static boolean tree(World world, Random rand, BlockPos origin, BlockPoplarLeaves.Color color, boolean leafLitter,
+            boolean worldgen) {
         if (PoplarContent.set == null) {
             return false;
         }
         // With Dynamic Trees - Backport, a dynamic poplar of this color grows here instead, with this tree's decorators.
-        if (com.exiledradio.backportcore.compat.DynamicTrees.grow(world, origin, rand, "dtbackport:" + color.name + "poplar")) {
+        String species = "dtbackport:" + color.name + "poplar";
+        boolean dynamic = com.exiledradio.backportcore.compat.DynamicTrees.has(world, origin, species);
+        if (dynamic && com.exiledradio.backportcore.compat.DynamicTrees.grow(world, origin, rand, species)) {
             List<BlockPos> trunk = dynamicTrunk(world, origin);
             if (leafLitter) {
                 leafLitter(world, rand, trunk, 96, 4, 2, false);
@@ -144,6 +155,9 @@ public final class PoplarFeatures {
             shelfMushrooms(world, rand, trunk, SHELF_STANDING, DT_SHELF_MIN, DT_SHELF_MAX);
             fullTrunkUnderMushrooms(world, trunk);
             return true;
+        }
+        if (dynamic && worldgen) {
+            return false;   // Dynamic Trees refused the spot (its soil, no room): nothing grows, as in its own worldgen
         }
         IBlockState log = PoplarContent.set.log.getDefaultState().withProperty(BlockRotatedPillar.AXIS, EnumFacing.Axis.Y);
         Block leavesBlock = color == BlockPoplarLeaves.Color.RED ? PoplarContent.redLeaves
@@ -664,9 +678,12 @@ public final class PoplarFeatures {
             }
             if (kind == 3) {
                 if (((net.minecraft.block.BlockBush) Blocks.SAPLING).canBlockStay(world, pos, Blocks.SAPLING.getDefaultState())
-                        && !com.exiledradio.backportcore.compat.DynamicTrees.grow(world, pos, rand, "dynamictrees:spruce")) {
-                    // Dynamic Trees grows its own spruce here when installed, as it does in every other biome.
+                        && !com.exiledradio.backportcore.compat.DynamicTrees.has(world, pos, "dynamictrees:spruce")) {
                     new WorldGenTaiga2(false).generate(world, rand, pos);
+                } else if (((net.minecraft.block.BlockBush) Blocks.SAPLING).canBlockStay(world, pos, Blocks.SAPLING.getDefaultState())) {
+                    // Dynamic Trees grows its own spruce here when installed, as it does in every other biome; a
+                    // spot it refuses stays empty.
+                    com.exiledradio.backportcore.compat.DynamicTrees.grow(world, pos, rand, "dynamictrees:spruce");
                 }
                 continue;
             }

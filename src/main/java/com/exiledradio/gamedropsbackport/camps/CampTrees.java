@@ -99,7 +99,11 @@ final class CampTrees {
 
     /** The tree, or Dynamic Trees' where it grows its own in the biome (Backport Core's {@code DynamicTrees.grow}). */
     static void grow(World world, BlockPos pos, Random random, String feature, Supplier<WorldGenerator> tree) {
-        if (!soil(world, pos) || com.exiledradio.backportcore.compat.DynamicTrees.grow(world, pos, random, feature)) {
+        if (!soil(world, pos)) {
+            return;
+        }
+        if (com.exiledradio.backportcore.compat.DynamicTrees.has(world, pos, feature)) {
+            com.exiledradio.backportcore.compat.DynamicTrees.grow(world, pos, random, feature);   // a refused spot stays empty, as in Dynamic Trees' worldgen
             return;
         }
         WorldGenerator gen = tree.get();

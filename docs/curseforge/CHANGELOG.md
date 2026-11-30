@@ -1,3 +1,9 @@
+# 1.1.1
+
+*   With Dynamic Trees - Backport: where Dynamic Trees refuses a tree's spot (its soil, no room), worldgen leaves it empty, as Dynamic Trees' own worldgen does, instead of placing a static poplar or spruce (camps included) there.
+
+Needs Backport Core 1.5.1 or newer.
+
 # 1.1.0
 
 Minecraft's 26.4 game drop, Deep Freeze, and fixes. 26.4 is still in pre-release: this follows 26.4 Pre-Release 2, and an update will match the full release.

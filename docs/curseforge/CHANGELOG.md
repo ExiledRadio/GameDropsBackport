@@ -1,3 +1,9 @@
+# 1.2.0
+
+*   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
+
+Needs Backport Core 1.6.0 or newer.
+
 # 1.1.1
 
 *   With Dynamic Trees - Backport: where Dynamic Trees refuses a tree's spot (its soil, no room), worldgen leaves it empty, as Dynamic Trees' own worldgen does, instead of placing a static poplar or spruce (camps included) there.

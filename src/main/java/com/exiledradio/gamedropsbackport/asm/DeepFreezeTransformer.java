@@ -1,5 +1,6 @@
 package com.exiledradio.gamedropsbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -65,16 +66,16 @@ public final class DeepFreezeTransformer implements IClassTransformer {
                 return frosted(bytes);
             }
         } catch (RuntimeException e) {
-            Asm.LOG.error("26.4 patch of {} failed; the class is left as it was.", transformedName, e);
+            GameDropsCore.LOG.error("26.4 patch of {} failed; the class is left as it was.", transformedName, e);
         }
         return bytes;
     }
 
     private static byte[] snow(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "canPlaceBlockAt", "func_176196_c", "(" + D_WORLD + D_POS + ")Z");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "canPlaceBlockAt", "func_176196_c", "(" + D_WORLD + D_POS + ")Z");
         if (m == null) {
-            Asm.LOG.warn("P8 snow on packed ice: {}.canPlaceBlockAt not found; patch skipped.", SNOW);
+            GameDropsCore.LOG.warn("P8 snow on packed ice: {}.canPlaceBlockAt not found; patch skipped.", SNOW);
             return bytes;
         }
         int n = 0;
@@ -86,21 +87,21 @@ public final class DeepFreezeTransformer implements IClassTransformer {
             }
         }
         if (n == 0) {
-            Asm.LOG.warn("P8 snow on packed ice: no Blocks.PACKED_ICE in {}.canPlaceBlockAt; patch skipped.", SNOW);
+            GameDropsCore.LOG.warn("P8 snow on packed ice: no Blocks.PACKED_ICE in {}.canPlaceBlockAt; patch skipped.", SNOW);
             return bytes;
         }
         appliedP8 = true;
-        Asm.LOG.info("P8 snow on packed ice: patched {}.canPlaceBlockAt.", SNOW);
-        return Asm.write(node);
+        GameDropsCore.LOG.info("P8 snow on packed ice: patched {}.canPlaceBlockAt.", SNOW);
+        return AsmUtil.write(node);
     }
 
     private static byte[] mushroom(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
+        ClassNode node = AsmUtil.read(bytes);
         String stayDesc = "(" + D_WORLD + D_POS + D_STATE + ")Z";
-        MethodNode stay = Asm.method(node, "canBlockStay", "func_180671_f", stayDesc);
-        MethodNode tick = Asm.method(node, "updateTick", "func_180650_b", "(" + D_WORLD + D_POS + D_STATE + "Ljava/util/Random;)V");
+        MethodNode stay = AsmUtil.method(node, "canBlockStay", "func_180671_f", stayDesc);
+        MethodNode tick = AsmUtil.method(node, "updateTick", "func_180650_b", "(" + D_WORLD + D_POS + D_STATE + "Ljava/util/Random;)V");
         if (stay == null || tick == null) {
-            Asm.LOG.warn("P9 mushrooms: {}.canBlockStay or updateTick not found; patch skipped.", MUSHROOM);
+            GameDropsCore.LOG.warn("P9 mushrooms: {}.canBlockStay or updateTick not found; patch skipped.", MUSHROOM);
             return bytes;
         }
         InsnList test = new InsnList();
@@ -119,19 +120,19 @@ public final class DeepFreezeTransformer implements IClassTransformer {
                 n++;
             }
         }
-        if (n == 0 || !Asm.ifAtHead(stay, test, body)) {
-            Asm.LOG.warn("P9 mushrooms: {} has no canBlockStay call in updateTick or canBlockStay starts on a frame; patch skipped.", MUSHROOM);
+        if (n == 0 || !AsmUtil.ifAtHead(node, stay, test, body)) {
+            GameDropsCore.LOG.warn("P9 mushrooms: {} has no canBlockStay call in updateTick or canBlockStay starts on a frame; patch skipped.", MUSHROOM);
             return bytes;
         }
         appliedP9 = true;
-        Asm.LOG.info("P9 mushrooms: patched {}.canBlockStay and {} spread checks.", MUSHROOM, n);
-        return Asm.write(node);
+        GameDropsCore.LOG.info("P9 mushrooms: patched {}.canBlockStay and {} spread checks.", MUSHROOM, n);
+        return AsmUtil.write(node);
     }
 
     private static byte[] breakable(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
+        ClassNode node = AsmUtil.read(bytes);
         String desc = "(" + D_STATE + "Lnet/minecraft/world/IBlockAccess;" + D_POS + "Lnet/minecraft/util/EnumFacing;)Z";
-        MethodNode m = Asm.method(node, "shouldSideBeRendered", "func_176225_a", desc);
+        MethodNode m = AsmUtil.method(node, "shouldSideBeRendered", "func_176225_a", desc);
         if (m == null) {
             // A dedicated server's class has no client method: nothing to do there.
             return bytes;
@@ -144,18 +145,18 @@ public final class DeepFreezeTransformer implements IClassTransformer {
         InsnList ret = new InsnList();
         ret.add(new InsnNode(Opcodes.ICONST_0));
         ret.add(new InsnNode(Opcodes.IRETURN));
-        Asm.headReturnIf(m, loads, HOOKS, "iceFaceHidden",
+        AsmUtil.headReturnIf(m, loads, HOOKS, "iceFaceHidden",
                 "(Lnet/minecraft/block/Block;Lnet/minecraft/world/IBlockAccess;" + D_POS + "Lnet/minecraft/util/EnumFacing;)Z", ret);
         appliedP10 = true;
-        Asm.LOG.info("P10 ice faces: patched {}.shouldSideBeRendered.", BREAKABLE);
-        return Asm.write(node);
+        GameDropsCore.LOG.info("P10 ice faces: patched {}.shouldSideBeRendered.", BREAKABLE);
+        return AsmUtil.write(node);
     }
 
     private static byte[] frosted(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "slightlyMelt", "func_185681_a", "(" + D_WORLD + D_POS + D_STATE + "Ljava/util/Random;Z)V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "slightlyMelt", "func_185681_a", "(" + D_WORLD + D_POS + D_STATE + "Ljava/util/Random;Z)V");
         if (m == null) {
-            Asm.LOG.warn("P11 frosted ice: {}.slightlyMelt not found; patch skipped.", FROSTED);
+            GameDropsCore.LOG.warn("P11 frosted ice: {}.slightlyMelt not found; patch skipped.", FROSTED);
             return bytes;
         }
         InsnList call = new InsnList();
@@ -165,7 +166,7 @@ public final class DeepFreezeTransformer implements IClassTransformer {
         call.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "frostedIceCracks", "(" + D_WORLD + D_POS + D_STATE + ")V", false));
         m.instructions.insert(call);
         appliedP11 = true;
-        Asm.LOG.info("P11 frosted ice: patched {}.slightlyMelt.", FROSTED);
-        return Asm.write(node);
+        GameDropsCore.LOG.info("P11 frosted ice: patched {}.slightlyMelt.", FROSTED);
+        return AsmUtil.write(node);
     }
 }

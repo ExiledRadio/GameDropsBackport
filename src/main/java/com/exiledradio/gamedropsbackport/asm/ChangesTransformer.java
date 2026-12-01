@@ -1,5 +1,6 @@
 package com.exiledradio.gamedropsbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -80,7 +81,7 @@ public final class ChangesTransformer implements IClassTransformer {
                 return chat(bytes);
             }
         } catch (RuntimeException e) {
-            Asm.LOG.error("Changes patch of {} failed; the class is left as it was.", transformedName, e);
+            GameDropsCore.LOG.error("Changes patch of {} failed; the class is left as it was.", transformedName, e);
         }
         return bytes;
     }
@@ -88,10 +89,10 @@ public final class ChangesTransformer implements IClassTransformer {
     // P1 -------------------------------------------------------------------------------------------
 
     private static byte[] bed(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "onLanded", "func_176216_a", "(Lnet/minecraft/world/World;Lnet/minecraft/entity/Entity;)V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "onLanded", "func_176216_a", "(Lnet/minecraft/world/World;Lnet/minecraft/entity/Entity;)V");
         if (m == null) {
-            Asm.LOG.warn("P1 bed bounce: {}.onLanded not found; patch skipped.", BED);
+            GameDropsCore.LOG.warn("P1 bed bounce: {}.onLanded not found; patch skipped.", BED);
             return bytes;
         }
         int n = 0;
@@ -102,21 +103,21 @@ public final class ChangesTransformer implements IClassTransformer {
             }
         }
         if (n == 0) {
-            Asm.LOG.warn("P1 bed bounce: no 0.66 in {}.onLanded; patch skipped.", BED);
+            GameDropsCore.LOG.warn("P1 bed bounce: no 0.66 in {}.onLanded; patch skipped.", BED);
             return bytes;
         }
         appliedP1 = true;
-        Asm.LOG.info("P1 bed bounce: patched {}.onLanded.", BED);
-        return Asm.write(node);
+        GameDropsCore.LOG.info("P1 bed bounce: patched {}.onLanded.", BED);
+        return AsmUtil.write(node);
     }
 
     // P2 -------------------------------------------------------------------------------------------
 
     private static byte[] enderman(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "attackEntityFrom", "func_70097_a", "(" + D_DAMAGE + "F)Z");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "attackEntityFrom", "func_70097_a", "(" + D_DAMAGE + "F)Z");
         if (m == null) {
-            Asm.LOG.warn("P2 riding endermen: {}.attackEntityFrom not found; patch skipped.", ENDERMAN);
+            GameDropsCore.LOG.warn("P2 riding endermen: {}.attackEntityFrom not found; patch skipped.", ENDERMAN);
             return bytes;
         }
         InsnList test = new InsnList();
@@ -131,22 +132,22 @@ public final class ChangesTransformer implements IClassTransformer {
         // The method's own name (MCP in dev, SRG in a real game) is the super method's.
         body.add(new MethodInsnNode(Opcodes.INVOKESPECIAL, node.superName, m.name, m.desc, false));
         body.add(new InsnNode(Opcodes.IRETURN));
-        if (!Asm.ifAtHead(m, test, body)) {
-            Asm.LOG.warn("P2 riding endermen: {}.attackEntityFrom starts on a frame; patch skipped.", ENDERMAN);
+        if (!AsmUtil.ifAtHead(node, m, test, body)) {
+            GameDropsCore.LOG.warn("P2 riding endermen: {}.attackEntityFrom starts on a frame; patch skipped.", ENDERMAN);
             return bytes;
         }
         appliedP2 = true;
-        Asm.LOG.info("P2 riding endermen: patched {}.attackEntityFrom.", ENDERMAN);
-        return Asm.write(node);
+        GameDropsCore.LOG.info("P2 riding endermen: patched {}.attackEntityFrom.", ENDERMAN);
+        return AsmUtil.write(node);
     }
 
     // P3 -------------------------------------------------------------------------------------------
 
     private static byte[] living(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "despawnEntity", "func_70623_bb", "()V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "despawnEntity", "func_70623_bb", "()V");
         if (m == null) {
-            Asm.LOG.warn("P3 persistent mobs idle: {}.despawnEntity not found; patch skipped.", LIVING);
+            GameDropsCore.LOG.warn("P3 persistent mobs idle: {}.despawnEntity not found; patch skipped.", LIVING);
             return bytes;
         }
         InsnList test = new InsnList();
@@ -155,22 +156,22 @@ public final class ChangesTransformer implements IClassTransformer {
                 "(Lnet/minecraft/entity/EntityLiving;)Z", false));
         InsnList body = new InsnList();
         body.add(new InsnNode(Opcodes.RETURN));
-        if (!Asm.ifAtHead(m, test, body)) {
-            Asm.LOG.warn("P3 persistent mobs idle: {}.despawnEntity starts on a frame; patch skipped.", LIVING);
+        if (!AsmUtil.ifAtHead(node, m, test, body)) {
+            GameDropsCore.LOG.warn("P3 persistent mobs idle: {}.despawnEntity starts on a frame; patch skipped.", LIVING);
             return bytes;
         }
         appliedP3 = true;
-        Asm.LOG.info("P3 persistent mobs idle: patched {}.despawnEntity.", LIVING);
-        return Asm.write(node);
+        GameDropsCore.LOG.info("P3 persistent mobs idle: patched {}.despawnEntity.", LIVING);
+        return AsmUtil.write(node);
     }
 
     // P4 -------------------------------------------------------------------------------------------
 
     private static byte[] witch(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "attackEntityWithRangedAttack", "func_82196_d", "(Lnet/minecraft/entity/EntityLivingBase;F)V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "attackEntityWithRangedAttack", "func_82196_d", "(Lnet/minecraft/entity/EntityLivingBase;F)V");
         if (m == null) {
-            Asm.LOG.warn("P4 witch throws: {}.attackEntityWithRangedAttack not found; patch skipped.", WITCH);
+            GameDropsCore.LOG.warn("P4 witch throws: {}.attackEntityWithRangedAttack not found; patch skipped.", WITCH);
             return bytes;
         }
         int n = 0;
@@ -185,21 +186,21 @@ public final class ChangesTransformer implements IClassTransformer {
             }
         }
         if (n != 1) {
-            Asm.LOG.warn("P4 witch throws: {} shoot calls in {}; patch skipped.", n, WITCH);
+            GameDropsCore.LOG.warn("P4 witch throws: {} shoot calls in {}; patch skipped.", n, WITCH);
             return bytes;
         }
         appliedP4 = true;
-        Asm.LOG.info("P4 witch throws: patched {}.attackEntityWithRangedAttack.", WITCH);
-        return Asm.write(node);
+        GameDropsCore.LOG.info("P4 witch throws: patched {}.attackEntityWithRangedAttack.", WITCH);
+        return AsmUtil.write(node);
     }
 
     // P5 -------------------------------------------------------------------------------------------
 
     private static byte[] sunHelmet(byte[] bytes, String target) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "onLivingUpdate", "func_70636_d", "()V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "onLivingUpdate", "func_70636_d", "()V");
         if (m == null) {
-            Asm.LOG.warn("P5 sun helmet: {}.onLivingUpdate not found; patch skipped.", target);
+            GameDropsCore.LOG.warn("P5 sun helmet: {}.onLivingUpdate not found; patch skipped.", target);
             return bytes;
         }
         int n = 0;
@@ -215,22 +216,22 @@ public final class ChangesTransformer implements IClassTransformer {
             }
         }
         if (n != 1) {
-            Asm.LOG.warn("P5 sun helmet: {} setItemDamage calls in {}.onLivingUpdate; patch skipped.", n, target);
+            GameDropsCore.LOG.warn("P5 sun helmet: {} setItemDamage calls in {}.onLivingUpdate; patch skipped.", n, target);
             return bytes;
         }
         appliedP5++;
-        Asm.LOG.info("P5 sun helmet: patched {}.onLivingUpdate.", target);
-        return Asm.write(node);
+        GameDropsCore.LOG.info("P5 sun helmet: patched {}.onLivingUpdate.", target);
+        return AsmUtil.write(node);
     }
 
     // P7 -------------------------------------------------------------------------------------------
 
     private static byte[] chat(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
+        ClassNode node = AsmUtil.read(bytes);
         String packet = "Lnet/minecraft/network/play/client/CPacketChatMessage;";
-        MethodNode m = Asm.method(node, "processChatMessage", "func_147354_a", "(" + packet + ")V");
+        MethodNode m = AsmUtil.method(node, "processChatMessage", "func_147354_a", "(" + packet + ")V");
         if (m == null) {
-            Asm.LOG.warn("P7 spam counters: {}.processChatMessage not found; patch skipped.", NET_PLAY);
+            GameDropsCore.LOG.warn("P7 spam counters: {}.processChatMessage not found; patch skipped.", NET_PLAY);
             return bytes;
         }
         AbstractInsnNode limit = null;
@@ -242,7 +243,7 @@ public final class ChangesTransformer implements IClassTransformer {
             }
         }
         if (n != 1) {
-            Asm.LOG.warn("P7 spam counters: {} spam limits in {}.processChatMessage; patch skipped.", n, NET_PLAY);
+            GameDropsCore.LOG.warn("P7 spam counters: {} spam limits in {}.processChatMessage; patch skipped.", n, NET_PLAY);
             return bytes;
         }
         InsnList test = new InsnList();
@@ -252,8 +253,8 @@ public final class ChangesTransformer implements IClassTransformer {
                 "(Lnet/minecraft/network/NetHandlerPlayServer;" + packet + ")Z", false));
         InsnList body = new InsnList();
         body.add(new InsnNode(Opcodes.RETURN));
-        if (!Asm.ifAtHead(m, test, body)) {
-            Asm.LOG.warn("P7 spam counters: {}.processChatMessage starts on a frame; patch skipped.", NET_PLAY);
+        if (!AsmUtil.ifAtHead(node, m, test, body)) {
+            GameDropsCore.LOG.warn("P7 spam counters: {}.processChatMessage starts on a frame; patch skipped.", NET_PLAY);
             return bytes;
         }
         // The limit: `this` (slot 0, read again right after) and the hook, in place of the constant; same stack.
@@ -263,7 +264,7 @@ public final class ChangesTransformer implements IClassTransformer {
         m.instructions.insertBefore(limit, call);
         m.instructions.remove(limit);
         appliedP6 = true;
-        Asm.LOG.info("P7 spam counters: patched {}.processChatMessage.", NET_PLAY);
-        return Asm.write(node);
+        GameDropsCore.LOG.info("P7 spam counters: patched {}.processChatMessage.", NET_PLAY);
+        return AsmUtil.write(node);
     }
 }

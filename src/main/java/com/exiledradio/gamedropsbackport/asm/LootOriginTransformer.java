@@ -1,5 +1,6 @@
 package com.exiledradio.gamedropsbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -31,10 +32,10 @@ public final class LootOriginTransformer implements IClassTransformer {
             return bytes;
         }
         try {
-            ClassNode node = Asm.read(bytes);
-            MethodNode m = Asm.method(node, "fillWithLoot", "func_184281_d", "(Lnet/minecraft/entity/player/EntityPlayer;)V");
+            ClassNode node = AsmUtil.read(bytes);
+            MethodNode m = AsmUtil.method(node, "fillWithLoot", "func_184281_d", "(Lnet/minecraft/entity/player/EntityPlayer;)V");
             if (m == null) {
-                Asm.LOG.warn("P6 (loot origin): TileEntityLockableLoot.fillWithLoot not found; camp loot rolls at the player.");
+                GameDropsCore.LOG.warn("P6 (loot origin): TileEntityLockableLoot.fillWithLoot not found; camp loot rolls at the player.");
                 return bytes;
             }
             for (AbstractInsnNode insn = m.instructions.getFirst(); insn != null; insn = insn.getNext()) {
@@ -47,10 +48,10 @@ public final class LootOriginTransformer implements IClassTransformer {
             head.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOK, "enter", "(Lnet/minecraft/tileentity/TileEntity;)V", false));
             m.instructions.insert(head);
             appliedP6 = true;
-            Asm.LOG.info("P6 (loot origin): TileEntityLockableLoot.fillWithLoot patched.");
-            return Asm.write(node);
+            GameDropsCore.LOG.info("P6 (loot origin): TileEntityLockableLoot.fillWithLoot patched.");
+            return AsmUtil.write(node);
         } catch (RuntimeException e) {
-            Asm.LOG.error("P6 (loot origin) failed; the class is left as it was.", e);
+            GameDropsCore.LOG.error("P6 (loot origin) failed; the class is left as it was.", e);
             return bytes;
         }
     }

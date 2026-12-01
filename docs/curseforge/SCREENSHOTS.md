@@ -63,3 +63,45 @@ Save each shot as JPEG, under 2 MB (CurseForge's limit), with the name below, th
   structure of the kind rolled (camps, villages, mineshafts and so on, out to Core's 100 rings). Opening the chest
   again gives nothing, so the map stays in your inventory.
 * Killing a sulfur cube splits it, as with a magma cube. The scripts set `Size:0` before every `/kill`.
+
+## Revamp, 2026-12-01 (REVAMP_PLAN R2, R3, R5)
+
+A hero shot, a lived-in soft blocks scene, one sulfur cave shot in place of three, clean World Options and Game Rules
+captures, and two GIFs. The drafts were approved on 2026-12-01; the finals are still to be taken.
+
+* **Where the scenes are built:** a copy of `GameDropsShowcase` at `G:\VBPTest\showcase-tntgd\gd` (Forge 2860, ports
+  25746/25747, the 1.5.1 jar set from `showcase119\mods` plus the SceneAct mod). Start it with
+  `bash G:\VBPTest\showcase-tntgd\gd\tools\start_server.sh`. Scene scripts: `gd\tools\scenes\gd11_babyring.py` and
+  `gd9b_softlife.py`. The cave's hidden lights were placed by hand and are saved in that world.
+* **Dead sulfur pools:** potent sulfur placed by the scene scripts and templates (without block updates) stays in its
+  `dry` state, so the original world's pools never bubble or erupt. All 33 blocks were re-placed in this copy and
+  the spring's block set `dormant`. The Backport Showcase copy of the world most likely has the same dead pools, so
+  use this copy for the finals.
+* **Finals:** shoot in Backport Showcase with the family Complementary preset (`SCENES.md`), with this world copied
+  in as a new save. Only the World Options and Game Rules captures are exempt from shaders. The draft frames came
+  from a shader-on scratch client, for framing only; none get uploaded.
+* **Brightness** is `lumcheck.py`'s mean of the draft (the gate is 60).
+
+### Stills
+
+| File | Replaces | `/tp` (x y z yaw pitch) | Time | In frame | Draft brightness |
+| --- | --- | --- | --- | --- | --- |
+| `gd-hero-babies` | `01-gd-babies` (first image) | `/tp @p 188.3 88.4 229.5 -90 13` | 9000, clear | An echo of the V&P villager shot: sixteen 26.1 babies in a semicircle around a potted golden dandelion on a stone pad, golden dandelions between them, a baby sniffer and baby camel at the ends, a fence arc with a cow and a pig (the mothers) outside it, poplars behind. An oak-leaf shrub hides the camp tent | 116 |
+| `gd-sulfur-caves` | `08`, `09` and `10` (one shot for the cave section; the cube GIF covers the cube) | `/tp @p 176 66.4 175 -95 15` | 6000 | The sulfur cave with sulfur cubes, the gassing potent sulfur pool and the spikes, lit with hidden light blocks | 79 |
+| `gd-soft-blocks` | `06-gd-soft-blocks` (the empty terrace) | `/tp @p 106.6 103.3 209.4 182 33` | 4500, clear | The same garden terrace in use: tamed cats sitting on the sofa cushions, a wolf on the rug, a librarian villager | 123 |
+| `gd-world-options` | `12-gd-world-options` | singleplayer, pause menu, World Options | n/a | Full frame at GUI scale 4 | 69 |
+| `gd-game-rules` | `13-gd-game-rules` | singleplayer, pause menu, World Options, Edit | n/a | Full frame at GUI scale 4. The draft has a hover tooltip (the scratch client couldn't move the cursor), so take the final by hand with the mouse off the list | 62 |
+
+### GIFs
+
+Captured with the GIF tools in `G:\VBPTest\showcase-tntgd\tools`, then `mkgif.py`: full frames, no transparency, one
+palette, under 4 MB. That size cap holds full frames to about 640 px wide.
+
+| File | Section | Camera | What happens |
+| --- | --- | --- | --- |
+| `gd-sulfur-spring.gif` | Sulfur caves (the spring) | `185.6 93.5 194 141 4`, time 6000 (`gif_spring.py`) | The spring's pool bubbles and gives off gas, then the geyser erupts (`blockdata 179 86 185 {countdown:1}` cues it) |
+| `gd-sulfur-cube.gif` | The sulfur cube | `170.5 89.4 197.6 180 -16`, time 6000 (`gif_cube.py`) | A sulfur cube holding planks (the bouncy kind; a slime block does not bounce it) drops onto a sulfur floor and bounces |
+
+### Known limits found while shooting
+
+* Set a sulfur cube to `Size:0` before killing it, or it splits.

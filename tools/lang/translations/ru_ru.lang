@@ -147,7 +147,3 @@ config.gamedropsbackport.changes.steeringBoost.tooltip=Удочка с морк�
 config.gamedropsbackport.changes.dragonPerchThrown=Сидящий дракон не замечает брошенного
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=Сидящий эндер-дракон не получает урона от снежков, яиц, ледышек и других брошенных предметов (26.4).
 tile.gamedropsbackport.shelf_mushroom_sprout.name=Росток трутовика
-config.gamedropsbackport.biomes=Биомы
-config.gamedropsbackport.biomes.tooltip=Как часто генерируются биомы этого мода.
-config.gamedropsbackport.biomes.weights=Веса
-config.gamedropsbackport.biomes.weights.tooltip=Как часто генерируется каждый биом, в виде 'biome=number': 1 — по умолчанию, 2 — вдвое чаще, 0.5 — вдвое реже, 0 — отключить. Меняются только чанки, сгенерированные с этого момента; уже сгенерированные чанки сохраняют свои биомы. В мирах 1.18 из Caves & Cliffs они размещаются по климату, поэтому там только 0 влияет на серные пещеры и ледяные пещеры (где Caves & Cliffs не создаёт их сам).

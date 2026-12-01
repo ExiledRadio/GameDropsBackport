@@ -74,8 +74,6 @@ config.gamedropsbackport.frostbite.tooltip=Il brinato di 26.4, le palle di ghiac
 config.gamedropsbackport.frostbite.enabled.tooltip=Se disattivato, non viene registrato nulla, e un mondo che li contiene già li perde.
 config.gamedropsbackport.jukebox.tooltip=Le playlist dei giradischi di 26.4 (i dischi in un baule sopra) e il disco musicale Flurry.
 config.gamedropsbackport.jukebox.enabled.tooltip=Se disattivato, non viene registrato nulla, e un mondo che li contiene già li perde.
-config.gamedropsbackport.biomes.tooltip=Quanto spesso vengono generati i biomi di questa mod.
-config.gamedropsbackport.biomes.weights.tooltip=Quanto spesso viene generato ogni bioma, nel formato 'biome=number': 1 è il valore predefinito, 2 lo raddoppia, 0.5 lo dimezza, 0 lo disattiva. Cambiano solo i chunk generati d'ora in poi; i chunk già generati mantengono i loro biomi. I mondi 1.18 di Caves & Cliffs li dispongono in base al clima, quindi lì solo 0 cambia le caverne di zolfo e le caverne di ghiaccio (dove Caves & Cliffs non le genera da sé).
 # --- end config tooltips ---
 
 # --- common ---
@@ -564,9 +562,6 @@ item.record.flurry.desc=Hyper Potions — Flurry
 config.gamedropsbackport.jukebox=Giradischi
 config.gamedropsbackport.jukebox.enabled=Attivato
 
-# --- biomes ---
-config.gamedropsbackport.biomes=Biomi
-config.gamedropsbackport.biomes.weights=Pesi
 
 # --- changes264 ---
 subtitles.gamedropsbackport.block.ice.ambient=Ghiaccio risuona

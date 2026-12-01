@@ -74,8 +74,6 @@ config.gamedropsbackport.frostbite.tooltip=Der Erfrorene von 26.4, Eiskugeln, de
 config.gamedropsbackport.frostbite.enabled.tooltip=Ausgeschaltet wird nichts registriert, und eine Welt, die sie enthält, verliert sie.
 config.gamedropsbackport.jukebox.tooltip=Die Wiedergabelisten der Plattenspieler von 26.4 (die Schallplatten in einer Truhe darauf) und die Schallplatte Flurry.
 config.gamedropsbackport.jukebox.enabled.tooltip=Ausgeschaltet wird nichts registriert, und eine Welt, die sie enthält, verliert sie.
-config.gamedropsbackport.biomes.tooltip=Wie oft die Biome dieses Mods generiert werden.
-config.gamedropsbackport.biomes.weights.tooltip=Wie oft jedes Biom generiert wird, als 'biome=number': 1 ist der Standard, 2 verdoppelt es, 0.5 halbiert es, 0 schaltet es ab. Nur ab jetzt generierte Chunks ändern sich; bereits generierte Chunks behalten ihre Biome. Die 1.18-Welten von Caves & Cliffs platzieren sie nach dem Klima, dort ändert nur 0 die Schwefelhöhlen und Eishöhlen (wo Caves & Cliffs sie nicht selbst erzeugt).
 # --- end config tooltips ---
 
 # --- common ---
@@ -564,9 +562,6 @@ item.record.flurry.desc=Hyper Potions – Flurry
 config.gamedropsbackport.jukebox=Plattenspieler
 config.gamedropsbackport.jukebox.enabled=Aktiviert
 
-# --- biomes ---
-config.gamedropsbackport.biomes=Biome
-config.gamedropsbackport.biomes.weights=Gewichtung
 
 # --- changes264 ---
 subtitles.gamedropsbackport.block.ice.ambient=Eis hallt nach

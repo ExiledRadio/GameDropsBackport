@@ -94,21 +94,6 @@ public final class ModConfig {
     @Config.Comment("26.4's jukebox playlists (the discs in a chest on top) and the music disc Flurry.")
     public static final Jukebox jukebox = new Jukebox();
 
-    @Setting.Feature(icon = "gamedropsbackport:red_shrub|minecraft:tallgrass@1")
-    @Config.LangKey("config.gamedropsbackport.biomes")
-    @Config.Comment("How often this mod's biomes generate.")
-    public static final Biomes biomes = new Biomes();
-
-    public static final class Biomes {
-        @Config.RequiresWorldRestart
-        @Config.Comment({"How often each biome generates, as 'biome=number': 1 is the default, 2 doubles it, 0.5 halves it, 0 turns",
-                "it off. Only chunks generated from now on change; chunks already generated keep their biomes.",
-                "Caves & Cliffs' 1.18 worlds place them by climate, so there only 0 changes the sulfur and ice caves (where",
-                "Caves & Cliffs does not make them itself)."})
-        @Setting.NewChunks
-        @Config.LangKey("config.gamedropsbackport.biomes.weights")
-        public String[] weights = {"dappled_forest=1", "sulfur_caves=1", "ice_caves=1"};
-    }
 
     public static final class Jukebox {
         @Config.RequiresMcRestart

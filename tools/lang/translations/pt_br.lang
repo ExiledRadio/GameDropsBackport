@@ -147,7 +147,3 @@ config.gamedropsbackport.changes.steeringBoost.tooltip=Uma vara com cenoura impu
 config.gamedropsbackport.changes.dragonPerchThrown=Dragão pousado ignora arremessos
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=Um Dragão de Ender pousado não sofre dano de bolas de neve, ovos, bolas de gelo ou outras coisas arremessadas (26.4).
 tile.gamedropsbackport.shelf_mushroom_sprout.name=Broto de políporo
-config.gamedropsbackport.biomes=Biomas
-config.gamedropsbackport.biomes.tooltip=Com que frequência os biomas deste mod são gerados.
-config.gamedropsbackport.biomes.weights=Pesos
-config.gamedropsbackport.biomes.weights.tooltip=Com que frequência cada bioma é gerado, como 'biome=number': 1 é o padrão, 2 dobra, 0.5 reduz pela metade e 0 desativa. Só mudam os chunks gerados daqui em diante; os chunks já gerados mantêm seus biomas. Os mundos 1.18 do Caves & Cliffs os posicionam pelo clima, então lá só 0 muda as cavernas de enxofre e as cavernas de gelo (onde o Caves & Cliffs não as gera por conta própria).

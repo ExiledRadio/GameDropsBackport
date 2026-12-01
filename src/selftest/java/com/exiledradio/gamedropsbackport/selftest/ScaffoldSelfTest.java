@@ -57,16 +57,26 @@ final class ScaffoldSelfTest implements SelfTest {
                 check.ok(lang.contains(k.value() + ".tooltip"), "lang key " + k.value() + ".tooltip");
             }
             Object value = category.get(null);
-            if (value instanceof ModConfig.Biomes) {
-                // Not a stream: the family's biomes.weights, every weight 1 by default.
-                for (String w : ((ModConfig.Biomes) value).weights) {
-                    check.ok(w.endsWith("=1"), "biomes.weights default " + w);
-                }
-                continue;
-            }
             check.eq(Boolean.TRUE, value.getClass().getField("enabled").get(value), category.getName() + ".enabled default");
         }
-        check.eq(14, categoryKeys.size(), "config categories (one per planned stream, and biomes)");
+        check.eq(13, categoryKeys.size(), "config categories (one per planned stream; biome weights are Core's since 1.2.0)");
+        for (String biome : new String[] {"dappled_forest", "sulfur_caves", "ice_caves"}) {
+            check.ok(com.exiledradio.backportcore.worldgen.BiomeWeights.registered(GameDropsBackport.MOD_ID, biome) != null,
+                    biome + " is on Core's Biome Weights page, at " + GameDropsBackport.BIOME_WEIGHTS.get(biome));
+            check.eq(1.0D, com.exiledradio.backportcore.worldgen.BiomeWeights.defaultWeight(GameDropsBackport.MOD_ID, biome),
+                    biome + " default weight");
+            String[] saved = com.exiledradio.backportcore.CoreConfig.biomes.weights;
+            try {
+                com.exiledradio.backportcore.CoreConfig.biomes.weights = new String[] {"gamedropsbackport:" + biome + "=0"};
+                check.eq(0.0D, GameDropsBackport.BIOME_WEIGHTS.get(biome), biome + ": Core's line 0 is what this mod reads");
+                com.exiledradio.backportcore.CoreConfig.biomes.weights = new String[] {biome + "=2", "othermod:" + biome + "=0"};
+                check.eq(2.0D, GameDropsBackport.BIOME_WEIGHTS.get(biome), biome + ": a bare line counts, another mod's doesn't");
+                com.exiledradio.backportcore.CoreConfig.biomes.weights = new String[0];
+                check.eq(1.0D, GameDropsBackport.BIOME_WEIGHTS.get(biome), biome + ": no line is the default");
+            } finally {
+                com.exiledradio.backportcore.CoreConfig.biomes.weights = saved;
+            }
+        }
 
         SettingsModel.Page page = BackportSettings.page(GameDropsBackport.MOD_ID);
         if (check.ok(page != null, "Backport Core's settings screen has this mod's page")) {

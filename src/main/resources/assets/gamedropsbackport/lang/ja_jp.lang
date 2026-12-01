@@ -74,8 +74,6 @@ config.gamedropsbackport.frostbite.tooltip=26.4のフロストバイト、氷玉
 config.gamedropsbackport.frostbite.enabled.tooltip=オフにすると何も登録されず、これらがあるワールドからは失われます。
 config.gamedropsbackport.jukebox.tooltip=26.4のジュークボックスのプレイリスト（上に置いたチェストのレコード）とレコード「Flurry」。
 config.gamedropsbackport.jukebox.enabled.tooltip=オフにすると何も登録されず、これらがあるワールドからは失われます。
-config.gamedropsbackport.biomes.tooltip=このModのバイオームが生成される頻度。
-config.gamedropsbackport.biomes.weights.tooltip=各バイオームが生成される頻度を 'biome=number' の形式で指定します。1 がデフォルト、2 で2倍、0.5 で半分、0 でオフになります。変わるのはこれから生成されるチャンクだけで、生成済みのチャンクはバイオームをそのまま保ちます。Caves & Cliffs の1.18ワールドは気候でバイオームを配置するため、そこでは 0 だけが硫黄の洞窟と氷の洞窟を変えます（Caves & Cliffs が自分で生成しない場合）。
 # --- end config tooltips ---
 
 # --- common ---
@@ -564,9 +562,6 @@ item.record.flurry.desc=Hyper Potions - flurry
 config.gamedropsbackport.jukebox=ジュークボックス
 config.gamedropsbackport.jukebox.enabled=有効
 
-# --- biomes ---
-config.gamedropsbackport.biomes=バイオーム
-config.gamedropsbackport.biomes.weights=重み
 
 # --- changes264 ---
 subtitles.gamedropsbackport.block.ice.ambient=氷が共鳴する

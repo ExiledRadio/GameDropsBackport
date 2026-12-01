@@ -147,3 +147,7 @@ config.gamedropsbackport.changes.steeringBoost.tooltip=胡蘿蔔釣竿讓豬加�
 config.gamedropsbackport.changes.dragonPerchThrown=棲息的龍無視投擲物
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=棲息的終界龍不會受到雪球、雞蛋、冰球或其他投擲物的傷害 (26.4)。
 tile.gamedropsbackport.shelf_mushroom_sprout.name=層孔菇芽
+config.gamedropsbackport.biomes=生態域
+config.gamedropsbackport.biomes.tooltip=本模組的生態域生成的頻率。
+config.gamedropsbackport.biomes.weights=權重
+config.gamedropsbackport.biomes.weights.tooltip=每個生態域生成的頻率，格式為 'biome=number'：1 為預設值，2 加倍，0.5 減半，0 關閉。只有從現在起生成的區塊會改變；已生成的區塊保留原有的生態域。Caves & Cliffs 的 1.18 世界依氣候放置它們，因此在那裡只有 0 會改變硫磺洞窟和寒冰洞窟（在 Caves & Cliffs 不自行生成它們的地方）。

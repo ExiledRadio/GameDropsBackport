@@ -16,7 +16,8 @@ import java.lang.reflect.Method;
  * ragged edge (a 2D value noise moves the edge in or out by up to a third), only where the center's biome and the
  * column's are low land ({@link SulfurCaves#lowland}). That is about 0.3% of columns, a patch within a kilometer or so
  * of most low land, in patches of 5 to 58 chunks. {@code /locate biome minecraft:sulfur_caves} finds them
- * ({@link #locator}).
+ * ({@link #locator}). {@code biomes.weights}' {@code sulfur_caves} scales the one cell in 4 ({@link #patch}); at 1 the
+ * cells are exactly the ones they always were.
  *
  * <p>Depth: 26.2's 0.2 to 0.9, about 26 to 115 blocks under the ground, two thirds of that in a 0-255 world.
  */
@@ -32,8 +33,16 @@ final class LegacyRegions {
     /** A patch: its center and radius, or null where the cell has none. */
     @Nullable
     static int[] patch(long seed, int cellX, int cellZ) {
+        return patch(seed, cellX, cellZ, com.exiledradio.gamedropsbackport.BiomeWeights.get(com.exiledradio.gamedropsbackport.BiomeWeights.SULFUR_CAVES));
+    }
+
+    /** {@link #patch} under a given weight: 1 is the cell's own roll, other weights add or drop cells by a second hash. */
+    @Nullable
+    static int[] patch(long seed, int cellX, int cellZ, double weight) {
         long h = mix(seed ^ 0x5EB1F0C4A3E5L, cellX, cellZ);
-        if (Long.remainderUnsigned(h, CHANCE) != 0) {
+        boolean rolled = Long.remainderUnsigned(h, CHANCE) == 0;
+        if (weight == 1.0D ? !rolled : !com.exiledradio.gamedropsbackport.BiomeWeights.hit(rolled, CHANCE, weight,
+                com.exiledradio.gamedropsbackport.BiomeWeights.unit(mix(h, 29, 31)))) {
             return null;
         }
         long h2 = mix(h, 7, 13);
@@ -50,10 +59,15 @@ final class LegacyRegions {
 
     @Nullable
     static int[] patchAt(long seed, int x, int z) {
+        return patchAt(seed, x, z, com.exiledradio.gamedropsbackport.BiomeWeights.get(com.exiledradio.gamedropsbackport.BiomeWeights.SULFUR_CAVES));
+    }
+
+    @Nullable
+    static int[] patchAt(long seed, int x, int z, double weight) {
         int cx = Math.floorDiv(x, CELL), cz = Math.floorDiv(z, CELL);
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
-                int[] p = patch(seed, cx + dx, cz + dz);
+                int[] p = patch(seed, cx + dx, cz + dz, weight);
                 if (p == null) {
                     continue;
                 }

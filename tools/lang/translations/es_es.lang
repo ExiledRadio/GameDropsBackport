@@ -147,3 +147,7 @@ config.gamedropsbackport.changes.steeringBoost.tooltip=Una caña con zanahoria i
 config.gamedropsbackport.changes.dragonPerchThrown=El dragón posado ignora lo lanzado
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=Un Enderdragón posado no recibe daño de bolas de nieve, huevos, bolas de hielo ni otras cosas lanzadas (26.4).
 tile.gamedropsbackport.shelf_mushroom_sprout.name=Brote de políporo
+config.gamedropsbackport.biomes=Biomas
+config.gamedropsbackport.biomes.tooltip=Con qué frecuencia se generan los biomas de este mod.
+config.gamedropsbackport.biomes.weights=Pesos
+config.gamedropsbackport.biomes.weights.tooltip=Con qué frecuencia se genera cada bioma, como 'biome=number': 1 es el valor predeterminado, 2 lo duplica, 0.5 lo reduce a la mitad y 0 lo desactiva. Solo cambian los chunks que se generen a partir de ahora; los chunks ya generados conservan sus biomas. Los mundos 1.18 de Caves & Cliffs los colocan según el clima, así que allí solo 0 cambia las cuevas de azufre y las cuevas de hielo (donde Caves & Cliffs no las genera por su cuenta).

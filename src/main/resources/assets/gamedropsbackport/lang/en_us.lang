@@ -73,6 +73,8 @@ config.gamedropsbackport.frostbite.tooltip=26.4's frostbite, ice balls, the Free
 config.gamedropsbackport.frostbite.enabled.tooltip=Off, nothing is registered, and a world that has them loses them.
 config.gamedropsbackport.jukebox.tooltip=26.4's jukebox playlists (the discs in a chest on top) and the music disc Flurry.
 config.gamedropsbackport.jukebox.enabled.tooltip=Off, nothing is registered, and a world that has them loses them.
+config.gamedropsbackport.biomes.tooltip=How often this mod's biomes generate.
+config.gamedropsbackport.biomes.weights.tooltip=How often each biome generates, as 'biome=number': 1 is the default, 2 doubles it, 0.5 halves it, 0 turns it off. Only chunks generated from now on change; chunks already generated keep their biomes. Caves & Cliffs' 1.18 worlds place them by climate, so there only 0 changes the sulfur and ice caves (where Caves & Cliffs does not make them itself).
 # --- end config tooltips ---
 
 # --- common ---
@@ -560,6 +562,10 @@ item.gamedropsbackport.music_disc_flurry.name=Music Disc
 item.record.flurry.desc=Hyper Potions - Flurry
 config.gamedropsbackport.jukebox=Jukebox
 config.gamedropsbackport.jukebox.enabled=Enabled
+
+# --- biomes ---
+config.gamedropsbackport.biomes=Biomes
+config.gamedropsbackport.biomes.weights=Weights
 
 # --- changes264 ---
 subtitles.gamedropsbackport.block.ice.ambient=Ice resonates

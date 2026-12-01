@@ -1,6 +1,7 @@
 # 1.1.1
 
 *   With Dynamic Trees - Backport: where Dynamic Trees refuses a tree's spot (its soil, no room), worldgen leaves it empty, as Dynamic Trees' own worldgen does, instead of placing a static poplar or spruce (camps included) there.
+*   **Biome weights**: `biomes.weights` sets how often the dappled forest, sulfur caves and ice caves generate (1 is the default, 0 turns one off). Only newly generated chunks change.
 
 Needs Backport Core 1.5.1 or newer.
 

@@ -147,3 +147,7 @@ config.gamedropsbackport.changes.steeringBoost.tooltip=Un bastone e carota accel
 config.gamedropsbackport.changes.dragonPerchThrown=Il drago appollaiato ignora i lanci
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=Un Enderdrago appollaiato non subisce danni da palle di neve, uova, palle di ghiaccio o altri oggetti lanciati (26.4).
 tile.gamedropsbackport.shelf_mushroom_sprout.name=Germoglio di fungo a mensola
+config.gamedropsbackport.biomes=Biomi
+config.gamedropsbackport.biomes.tooltip=Quanto spesso vengono generati i biomi di questa mod.
+config.gamedropsbackport.biomes.weights=Pesi
+config.gamedropsbackport.biomes.weights.tooltip=Quanto spesso viene generato ogni bioma, nel formato 'biome=number': 1 è il valore predefinito, 2 lo raddoppia, 0.5 lo dimezza, 0 lo disattiva. Cambiano solo i chunk generati d'ora in poi; i chunk già generati mantengono i loro biomi. I mondi 1.18 di Caves & Cliffs li dispongono in base al clima, quindi lì solo 0 cambia le caverne di zolfo e le caverne di ghiaccio (dove Caves & Cliffs non le genera da sé).

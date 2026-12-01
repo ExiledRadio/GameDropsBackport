@@ -74,6 +74,8 @@ config.gamedropsbackport.frostbite.tooltip=26.4 的凍屍、冰球、冰凍狀�
 config.gamedropsbackport.frostbite.enabled.tooltip=停用時不會註冊任何內容，已有這些內容的世界會失去它們。
 config.gamedropsbackport.jukebox.tooltip=26.4 的唱片機播放清單（上方儲物箱裡的唱片）和唱片 Flurry。
 config.gamedropsbackport.jukebox.enabled.tooltip=停用時不會註冊任何內容，已有這些內容的世界會失去它們。
+config.gamedropsbackport.biomes.tooltip=本模組的生態域生成的頻率。
+config.gamedropsbackport.biomes.weights.tooltip=每個生態域生成的頻率，格式為 'biome=number'：1 為預設值，2 加倍，0.5 減半，0 關閉。只有從現在起生成的區塊會改變；已生成的區塊保留原有的生態域。Caves & Cliffs 的 1.18 世界依氣候放置它們，因此在那裡只有 0 會改變硫磺洞窟和寒冰洞窟（在 Caves & Cliffs 不自行生成它們的地方）。
 # --- end config tooltips ---
 
 # --- common ---
@@ -561,6 +563,10 @@ item.gamedropsbackport.music_disc_flurry.name=唱片
 item.record.flurry.desc=Hyper Potions - Flurry
 config.gamedropsbackport.jukebox=唱片機
 config.gamedropsbackport.jukebox.enabled=啟用
+
+# --- biomes ---
+config.gamedropsbackport.biomes=生態域
+config.gamedropsbackport.biomes.weights=權重
 
 # --- changes264 ---
 subtitles.gamedropsbackport.block.ice.ambient=冰共振

@@ -74,6 +74,8 @@ config.gamedropsbackport.frostbite.tooltip=De bevrorene van 26.4, ijsbrokken, he
 config.gamedropsbackport.frostbite.enabled.tooltip=Uit wordt er niets geregistreerd, en een wereld die ze heeft, raakt ze kwijt.
 config.gamedropsbackport.jukebox.tooltip=De afspeellijsten van de platenspelers van 26.4 (de platen in een kist erbovenop) en de muziekplaat Flurry.
 config.gamedropsbackport.jukebox.enabled.tooltip=Uit wordt er niets geregistreerd, en een wereld die ze heeft, raakt ze kwijt.
+config.gamedropsbackport.biomes.tooltip=Hoe vaak de biomen van deze mod worden gegenereerd.
+config.gamedropsbackport.biomes.weights.tooltip=Hoe vaak elk bioom wordt gegenereerd, als 'biome=number': 1 is de standaard, 2 verdubbelt het, 0.5 halveert het, 0 zet het uit. Alleen chunks die vanaf nu worden gegenereerd veranderen; al gegenereerde chunks houden hun biomen. De 1.18-werelden van Caves & Cliffs plaatsen ze naar het klimaat, dus daar verandert alleen 0 de zwavelgrotten en ijsgrotten (waar Caves & Cliffs ze niet zelf maakt).
 # --- end config tooltips ---
 
 # --- common ---
@@ -561,6 +563,10 @@ item.gamedropsbackport.music_disc_flurry.name=Muziekplaat
 item.record.flurry.desc=Hyper Potions - Flurry
 config.gamedropsbackport.jukebox=Platenspeler
 config.gamedropsbackport.jukebox.enabled=Ingeschakeld
+
+# --- biomes ---
+config.gamedropsbackport.biomes=Biomen
+config.gamedropsbackport.biomes.weights=Gewichten
 
 # --- changes264 ---
 subtitles.gamedropsbackport.block.ice.ambient=IJs resoneert

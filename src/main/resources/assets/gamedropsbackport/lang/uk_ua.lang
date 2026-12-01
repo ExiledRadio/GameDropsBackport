@@ -74,6 +74,8 @@ config.gamedropsbackport.frostbite.tooltip=Заморозень з 26.4, льо�
 config.gamedropsbackport.frostbite.enabled.tooltip=Коли налаштування вимкнене, нічого не реєструється, а світ, у якому вони є, їх утрачає.
 config.gamedropsbackport.jukebox.tooltip=Плейлисти програвачів з 26.4 (платівки в скрині зверху) і платівка Flurry.
 config.gamedropsbackport.jukebox.enabled.tooltip=Коли налаштування вимкнене, нічого не реєструється, а світ, у якому вони є, їх утрачає.
+config.gamedropsbackport.biomes.tooltip=Як часто генеруються біоми цього мода.
+config.gamedropsbackport.biomes.weights.tooltip=Як часто генерується кожен біом, у вигляді 'biome=number': 1 — типово, 2 — удвічі частіше, 0.5 — удвічі рідше, 0 — вимкнути. Змінюються лише чанки, згенеровані відтепер; уже згенеровані чанки зберігають свої біоми. У світах 1.18 з Caves & Cliffs вони розміщуються за кліматом, тож там лише 0 впливає на сірчані печери й крижані печери (де Caves & Cliffs не створює їх сам).
 # --- end config tooltips ---
 
 # --- common ---
@@ -561,6 +563,10 @@ item.gamedropsbackport.music_disc_flurry.name=Платівка
 item.record.flurry.desc=Hyper Potions — flurry
 config.gamedropsbackport.jukebox=Програвач
 config.gamedropsbackport.jukebox.enabled=Увімкнено
+
+# --- biomes ---
+config.gamedropsbackport.biomes=Біоми
+config.gamedropsbackport.biomes.weights=Ваги
 
 # --- changes264 ---
 subtitles.gamedropsbackport.block.ice.ambient=Лід резонує

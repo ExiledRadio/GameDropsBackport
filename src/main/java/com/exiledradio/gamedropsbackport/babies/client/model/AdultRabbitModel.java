@@ -1,5 +1,11 @@
 package com.exiledradio.gamedropsbackport.babies.client.model;
 
+import com.exiledradio.backportcore.client.model.CubeListBuilder;
+import com.exiledradio.backportcore.client.model.LayerDefinition;
+import com.exiledradio.backportcore.client.model.MeshDefinition;
+import com.exiledradio.backportcore.client.model.PartDefinition;
+import com.exiledradio.backportcore.client.model.PartPose;
+
 /** 26.3's {@code AdultRabbitModel} (26.1's adult rabbit): {@link RabbitModel} with the adult's mesh and animations. */
 public final class AdultRabbitModel extends RabbitModel {
 

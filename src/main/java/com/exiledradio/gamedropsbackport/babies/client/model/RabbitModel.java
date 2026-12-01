@@ -1,5 +1,12 @@
 package com.exiledradio.gamedropsbackport.babies.client.model;
 
+import com.exiledradio.backportcore.client.anim.AnimationDefinition;
+import com.exiledradio.backportcore.client.anim.AnimationState;
+import com.exiledradio.backportcore.client.anim.KeyframeAnimation;
+import com.exiledradio.backportcore.client.model.BabyModel;
+import com.exiledradio.backportcore.client.model.LayerDefinition;
+import com.exiledradio.backportcore.client.model.ModelPart;
+
 import net.minecraft.entity.passive.EntityRabbit;
 
 import java.util.Map;
@@ -32,8 +39,8 @@ public abstract class RabbitModel extends BabyModel<EntityRabbit> {
     protected RabbitModel(LayerDefinition layer, AnimationDefinition hop, AnimationDefinition idleHeadTilt) {
         super(layer);
         head = root.getChild("body").getChild("head");
-        hopAnimation = hop.bake(root);
-        idleHeadTiltAnimation = idleHeadTilt.bake(root);
+        hopAnimation = KeyframeAnimation.bake(hop, root);
+        idleHeadTiltAnimation = KeyframeAnimation.bake(idleHeadTilt, root);
     }
 
     @Override

@@ -130,8 +130,9 @@ public final class IceCaves {
         if (terrainHasIceCaves(world)) {
             // The 1.18 terrain names the ice caves itself: its 3D biome is the answer.
             boolean[] mask = null;
+            String[] column = com.exiledradio.gamedropsbackport.sulfurcaves.SulfurCaves.modernColumn(world, x, z, min, height);
             for (int y = min; y < min + height; y += 4) {
-                if (BIOME.equals(com.exiledradio.gamedropsbackport.sulfurcaves.SulfurCaves.modernBiome(world, new BlockPos(x, y, z)))) {
+                if (BIOME.equals(column[(y - min) >> 2])) {
                     if (mask == null) {
                         mask = new boolean[height];
                     }

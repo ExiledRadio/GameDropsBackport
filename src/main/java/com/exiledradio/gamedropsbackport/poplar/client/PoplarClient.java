@@ -5,8 +5,8 @@ import com.exiledradio.gamedropsbackport.poplar.BiomeDappledForest;
 import com.exiledradio.gamedropsbackport.poplar.BlockPoplarLeaves;
 import com.exiledradio.gamedropsbackport.poplar.Content;
 import com.exiledradio.gamedropsbackport.poplar.PoplarContent;
-import com.exiledradio.gamedropsbackport.poplar.wood.WoodSign;
-import com.exiledradio.gamedropsbackport.poplar.wood.client.WoodSignRenderer;
+import com.exiledradio.backportcore.wood.client.WoodSignRenderer;
+import com.exiledradio.gamedropsbackport.poplar.wood.SignTile;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.properties.IProperty;
@@ -52,7 +52,7 @@ public final class PoplarClient {
             return;
         }
         MinecraftForge.EVENT_BUS.register(new Events());
-        ClientRegistry.bindTileEntitySpecialRenderer(WoodSign.Tile.class, new WoodSignRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(SignTile.class, new WoodSignRenderer());
     }
 
     /** Called from the leaves' random display tick: one leaf just under the block ({@code spawnParticleBelow}). */

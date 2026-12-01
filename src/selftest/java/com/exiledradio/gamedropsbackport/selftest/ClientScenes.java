@@ -2,13 +2,13 @@ package com.exiledradio.gamedropsbackport.selftest;
 
 import com.exiledradio.gamedropsbackport.GameDropsBackport;
 import com.exiledradio.gamedropsbackport.babies.client.render.BabyWrapper;
-import com.exiledradio.gamedropsbackport.poplar.boat.BoatWood;
 import com.exiledradio.backportcore.boat.EntityWoodBoat;
-import com.exiledradio.gamedropsbackport.poplar.wood.WoodSign;
 import com.exiledradio.gamedropsbackport.softblocks.EntityCushion;
 import com.exiledradio.gamedropsbackport.sulfurcaves.SulfurCavesContent;
 import com.exiledradio.gamedropsbackport.sulfurcube.EntitySulfurCube;
 import com.exiledradio.backportcore.worldgen.UndergroundBiomes;
+import com.exiledradio.gamedropsbackport.poplar.boat.BoatContent;
+import com.exiledradio.gamedropsbackport.poplar.wood.SignTile;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockHorizontal;
@@ -149,7 +149,7 @@ final class ClientScenes {
                 }
             }
             this.t.ok(items > 100, "items: " + items + " stacks checked");
-            this.t.ok(TileEntityRendererDispatcher.instance.getRenderer(WoodSign.Tile.class) != null, "poplar sign renderer");
+            this.t.ok(TileEntityRendererDispatcher.instance.getRenderer(SignTile.class) != null, "poplar sign renderer");
             this.mc.displayGuiScreen(new ItemGrid(this.stacks));
             return 10;
         });
@@ -242,7 +242,7 @@ final class ClientScenes {
                 EntityCushion cushion = new EntityCushion(w);
                 cushion.setColor(EnumDyeColor.RED);
                 spawn(w, cushion, 6, 4, 8);
-                EntityWoodBoat boat = new EntityWoodBoat(w, 8.5, 4, 12.5, BoatWood.POPLAR.core());
+                EntityWoodBoat boat = new EntityWoodBoat(w, 8.5, 4, 12.5, BoatContent.BOATS.core("poplar"));
                 w.spawnEntity(boat);
                 this.spawned.add(boat);
                 p.connection.setPlayerLocation(0.5, 4, 0.5, 0, 10);

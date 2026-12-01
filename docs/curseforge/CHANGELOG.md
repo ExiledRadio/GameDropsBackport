@@ -1,3 +1,9 @@
+# 1.2.0
+
+*   For mod authors: the poplar wood set, the poplar boats and the biome weights now use Backport Core's shared code instead of copies of it. Nothing changes in game.
+
+Needs Backport Core 1.6.0 or newer.
+
 # 1.1.1
 
 *   With Dynamic Trees - Backport: where Dynamic Trees refuses a tree's spot (its soil, no room), worldgen leaves it empty, as Dynamic Trees' own worldgen does, instead of placing a static poplar or spruce (camps included) there.

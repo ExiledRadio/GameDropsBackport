@@ -12,9 +12,8 @@ import com.exiledradio.gamedropsbackport.poplar.Content;
 import com.exiledradio.gamedropsbackport.poplar.PoplarContent;
 import com.exiledradio.gamedropsbackport.poplar.PoplarFeatures;
 import com.exiledradio.gamedropsbackport.poplar.boat.BoatContent;
-import com.exiledradio.gamedropsbackport.poplar.boat.BoatWood;
 import com.exiledradio.gamedropsbackport.poplar.wood.AxeStripping;
-import com.exiledradio.gamedropsbackport.poplar.wood.WoodSet;
+import com.exiledradio.backportcore.wood.WoodSet;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockHorizontal;
@@ -168,10 +167,10 @@ final class PoplarSelfTest implements SelfTest {
         check.eq(wild, ForgeRegistries.ITEMS.containsKey(Content.id("poplar_chest_boat")), "chest boat only with Wild Update");
         check.ok(!ForgeRegistries.ENTITIES.containsKey(Content.id("boat")) && !ForgeRegistries.ENTITIES.containsKey(Content.id("chest_boat")),
                 "no boat entities of our own: the boats are Backport Core's");
-        com.exiledradio.backportcore.boat.BoatWood poplar = BoatWood.POPLAR.core();
-        check.ok(poplar != null && poplar.boatItem() == BoatContent.item(BoatWood.POPLAR, false), "poplar is Core's wood, with our boat");
+        com.exiledradio.backportcore.boat.BoatWood poplar = BoatContent.BOATS.core("poplar");
+        check.ok(poplar != null && poplar.boatItem() == BoatContent.item("poplar", false), "poplar is Core's wood, with our boat");
         check.ok(poplar != null && (poplar.chestBoatItem() != null) == wild
-                && poplar.chestBoatItem() == BoatContent.item(BoatWood.POPLAR, true), "and our chest boat with Wild Update");
+                && poplar.chestBoatItem() == BoatContent.item("poplar", true), "and our chest boat with Wild Update");
         check.eq(com.exiledradio.backportcore.boat.Boats.BOAT, com.exiledradio.backportcore.boat.Boats.renamedTo(Content.id("boat")),
                 "our old boats load as Core's");
         check.eq(com.exiledradio.backportcore.boat.Boats.CHEST_BOAT, com.exiledradio.backportcore.boat.Boats.renamedTo(Content.id("chest_boat")),
@@ -186,7 +185,7 @@ final class PoplarSelfTest implements SelfTest {
         check.eq(300, burn(new ItemStack(set.planks)), "planks burn");
         check.eq(150, burn(new ItemStack(set.slab)), "slab burns");
         check.eq(100, burn(new ItemStack(PoplarContent.sapling)), "sapling burns");
-        check.eq(1200, burn(new ItemStack(BoatContent.item(BoatWood.POPLAR, false))), "boat burns");
+        check.eq(1200, burn(new ItemStack(BoatContent.item("poplar", false))), "boat burns");
         check.eq(30, Blocks.FIRE.getEncouragement(PoplarContent.redLeaves), "leaves catch fire");
         check.eq(60, Blocks.FIRE.getFlammability(PoplarContent.yellowLeaves), "leaves burn");
         check.eq(60, Blocks.FIRE.getEncouragement(PoplarContent.redShrub), "red shrub catches fire");
@@ -235,7 +234,7 @@ final class PoplarSelfTest implements SelfTest {
         check.ok(craft(new ItemStack(set.strippedWood)).getItem() == Item.getItemFromBlock(set.planks), "stripped wood makes planks");
         ItemStack p = new ItemStack(set.planks);
         check.ok(craft(p, ItemStack.EMPTY, p, p, p, p, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY).getItem()
-                == BoatContent.item(BoatWood.POPLAR, false), "boat from five planks");
+                == BoatContent.item("poplar", false), "boat from five planks");
         check.ok(craft(new ItemStack(Items.BAKED_POTATO), new ItemStack(Items.COOKED_RABBIT), new ItemStack(Items.BOWL),
                 new ItemStack(Items.CARROT), new ItemStack(PoplarContent.shelfMushroom)).getItem() == Items.RABBIT_STEW,
                 "rabbit stew from a shelf mushroom");

@@ -188,8 +188,19 @@ public final class IceCaves {
 
     @Nullable
     static int[] patch(long seed, int cellX, int cellZ) {
+        return patch(seed, cellX, cellZ, com.exiledradio.gamedropsbackport.BiomeWeights.get(com.exiledradio.gamedropsbackport.BiomeWeights.ICE_CAVES));
+    }
+
+    /**
+     * {@link #patch} under a given weight ({@code biomes.weights}' {@code ice_caves}): 1 is the cell's own roll, other
+     * weights add or drop cells by a second hash.
+     */
+    @Nullable
+    static int[] patch(long seed, int cellX, int cellZ, double weight) {
         long h = mix(seed ^ 0x1CEC4E5L, cellX, cellZ);
-        if (Long.remainderUnsigned(h, CHANCE) != 0) {
+        boolean rolled = Long.remainderUnsigned(h, CHANCE) == 0;
+        if (weight == 1.0D ? !rolled : !com.exiledradio.gamedropsbackport.BiomeWeights.hit(rolled, CHANCE, weight,
+                com.exiledradio.gamedropsbackport.BiomeWeights.unit(mix(h, 29, 31)))) {
             return null;
         }
         long h2 = mix(h, 11, 17);
@@ -201,10 +212,15 @@ public final class IceCaves {
 
     @Nullable
     static int[] patchAt(long seed, int x, int z) {
+        return patchAt(seed, x, z, com.exiledradio.gamedropsbackport.BiomeWeights.get(com.exiledradio.gamedropsbackport.BiomeWeights.ICE_CAVES));
+    }
+
+    @Nullable
+    static int[] patchAt(long seed, int x, int z, double weight) {
         int cx = Math.floorDiv(x, CELL), cz = Math.floorDiv(z, CELL);
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
-                int[] p = patch(seed, cx + dx, cz + dz);
+                int[] p = patch(seed, cx + dx, cz + dz, weight);
                 if (p == null) {
                     continue;
                 }
@@ -418,6 +434,10 @@ public final class IceCaves {
         static boolean[] mask(World world, int x, int z, int min, int height) {
             Object[] s = state(world);
             if (s == null) {
+                return null;
+            }
+            // A climate box has no "one in N" to scale: weight 0 turns it off, any other weight leaves it as it is.
+            if (com.exiledradio.gamedropsbackport.BiomeWeights.get(com.exiledradio.gamedropsbackport.BiomeWeights.ICE_CAVES) <= 0.0D) {
                 return null;
             }
             int qx = x >> 2, qz = z >> 2;

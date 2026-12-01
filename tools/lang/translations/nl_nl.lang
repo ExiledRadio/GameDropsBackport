@@ -147,3 +147,7 @@ config.gamedropsbackport.changes.steeringBoost.tooltip=Een wortel aan een stok v
 config.gamedropsbackport.changes.dragonPerchThrown=Zittende draak negeert gegooide dingen
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=Een zittende Enderdraak krijgt geen schade van sneeuwballen, eieren, ijsbrokken of andere gegooide dingen (26.4).
 tile.gamedropsbackport.shelf_mushroom_sprout.name=Jong elfenbankje
+config.gamedropsbackport.biomes=Biomen
+config.gamedropsbackport.biomes.tooltip=Hoe vaak de biomen van deze mod worden gegenereerd.
+config.gamedropsbackport.biomes.weights=Gewichten
+config.gamedropsbackport.biomes.weights.tooltip=Hoe vaak elk bioom wordt gegenereerd, als 'biome=number': 1 is de standaard, 2 verdubbelt het, 0.5 halveert het, 0 zet het uit. Alleen chunks die vanaf nu worden gegenereerd veranderen; al gegenereerde chunks houden hun biomen. De 1.18-werelden van Caves & Cliffs plaatsen ze naar het klimaat, dus daar verandert alleen 0 de zwavelgrotten en ijsgrotten (waar Caves & Cliffs ze niet zelf maakt).

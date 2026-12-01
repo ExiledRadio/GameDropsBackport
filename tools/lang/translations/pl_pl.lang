@@ -147,3 +147,7 @@ config.gamedropsbackport.changes.steeringBoost.tooltip=Marchewka na patyku przys
 config.gamedropsbackport.changes.dragonPerchThrown=Siedzący smok ignoruje rzucane rzeczy
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=Siedzący Smok Endu nie otrzymuje obrażeń od śnieżek, jajek, kul lodu ani innych rzucanych rzeczy (26.4).
 tile.gamedropsbackport.shelf_mushroom_sprout.name=Młoda huba
+config.gamedropsbackport.biomes=Biomy
+config.gamedropsbackport.biomes.tooltip=Jak często generują się biomy tego moda.
+config.gamedropsbackport.biomes.weights=Wagi
+config.gamedropsbackport.biomes.weights.tooltip=Jak często generuje się każdy biom, w postaci 'biome=number': 1 to wartość domyślna, 2 ją podwaja, 0.5 zmniejsza o połowę, 0 wyłącza biom. Zmieniają się tylko chunki wygenerowane od teraz; już wygenerowane chunki zachowują swoje biomy. Światy 1.18 z Caves & Cliffs rozmieszczają je według klimatu, więc tam tylko 0 zmienia jaskinie siarkowe i jaskinie lodowe (tam, gdzie Caves & Cliffs nie tworzy ich samo).

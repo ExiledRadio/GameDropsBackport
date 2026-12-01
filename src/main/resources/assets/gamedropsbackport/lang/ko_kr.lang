@@ -74,6 +74,8 @@ config.gamedropsbackport.frostbite.tooltip=26.4의 프로스트바이트, 얼음
 config.gamedropsbackport.frostbite.enabled.tooltip=끄면 아무것도 등록되지 않으며, 이것들이 있는 세계에서는 사라집니다.
 config.gamedropsbackport.jukebox.tooltip=26.4의 주크박스 재생 목록(위에 놓인 상자 안의 음반)과 음반 Flurry.
 config.gamedropsbackport.jukebox.enabled.tooltip=끄면 아무것도 등록되지 않으며, 이것들이 있는 세계에서는 사라집니다.
+config.gamedropsbackport.biomes.tooltip=이 모드의 생물 군계가 생성되는 빈도입니다.
+config.gamedropsbackport.biomes.weights.tooltip=각 생물 군계가 생성되는 빈도를 'biome=number' 형식으로 지정합니다. 1이 기본값이고, 2는 두 배, 0.5는 절반, 0은 끕니다. 지금부터 생성되는 청크만 바뀌며, 이미 생성된 청크는 생물 군계를 그대로 유지합니다. Caves & Cliffs의 1.18 세계는 기후에 따라 배치하므로, 그곳에서는 0만 유황 동굴과 얼음 동굴을 바꿉니다(Caves & Cliffs가 직접 만들지 않는 경우).
 # --- end config tooltips ---
 
 # --- common ---
@@ -561,6 +563,10 @@ item.gamedropsbackport.music_disc_flurry.name=음반
 item.record.flurry.desc=Hyper Potions - Flurry
 config.gamedropsbackport.jukebox=주크박스
 config.gamedropsbackport.jukebox.enabled=활성화
+
+# --- biomes ---
+config.gamedropsbackport.biomes=생물 군계
+config.gamedropsbackport.biomes.weights=가중치
 
 # --- changes264 ---
 subtitles.gamedropsbackport.block.ice.ambient=얼음이 공명함

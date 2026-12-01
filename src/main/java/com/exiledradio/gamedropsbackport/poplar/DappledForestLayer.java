@@ -1,5 +1,6 @@
 package com.exiledradio.gamedropsbackport.poplar;
 
+import com.exiledradio.gamedropsbackport.BiomeWeights;
 import com.exiledradio.gamedropsbackport.GameDropsBackport;
 
 import net.minecraft.init.Biomes;
@@ -32,6 +33,8 @@ import java.util.Map;
  * becomes a dappled forest one time in {@link #CHANCE}, for weirdness's half and the driest of plains' two humidity
  * slots. The plains of the warm and desert climates stay plains. Everything else is untouched, so 1.12.2's map is the
  * same around it; the dappled forest then passes through vanilla's own zooms, edges, rivers and shores as any biome.
+ * {@code biomes.weights}' {@code dappled_forest} scales the one in {@link #CHANCE} ({@link BiomeWeights#hit}): at 1 the
+ * layer draws exactly what it always did.
  * Chunks already generated keep their biome.
  *
  * <h2>How</h2>
@@ -123,7 +126,11 @@ public final class DappledForestLayer {
         if (s != null && s.fixedBiome >= 0) {
             return false;
         }
-        Dappled layer = new Dappled(target, (GenLayer) parent.get(target), dappled);
+        if (BiomeWeights.get(BiomeWeights.DAPPLED_FOREST) <= 0.0D) {
+            return true;
+        }
+        Dappled layer = new Dappled(target, (GenLayer) parent.get(target), Biome.getIdForBiome(dappled),
+                BiomeWeights.get(BiomeWeights.DAPPLED_FOREST));
         layer.initWorldGenSeed(seed);
         for (GenLayer at : seen.keySet()) {
             for (Field f : layerFields(at.getClass())) {
@@ -157,19 +164,31 @@ public final class DappledForestLayer {
 
     /** {@link GenLayerBiome}'s output, with one cool plains cell in {@link #CHANCE} made dappled forest. */
     static final class Dappled extends GenLayer {
-        private final GenLayerBiome biomes;
+        private final GenLayer biomes;
         @Nullable
         private final GenLayer climate;
         private final int plains;
         private final int dappled;
+        private final double weight;
 
-        Dappled(GenLayerBiome biomes, @Nullable GenLayer climate, BiomeDappledForest dappled) {
+        /** @param biomes {@link GenLayerBiome} in a world (any layer in the self-test) */
+        Dappled(GenLayer biomes, @Nullable GenLayer climate, int dappled, double weight) {
             super(26300L);
             this.biomes = biomes;
             this.climate = climate;
             this.parent = biomes;
             this.plains = Biome.getIdForBiome(Biomes.PLAINS);
-            this.dappled = Biome.getIdForBiome(dappled);
+            this.dappled = dappled;
+            this.weight = weight;
+        }
+
+        /** One cool plains cell's roll, after {@code initChunkSeed}: at weight 1 the one draw it always made. */
+        private boolean roll() {
+            boolean rolled = nextInt(CHANCE) == 0;
+            if (this.weight == 1.0D) {
+                return rolled;
+            }
+            return BiomeWeights.hit(rolled, CHANCE, this.weight, nextInt(1 << 24) / (double) (1 << 24));
         }
 
         @Override
@@ -186,7 +205,7 @@ public final class DappledForestLayer {
                     out[i] = in[i];
                     if (in[i] == this.plains && (cl[i] & -3841) == COOL) {
                         initChunkSeed(x + dx, z + dz);
-                        if (nextInt(CHANCE) == 0) {
+                        if (roll()) {
                             out[i] = this.dappled;
                         }
                     }

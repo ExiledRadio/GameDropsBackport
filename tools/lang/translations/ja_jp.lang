@@ -147,3 +147,7 @@ config.gamedropsbackport.changes.steeringBoost.tooltip=ニンジン付きの棒�
 config.gamedropsbackport.changes.dragonPerchThrown=止まっているドラゴンは投げ物を無視
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=止まっているエンダードラゴンは、雪玉、卵、氷玉などの投げられた物からダメージを受けません (26.4)。
 tile.gamedropsbackport.shelf_mushroom_sprout.name=サルノコシカケの芽
+config.gamedropsbackport.biomes=バイオーム
+config.gamedropsbackport.biomes.tooltip=このModのバイオームが生成される頻度。
+config.gamedropsbackport.biomes.weights=重み
+config.gamedropsbackport.biomes.weights.tooltip=各バイオームが生成される頻度を 'biome=number' の形式で指定します。1 がデフォルト、2 で2倍、0.5 で半分、0 でオフになります。変わるのはこれから生成されるチャンクだけで、生成済みのチャンクはバイオームをそのまま保ちます。Caves & Cliffs の1.18ワールドは気候でバイオームを配置するため、そこでは 0 だけが硫黄の洞窟と氷の洞窟を変えます（Caves & Cliffs が自分で生成しない場合）。

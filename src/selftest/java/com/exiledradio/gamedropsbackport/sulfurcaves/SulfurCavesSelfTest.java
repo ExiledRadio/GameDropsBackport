@@ -51,7 +51,25 @@ public final class SulfurCavesSelfTest implements SelfTest {
         cluster(check);
         spring(check);
         natural(check);
+        weights(check);
         dump(check);
+    }
+
+    /** {@code biomes.weights}' sulfur_caves on our regions' cells, and the census. */
+    private void weights(Check check) {
+        long seed = check.world.getSeed();
+        com.exiledradio.gamedropsbackport.selftest.WeightChecks.cells(check, "sulfur caves",
+                (cx, cz) -> Long.remainderUnsigned(LegacyRegions.mix(seed ^ 0x5EB1F0C4A3E5L, cx, cz), 4) == 0,
+                (cx, cz, w) -> LegacyRegions.patch(seed, cx, cz, w));
+        check.ok(java.util.Arrays.equals(LegacyRegions.patch(seed, 3, 5), LegacyRegions.patch(seed, 3, 5, 1.0D)),
+                "sulfur caves: the setting's default is weight 1");
+        long census = com.exiledradio.gamedropsbackport.selftest.WeightChecks.CENSUS_SEED;
+        net.minecraft.world.biome.BiomeProvider biomes = com.exiledradio.gamedropsbackport.selftest.WeightChecks.censusBiomes();
+        com.exiledradio.gamedropsbackport.selftest.WeightChecks.census(check, "sulfur caves", (x, z, w, surface) -> {
+            int[] p = LegacyRegions.patchAt(census, x, z, w);
+            return p != null && (!surface || SulfurCaves.lowland(biomes.getBiome(new BlockPos(p[0], 0, p[1]), null))
+                    && SulfurCaves.lowland(biomes.getBiome(new BlockPos(x, 0, z), null)));
+        });
     }
 
     private static Block block(String name) {

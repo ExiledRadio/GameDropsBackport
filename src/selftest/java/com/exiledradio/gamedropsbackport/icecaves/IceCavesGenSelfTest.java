@@ -39,6 +39,7 @@ public final class IceCavesGenSelfTest implements SelfTest {
         check.eq(null, IceCavesGen.band(-0.7, p, c), "band -0.7: stone stays");
 
         WorldServer w = check.world;
+        weights(check, w.getSeed());
         // Off Caves & Cliffs' 1.18 terrain with its 26.4 edition, our own regions and our /locate answer.
         check.ok(!IceCaves.terrainHasIceCaves(w), "a world off the 1.18 terrain's 26.4 edition gets our own ice caves");
         check.ok(IceCavesLocate.sampler(new com.exiledradio.backportcore.locate.BiomeLocate.SamplerFactory() {
@@ -209,5 +210,21 @@ public final class IceCavesGenSelfTest implements SelfTest {
             }
         }
         return 0;
+    }
+
+    /** {@code biomes.weights}' ice_caves on our regions' cells, and the census. */
+    private static void weights(Check check, long seed) {
+        com.exiledradio.gamedropsbackport.selftest.WeightChecks.cells(check, "ice caves",
+                (cx, cz) -> Long.remainderUnsigned(IceCaves.mix(seed ^ 0x1CEC4E5L, cx, cz), 3) == 0,
+                (cx, cz, w) -> IceCaves.patch(seed, cx, cz, w));
+        check.ok(java.util.Arrays.equals(IceCaves.patch(seed, 3, 5), IceCaves.patch(seed, 3, 5, 1.0D)),
+                "ice caves: the setting's default is weight 1");
+        long census = com.exiledradio.gamedropsbackport.selftest.WeightChecks.CENSUS_SEED;
+        net.minecraft.world.biome.BiomeProvider biomes = com.exiledradio.gamedropsbackport.selftest.WeightChecks.censusBiomes();
+        com.exiledradio.gamedropsbackport.selftest.WeightChecks.census(check, "ice caves", (x, z, w, surface) -> {
+            int[] p = IceCaves.patchAt(census, x, z, w);
+            return p != null && (!surface || IceCaves.cold(biomes.getBiome(new BlockPos(p[0], 0, p[1]), null))
+                    && IceCaves.cold(biomes.getBiome(new BlockPos(x, 0, z), null)));
+        });
     }
 }

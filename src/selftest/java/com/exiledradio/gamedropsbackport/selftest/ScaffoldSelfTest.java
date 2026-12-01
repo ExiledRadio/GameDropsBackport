@@ -32,7 +32,7 @@ final class ScaffoldSelfTest implements SelfTest {
     public void run(Check check) throws Exception {
         check.ok(Loader.isModLoaded(GameDropsBackport.MOD_ID), "the mod is loaded");
         check.ok(Loader.isModLoaded("backportcore"), "Backport Core is loaded");
-        check.eq("1.1.0", Loader.instance().getIndexedModList().get(GameDropsBackport.MOD_ID).getVersion(), "mod version");
+        check.eq("1.1.1", Loader.instance().getIndexedModList().get(GameDropsBackport.MOD_ID).getVersion(), "mod version");
 
         Set<String> lang = langKeys();
         check.ok(lang.size() > 0, "en_us.lang has keys");
@@ -57,9 +57,16 @@ final class ScaffoldSelfTest implements SelfTest {
                 check.ok(lang.contains(k.value() + ".tooltip"), "lang key " + k.value() + ".tooltip");
             }
             Object value = category.get(null);
+            if (value instanceof ModConfig.Biomes) {
+                // Not a stream: the family's biomes.weights, every weight 1 by default.
+                for (String w : ((ModConfig.Biomes) value).weights) {
+                    check.ok(w.endsWith("=1"), "biomes.weights default " + w);
+                }
+                continue;
+            }
             check.eq(Boolean.TRUE, value.getClass().getField("enabled").get(value), category.getName() + ".enabled default");
         }
-        check.eq(13, categoryKeys.size(), "config categories (one per planned stream)");
+        check.eq(14, categoryKeys.size(), "config categories (one per planned stream, and biomes)");
 
         SettingsModel.Page page = BackportSettings.page(GameDropsBackport.MOD_ID);
         if (check.ok(page != null, "Backport Core's settings screen has this mod's page")) {

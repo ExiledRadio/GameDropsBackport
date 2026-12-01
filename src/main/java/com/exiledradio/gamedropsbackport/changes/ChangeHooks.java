@@ -95,9 +95,16 @@ public final class ChangeHooks {
                 idleTime = ReflectionHelper.findField(EntityLivingBase.class, "idleTime", "field_70708_bq");
             }
             idleTime.setInt(mob, value);
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            if (!idleTimeFailed) {
+                idleTimeFailed = true;
+                com.exiledradio.gamedropsbackport.GameDropsBackport.LOGGER.warn("Despawn changes: could not set a mob's"
+                        + " idle time; mobs near players keep 1.12.2's despawn timer (logged once).", e);
+            }
         }
     }
+
+    private static boolean idleTimeFailed;
 
     // P4 -------------------------------------------------------------------------------------------
 

@@ -265,6 +265,8 @@ public final class IceCaves {
         return minY(world) - 1;
     }
 
+    private static boolean heightsFailed;
+
     private static int[] heights(World world) {
         synchronized (HEIGHTS) {
             int[] h = HEIGHTS.get(world);
@@ -272,11 +274,19 @@ public final class IceCaves {
                 return h;
             }
         }
-        int[] h;
+        int[] h = null;
         try (AutoCloseable full = WorldHeights.enterFullHeight()) {
             h = new int[] {WorldHeights.minY(world), WorldHeights.maxYExclusive(world)};
         } catch (Exception e) {
-            h = new int[] {WorldHeights.minY(world), WorldHeights.maxYExclusive(world)};
+            // Only closing the full-height scope can throw, after the heights were read: they stand.
+            if (!heightsFailed) {
+                heightsFailed = true;
+                com.exiledradio.gamedropsbackport.GameDropsBackport.LOGGER.warn("Ice caves: closing the full-height scope"
+                        + " failed while reading the world's heights (logged once).", e);
+            }
+            if (h == null) {
+                h = new int[] {WorldHeights.minY(world), WorldHeights.maxYExclusive(world)};
+            }
         }
         synchronized (HEIGHTS) {
             HEIGHTS.put(world, h);

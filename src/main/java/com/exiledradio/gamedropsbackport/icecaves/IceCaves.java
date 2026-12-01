@@ -1,5 +1,7 @@
 package com.exiledradio.gamedropsbackport.icecaves;
 
+import com.exiledradio.backportcore.worldgen.BiomeWeights;
+
 import com.exiledradio.backportcore.terrain.WorldHeights;
 import com.exiledradio.backportcore.worldgen.FlatWorlds;
 import com.exiledradio.gamedropsbackport.GameDropsBackport;
@@ -188,7 +190,7 @@ public final class IceCaves {
 
     @Nullable
     static int[] patch(long seed, int cellX, int cellZ) {
-        return patch(seed, cellX, cellZ, com.exiledradio.gamedropsbackport.BiomeWeights.get(com.exiledradio.gamedropsbackport.BiomeWeights.ICE_CAVES));
+        return patch(seed, cellX, cellZ, GameDropsBackport.BIOME_WEIGHTS.get("ice_caves"));
     }
 
     /**
@@ -199,8 +201,8 @@ public final class IceCaves {
     static int[] patch(long seed, int cellX, int cellZ, double weight) {
         long h = mix(seed ^ 0x1CEC4E5L, cellX, cellZ);
         boolean rolled = Long.remainderUnsigned(h, CHANCE) == 0;
-        if (weight == 1.0D ? !rolled : !com.exiledradio.gamedropsbackport.BiomeWeights.hit(rolled, CHANCE, weight,
-                com.exiledradio.gamedropsbackport.BiomeWeights.unit(mix(h, 29, 31)))) {
+        if (weight == 1.0D ? !rolled : !BiomeWeights.hit(rolled, CHANCE, weight,
+                BiomeWeights.unit(mix(h, 29, 31)))) {
             return null;
         }
         long h2 = mix(h, 11, 17);
@@ -212,7 +214,7 @@ public final class IceCaves {
 
     @Nullable
     static int[] patchAt(long seed, int x, int z) {
-        return patchAt(seed, x, z, com.exiledradio.gamedropsbackport.BiomeWeights.get(com.exiledradio.gamedropsbackport.BiomeWeights.ICE_CAVES));
+        return patchAt(seed, x, z, GameDropsBackport.BIOME_WEIGHTS.get("ice_caves"));
     }
 
     @Nullable
@@ -297,7 +299,7 @@ public final class IceCaves {
             // Only closing the full-height scope can throw, after the heights were read: they stand.
             if (!heightsFailed) {
                 heightsFailed = true;
-                com.exiledradio.gamedropsbackport.GameDropsBackport.LOGGER.warn("Ice caves: closing the full-height scope"
+                GameDropsBackport.LOGGER.warn("Ice caves: closing the full-height scope"
                         + " failed while reading the world's heights (logged once).", e);
             }
             if (h == null) {
@@ -437,7 +439,7 @@ public final class IceCaves {
                 return null;
             }
             // A climate box has no "one in N" to scale: weight 0 turns it off, any other weight leaves it as it is.
-            if (com.exiledradio.gamedropsbackport.BiomeWeights.get(com.exiledradio.gamedropsbackport.BiomeWeights.ICE_CAVES) <= 0.0D) {
+            if (GameDropsBackport.BIOME_WEIGHTS.get("ice_caves") <= 0.0D) {
                 return null;
             }
             int qx = x >> 2, qz = z >> 2;

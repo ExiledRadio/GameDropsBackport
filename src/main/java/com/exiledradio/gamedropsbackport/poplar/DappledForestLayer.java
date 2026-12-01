@@ -1,6 +1,6 @@
 package com.exiledradio.gamedropsbackport.poplar;
 
-import com.exiledradio.gamedropsbackport.BiomeWeights;
+import com.exiledradio.backportcore.worldgen.BiomeWeights;
 import com.exiledradio.gamedropsbackport.GameDropsBackport;
 
 import net.minecraft.init.Biomes;
@@ -126,11 +126,11 @@ public final class DappledForestLayer {
         if (s != null && s.fixedBiome >= 0) {
             return false;
         }
-        if (BiomeWeights.get(BiomeWeights.DAPPLED_FOREST) <= 0.0D) {
+        if (GameDropsBackport.BIOME_WEIGHTS.get("dappled_forest") <= 0.0D) {
             return true;
         }
         Dappled layer = new Dappled(target, (GenLayer) parent.get(target), Biome.getIdForBiome(dappled),
-                BiomeWeights.get(BiomeWeights.DAPPLED_FOREST));
+                GameDropsBackport.BIOME_WEIGHTS.get("dappled_forest"));
         layer.initWorldGenSeed(seed);
         for (GenLayer at : seen.keySet()) {
             for (Field f : layerFields(at.getClass())) {

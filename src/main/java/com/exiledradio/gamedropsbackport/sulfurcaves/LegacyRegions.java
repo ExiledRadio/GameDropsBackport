@@ -1,5 +1,8 @@
 package com.exiledradio.gamedropsbackport.sulfurcaves;
 
+import com.exiledradio.backportcore.worldgen.BiomeWeights;
+import com.exiledradio.gamedropsbackport.GameDropsBackport;
+
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
@@ -33,7 +36,7 @@ final class LegacyRegions {
     /** A patch: its center and radius, or null where the cell has none. */
     @Nullable
     static int[] patch(long seed, int cellX, int cellZ) {
-        return patch(seed, cellX, cellZ, com.exiledradio.gamedropsbackport.BiomeWeights.get(com.exiledradio.gamedropsbackport.BiomeWeights.SULFUR_CAVES));
+        return patch(seed, cellX, cellZ, GameDropsBackport.BIOME_WEIGHTS.get("sulfur_caves"));
     }
 
     /** {@link #patch} under a given weight: 1 is the cell's own roll, other weights add or drop cells by a second hash. */
@@ -41,8 +44,8 @@ final class LegacyRegions {
     static int[] patch(long seed, int cellX, int cellZ, double weight) {
         long h = mix(seed ^ 0x5EB1F0C4A3E5L, cellX, cellZ);
         boolean rolled = Long.remainderUnsigned(h, CHANCE) == 0;
-        if (weight == 1.0D ? !rolled : !com.exiledradio.gamedropsbackport.BiomeWeights.hit(rolled, CHANCE, weight,
-                com.exiledradio.gamedropsbackport.BiomeWeights.unit(mix(h, 29, 31)))) {
+        if (weight == 1.0D ? !rolled : !BiomeWeights.hit(rolled, CHANCE, weight,
+                BiomeWeights.unit(mix(h, 29, 31)))) {
             return null;
         }
         long h2 = mix(h, 7, 13);
@@ -59,7 +62,7 @@ final class LegacyRegions {
 
     @Nullable
     static int[] patchAt(long seed, int x, int z) {
-        return patchAt(seed, x, z, com.exiledradio.gamedropsbackport.BiomeWeights.get(com.exiledradio.gamedropsbackport.BiomeWeights.SULFUR_CAVES));
+        return patchAt(seed, x, z, GameDropsBackport.BIOME_WEIGHTS.get("sulfur_caves"));
     }
 
     @Nullable

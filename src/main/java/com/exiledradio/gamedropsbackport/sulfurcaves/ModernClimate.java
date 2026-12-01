@@ -119,7 +119,7 @@ final class ModernClimate {
             return LegacyRegions.mask(world, x, z, min, height);
         }
         // A climate box has no "one in N" to scale: weight 0 turns it off, any other weight leaves it as it is.
-        if (com.exiledradio.gamedropsbackport.BiomeWeights.get(com.exiledradio.gamedropsbackport.BiomeWeights.SULFUR_CAVES) <= 0.0D) {
+        if (GameDropsBackport.BIOME_WEIGHTS.get("sulfur_caves") <= 0.0D) {
             return null;
         }
         int qx = x >> 2, qz = z >> 2;

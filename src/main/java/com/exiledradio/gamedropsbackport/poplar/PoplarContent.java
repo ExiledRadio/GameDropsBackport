@@ -5,8 +5,9 @@ import com.exiledradio.backportcore.structure.JigsawPools;
 import com.exiledradio.gamedropsbackport.GameDropsBackport;
 import com.exiledradio.gamedropsbackport.ModConfig;
 import com.exiledradio.gamedropsbackport.poplar.wood.AxeStripping;
-import com.exiledradio.gamedropsbackport.poplar.wood.WoodKind;
-import com.exiledradio.gamedropsbackport.poplar.wood.WoodSet;
+import com.exiledradio.backportcore.wood.WoodKind;
+import com.exiledradio.backportcore.wood.WoodSet;
+import com.exiledradio.gamedropsbackport.poplar.wood.SignTile;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
@@ -49,7 +50,7 @@ import net.minecraftforge.oredict.ShapelessOreRecipe;
 @Mod.EventBusSubscriber(modid = GameDropsBackport.MOD_ID)
 public final class PoplarContent {
 
-    public static final WoodKind POPLAR = new WoodKind("poplar", MapColor.SILVER, MapColor.OBSIDIAN);
+    public static final WoodKind POPLAR = new WoodKind(GameDropsBackport.MOD_ID, "poplar", MapColor.SILVER, MapColor.OBSIDIAN);
 
     public static final SoundType POPLAR_LEAVES = Content.soundType("poplar_leaves", 1.0F, 1.0F);
     public static final SoundEvent POPLAR_LEAVES_AMBIENT = Content.sound("block.poplar_leaves.ambient");
@@ -133,7 +134,7 @@ public final class PoplarContent {
         if (!enabled()) {
             return;
         }
-        set = WoodSet.tree(POPLAR);
+        set = WoodSet.tree(POPLAR).waterloggable().sign(SignTile.class, SignTile::new).build(Content.WOOD);
         set.registerBlocks(event.getRegistry());
         redLeaves = leaves(event, "red_poplar_leaves", BlockPoplarLeaves.Color.RED);
         orangeLeaves = leaves(event, "orange_poplar_leaves", BlockPoplarLeaves.Color.ORANGE);

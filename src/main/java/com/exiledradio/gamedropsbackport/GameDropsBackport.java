@@ -1,5 +1,6 @@
 package com.exiledradio.gamedropsbackport;
 
+import com.exiledradio.backportcore.worldgen.BiomeWeights;
 import com.exiledradio.backportcore.settings.BackportSettings;
 import com.exiledradio.gamedropsbackport.camps.CampsContent;
 
@@ -39,6 +40,12 @@ public final class GameDropsBackport {
     public static final String VERSION = "@VERSION@";
 
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
+
+    /**
+     * {@code biomes.weights}: how often each of this mod's biomes generates. The reader is Backport Core's
+     * {@link BiomeWeights} (Core 1.6.0); the setting stays in this mod's config.
+     */
+    public static final BiomeWeights BIOME_WEIGHTS = new BiomeWeights(() -> ModConfig.biomes.weights, LOGGER);
 
     @Mod.Instance(MOD_ID)
     public static GameDropsBackport instance;

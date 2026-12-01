@@ -64,7 +64,7 @@ import java.util.WeakHashMap;
 /**
  * The "changes" stream: 26.1 to 26.3's changes to things 1.12.2 already has, one setting each
  * ({@code docs/streams/changes.md}). This class holds the ones done with events; {@link ChangeHooks} the ones the
- * patches call, {@link TimeCommand} and {@link GameRuleCommand} the commands.
+ * patches call, {@link TimeCommand} the commands; {@code /gamerule}'s messages are Backport Core's command, turned on here.
  */
 @Mod.EventBusSubscriber(modid = GameDropsBackport.MOD_ID)
 public final class Changes {
@@ -80,11 +80,13 @@ public final class Changes {
     /** Registers the commands this stream replaces or adds, and reads the spam thresholds. */
     public static void serverStarting(net.minecraftforge.fml.common.event.FMLServerStartingEvent event) {
         event.registerServerCommand(new TimeCommand());
-        event.registerServerCommand(new GameRuleCommand());
+        // Core 1.6.0's /gamerule (1.21.11's names) answers with 26.3's messages while the setting is on.
+        com.exiledradio.backportcore.command.GameRuleCommand.modernMessages(() -> on(ModConfig.changes.gameRuleMessages));
         // Each falls back to 1.12.2's own while its setting is off (/unpublish is only there while it is on).
         event.registerServerCommand(new AdvancementCountsCommand());
         event.registerServerCommand(new HostGameModeCommand());
-        if (on(ModConfig.changes.unpublish)) {
+        // 26.3 registers /unpublish on an integrated server only (a dedicated server answers "Unknown command").
+        if (on(ModConfig.changes.unpublish) && !event.getServer().isDedicatedServer()) {
             event.registerServerCommand(new UnpublishCommand());
         }
         SpamCounters.serverStarting(event.getServer());

@@ -70,7 +70,7 @@ public final class TimeCommand extends CommandBase {
         if (args.length >= 2 && "of".equals(args[0])) {
             clock = fullId(args[1]);
             if (clocks.clock(clock) == null) {
-                throw new CommandException("argument.resource.not_found", args[1], "minecraft:world_clock");
+                throw new CommandException("argument.resource.not_found", clock, "minecraft:world_clock");
             }
             i = 2;
         } else {
@@ -327,7 +327,17 @@ public final class TimeCommand extends CommandBase {
             if (i == 0) {
                 q.add("gametime");
             }
-            q.addAll(WorldClocks.TIMELINES.keySet());
+            if (clock == null) {
+                try {
+                    clock = defaultClock(sender.getEntityWorld());
+                } catch (CommandException e) {
+                    clock = WorldClocks.OVERWORLD;
+                }
+            }
+            // 26.3 suggests the timelines of the clock asked about: the four are the overworld's, the End's has none.
+            if (WorldClocks.OVERWORLD.equals(clock)) {
+                q.addAll(WorldClocks.TIMELINES.keySet());
+            }
             return getListOfStringsMatchingLastWord(args, q);
         }
         if (at == 2 && "query".equals(args[i]) && WorldClocks.TIMELINES.containsKey(fullId(args[i + 1]))) {

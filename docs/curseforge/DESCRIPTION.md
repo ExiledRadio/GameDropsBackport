@@ -18,7 +18,7 @@ A dandelion and eight gold nuggets make the golden dandelion. Feed one to a baby
 
 Baby animals and zombies get 26.1's new models and textures. Cats, pigs, cows and chickens come with 26.1's sound variants. Name tags can be crafted from paper and a nugget.
 
-![Baby animals in a paddock](https://media.forgecdn.net/attachments/2256/283/01-gd-babies-jpg.jpg)
+![Baby animals in a semicircle](https://media.forgecdn.net/attachments/2318/308/gd-hero-babies-jpg.jpg)
 
 The other backports' babies join in. Their babies get 26.1's models when the backport has them, from Village & Pillage's foxes and pandas to Trails & Tales' camels, armadillos and puppies of every wolf variant, and the golden dandelion also keeps Wild Update's tadpoles and Trails & Tales' snifflets small.
 
@@ -36,17 +36,17 @@ The music disc Bounce turns up in mineshaft chests.
 
 A small cube that hops like a slime and swallows the block it lands on. What it holds changes how it acts: a slime block makes it bouncy, honeycomb sticky, magma hot and TNT explosive. Shear it to get the block back. Big cubes go into a bucket, and small ones grow on slimeballs.
 
-![A sulfur cube in a sulfur cave](https://media.forgecdn.net/attachments/2256/313/08-gd-sulfur-cube-jpg.jpg)
+![A sulfur cube bouncing](https://media.forgecdn.net/attachments/description/1813758/description_a4a350d8-0586-43a0-8da0-7166e9fbcfc8.gif)
 
 ## Sulfur caves
 
 A new cave biome under low land, banded with sulfur and cinnabar, with pools of potent sulfur and spikes. It has its own fog, water and plant colors, and F3 names it. Sulfur springs rise from it to the surface. Cave spiders live there instead of spiders, and sulfur cubes spawn there.
 
-![A sulfur cave, banded with sulfur and cinnabar](https://media.forgecdn.net/attachments/2256/314/09-gd-sulfur-caves-jpg.jpg)
-
-![A pool of potent sulfur letting out gas](https://media.forgecdn.net/attachments/2256/315/10-gd-sulfur-pool-jpg.jpg)
+![A sulfur cave, banded with sulfur and cinnabar](https://media.forgecdn.net/attachments/2318/309/gd-sulfur-caves-jpg.jpg)
 
 ![A sulfur spring](https://media.forgecdn.net/attachments/2256/285/03-gd-sulfur-spring-jpg.jpg)
+
+![A sulfur spring gassing, then the geyser going off](https://media.forgecdn.net/attachments/description/1813758/description_bd000007-d017-463c-b3ad-27caf72d8245.gif)
 
 ## Deep Freeze: ice caves and the frostbite
 
@@ -80,7 +80,7 @@ Wool and concrete come as stairs and slabs in all 16 colors. Cushions are made f
 
 Three hay bales make four straw beds. Sleep through the night on one without setting your spawn. It is used up after one night.
 
-![Wool and concrete stairs and slabs, cushions and straw beds](https://media.forgecdn.net/attachments/2256/288/06-gd-soft-blocks-jpg.jpg)
+![Wool and concrete stairs and slabs, cushions and straw beds](https://media.forgecdn.net/attachments/2318/310/gd-soft-blocks-jpg.jpg)
 
 ## Abandoned camps
 
@@ -92,9 +92,9 @@ Abandoned camps turn up in 18 biomes, each built to suit its biome, with loot of
 
 26.4's Deep Freeze title screen panorama, 26.3's menu music and splashes. The pause menu has World Options, with 26.3's Game Rules screen and its search, and a LAN switch that turns sharing off again. Optimize World is on the world's edit screen. Borderless fullscreen is the default, as in 26.x, and F3 has its own GUI scale. Every creative tab is in 26.3's order.
 
-![World Options in the pause menu](https://media.forgecdn.net/attachments/2256/835/12-gd-world-options-jpg.jpg)
+![World Options in the pause menu](https://media.forgecdn.net/attachments/2318/311/gd-world-options-jpg.jpg)
 
-![The Game Rules screen](https://media.forgecdn.net/attachments/2256/836/13-gd-game-rules-jpg.jpg)
+![The Game Rules screen](https://media.forgecdn.net/attachments/2318/312/gd-game-rules-jpg.jpg)
 
 ## The rest of 26.x
 

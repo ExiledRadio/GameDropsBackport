@@ -347,8 +347,17 @@ final class ChangesGapsSelfTest {
     // unpublish ------------------------------------------------------------------------------------
 
     private static void unpublish(Check check, MinecraftServer server, WorldServer world) {
-        check.ok(server.getCommandManager().getCommands().get("unpublish") instanceof UnpublishCommand, "/unpublish is there");
         ChangesSelfTest.Sender s = new ChangesSelfTest.Sender(server, world);
-        check.eq("commands.unpublish.notPublished", s.run("unpublish"), "a dedicated server: 'No multiplayer game published'");
+        // 26.3 registers /unpublish on an integrated server only.
+        check.ok(!server.isDedicatedServer() || server.getCommandManager().getCommands().get("unpublish") == null,
+                "a dedicated server has no /unpublish (26.3)");
+        check.eq("commands.generic.notFound", s.run("unpublish"), "a dedicated server: 'Unknown command'");
+        String key = "";
+        try {
+            new UnpublishCommand().execute(server, s, new String[0]);
+        } catch (net.minecraft.command.CommandException e) {
+            key = e.getMessage();
+        }
+        check.eq("commands.unpublish.notPublished", key, "not published: 'No multiplayer game published'");
     }
 }

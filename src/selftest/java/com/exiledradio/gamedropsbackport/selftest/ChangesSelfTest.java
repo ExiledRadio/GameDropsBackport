@@ -245,6 +245,12 @@ public final class ChangesSelfTest implements SelfTest {
         check.ok(world.getGameRules().getBoolean("keepInventory"), "the rule changed");
         check.eq("commands.generic.boolean.invalid", s.run("gamerule keepInventory maybe"), "1.12.2's boolean check stays");
         s.run("gamerule keepInventory false");
+        check.ok(server.getCommandManager().getCommands().get("gamerule") instanceof com.exiledradio.backportcore.command.GameRuleCommand,
+                "/gamerule is Backport Core's (1.21.11's names)");
+        check.eq("commands.gamerule.set", s.run("gamerule keep_inventory true"), "set through 1.21.11's name");
+        check.ok(world.getGameRules().getBoolean("keepInventory"), "keep_inventory is keepInventory");
+        check.eq("commands.gamerule.not_set", s.run("gamerule minecraft:keep_inventory true"), "the qualified name, already set");
+        s.run("gamerule keepInventory false");
         boolean was = ModConfig.changes.gameRuleMessages;
         ModConfig.changes.gameRuleMessages = false;
         check.eq("commands.gamerule.success", s.run("gamerule keepInventory false"), "setting off: 1.12.2's message");

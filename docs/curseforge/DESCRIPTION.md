@@ -44,8 +44,6 @@ A new cave biome under low land, banded with sulfur and cinnabar, with pools of 
 
 ![A sulfur cave, banded with sulfur and cinnabar](https://media.forgecdn.net/attachments/2318/309/gd-sulfur-caves-jpg.jpg)
 
-![A sulfur spring](https://media.forgecdn.net/attachments/2256/285/03-gd-sulfur-spring-jpg.jpg)
-
 ![A sulfur spring gassing, then the geyser going off](https://media.forgecdn.net/attachments/description/1813758/description_bd000007-d017-463c-b3ad-27caf72d8245.gif)
 
 ## Deep Freeze: ice caves and the frostbite

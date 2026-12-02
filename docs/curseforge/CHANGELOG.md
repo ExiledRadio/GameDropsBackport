@@ -1,5 +1,6 @@
 # 1.2.0
 
+*   Less lag generating new chunks in Caves & Cliffs' worlds: the ice caves and sulfur caves read each spot's biome once instead of twice. Worlds generate exactly as before.
 *   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
 *   For mod authors: the poplar wood set, the poplar boats and the biome weights now use Backport Core's shared code instead of copies of it. Nothing changes in game.
 

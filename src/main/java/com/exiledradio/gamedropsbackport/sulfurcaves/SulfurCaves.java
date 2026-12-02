@@ -1,5 +1,6 @@
 package com.exiledradio.gamedropsbackport.sulfurcaves;
 
+import com.exiledradio.backportcore.terrain.ModernGeneration;
 import com.exiledradio.backportcore.terrain.WorldHeights;
 import com.exiledradio.backportcore.worldgen.FlatWorlds;
 import com.exiledradio.gamedropsbackport.ModConfig;
@@ -118,6 +119,9 @@ public final class SulfurCaves {
         synchronized (EDITIONS) {
             EDITIONS.remove(world);
         }
+        synchronized (COLUMNS) {
+            COLUMNS.remove(world);
+        }
     }
 
     @Nullable
@@ -135,8 +139,9 @@ public final class SulfurCaves {
         if (id != null) {
             // The 1.18 terrain names sulfur caves itself: its 3D biome is the answer.
             boolean[] mask = null;
+            String[] column = modernColumn(world, x, z, min, height);
             for (int y = min; y < min + height; y += 4) {
-                if (BIOME.equals(modernBiome(world, new BlockPos(x, y, z)))) {
+                if (BIOME.equals(column[(y - min) >> 2])) {
                     if (mask == null) {
                         mask = new boolean[height];
                     }
@@ -226,8 +231,6 @@ public final class SulfurCaves {
 
     // ------------------------------------------------------------------------------------------------- 1.18 terrain
 
-    private static Method biomeId;
-    private static boolean looked;
     private static Method editions;
     private static int gameDropsEdition = -1;
 
@@ -287,29 +290,51 @@ public final class SulfurCaves {
     /** @return the 1.18 terrain's biome id at a block, or null in a world without it (Core's {@code ModernGeneration}) */
     @Nullable
     public static String modernBiome(World world, BlockPos pos) {
-        Method m = method();
-        if (m == null) {
-            return null;
-        }
+        // A direct call: this went through reflection, 0.4% of the server thread flying into new chunks (2026-12-01
+        // Spark profile). Core 1.6.0, which this needs, always has it.
         try {
-            return (String) m.invoke(null, world, pos);
-        } catch (ReflectiveOperationException | RuntimeException e) {
+            return ModernGeneration.biomeId(world, pos);
+        } catch (RuntimeException e) {
             return null;
         }
     }
 
-    @Nullable
-    private static synchronized Method method() {
-        if (!looked) {
-            looked = true;
-            try {
-                biomeId = Class.forName("com.exiledradio.backportcore.terrain.ModernGeneration")
-                        .getMethod("biomeId", World.class, BlockPos.class);
-            } catch (ReflectiveOperationException | LinkageError e) {
-                biomeId = null;
+    /** Recent 1.18 biome columns per world, by cell: the ice caves' and the sulfur caves' masks read the same ones. */
+    private static final Map<World, Map<Long, String[]>> COLUMNS = new WeakHashMap<World, Map<Long, String[]>>();
+
+    /**
+     * @return {@link #modernBiome} up a column, one id per 4 blocks from the world's bottom ({@code min}), as both
+     *     caves' masks read it. Each cell's column was asked twice per chunk, a hundred lookups each time (2.3% of the
+     *     server thread with the ice caves' mask, same profile).
+     */
+    public static String[] modernColumn(World world, int x, int z, int min, int height) {
+        long key = (long) x << 32 | (z & 0xFFFFFFFFL);
+        Map<Long, String[]> cache;
+        synchronized (COLUMNS) {
+            cache = COLUMNS.get(world);
+            if (cache == null) {
+                cache = new LinkedHashMap<Long, String[]>(256, 0.75F, true) {
+                    @Override
+                    protected boolean removeEldestEntry(Map.Entry<Long, String[]> eldest) {
+                        return size() > 1024;
+                    }
+                };
+                COLUMNS.put(world, cache);
+            }
+            String[] known = cache.get(key);
+            if (known != null && known.length == (height + 3) >> 2) {
+                return known;
             }
         }
-        return biomeId;
+        String[] column = new String[(height + 3) >> 2];
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int y = min; y < min + height; y += 4) {
+            column[(y - min) >> 2] = modernBiome(world, p.setPos(x, y, z));
+        }
+        synchronized (COLUMNS) {
+            cache.put(key, column);
+        }
+        return column;
     }
 
     // ------------------------------------------------------------------------------------------------- biomes

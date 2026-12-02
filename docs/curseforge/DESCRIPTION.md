@@ -11,6 +11,8 @@
 Minecraft's 26.x game drops, 26.1 to 26.4, on Minecraft 1.12.2. It needs Backport Core on the client and the server. 26.4 follows its Pre-Release 2 until Mojang releases it; an update will then match the full release.
 
 > 💬 [Join the Discord](https://discord.gg/kxQvMDJBTN) for bug reports and questions.
+>
+> 🧩 [Tested mods and known conflicts](https://github.com/ExiledRadio/BackportCore/blob/main/docs/COMPATIBILITY.md): what works with the backports, by version.
 
 ## The golden dandelion and the babies
 

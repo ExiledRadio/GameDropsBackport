@@ -7,6 +7,7 @@
 *   **Biome weights moved to Backport Core 1.6.0**: how often the dappled forest, sulfur caves and ice caves generate is now set on the settings screen's Biome Weights page, or in `config/backportcore.cfg` under `biomes.weights` as `gamedropsbackport:dappled_forest`, `gamedropsbackport:sulfur_caves` and `gamedropsbackport:ice_caves`. This mod's own `biomes.weights` is gone: the first start with this version copies your values across, then removes the old key.
 *   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
 *   For mod authors: the poplar wood set, the poplar boats and the biome weights now use Backport Core's shared code instead of copies of it. Nothing changes in game.
+*   Baby mob models and the rabbit animations now use Backport Core's shared model and animation code. Nothing changes in game.
 
 Needs Backport Core 1.6.0 or newer.
 

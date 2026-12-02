@@ -1,5 +1,14 @@
 package com.exiledradio.gamedropsbackport.babies.client.model;
 
+import com.exiledradio.backportcore.client.model.BabyModel;
+import com.exiledradio.backportcore.client.model.CubeDeformation;
+import com.exiledradio.backportcore.client.model.CubeListBuilder;
+import com.exiledradio.backportcore.client.model.LayerDefinition;
+import com.exiledradio.backportcore.client.model.MeshDefinition;
+import com.exiledradio.backportcore.client.model.ModelPart;
+import com.exiledradio.backportcore.client.model.PartDefinition;
+import com.exiledradio.backportcore.client.model.PartPose;
+
 import net.minecraft.entity.passive.AbstractHorse;
 
 /**

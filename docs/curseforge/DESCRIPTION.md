@@ -18,7 +18,7 @@ A dandelion and eight gold nuggets make the golden dandelion. Feed one to a baby
 
 Baby animals and zombies get 26.1's new models and textures. Cats, pigs, cows and chickens come with 26.1's sound variants. Name tags can be crafted from paper and a nugget.
 
-![Baby animals in a semicircle](https://media.forgecdn.net/attachments/2318/308/gd-hero-babies-jpg.jpg)
+![Baby animals in a semicircle](https://media.forgecdn.net/attachments/2318/620/gd-hero-babies-v2-jpg.jpg)
 
 The other backports' babies join in. Their babies get 26.1's models when the backport has them, from Village & Pillage's foxes and pandas to Trails & Tales' camels, armadillos and puppies of every wolf variant, and the golden dandelion also keeps Wild Update's tadpoles and Trails & Tales' snifflets small.
 
@@ -36,7 +36,7 @@ The music disc Bounce turns up in mineshaft chests.
 
 A small cube that hops like a slime and swallows the block it lands on. What it holds changes how it acts: a slime block makes it bouncy, honeycomb sticky, magma hot and TNT explosive. Shear it to get the block back. Big cubes go into a bucket, and small ones grow on slimeballs.
 
-![A sulfur cube bouncing](https://media.forgecdn.net/attachments/description/1813758/description_a4a350d8-0586-43a0-8da0-7166e9fbcfc8.gif)
+![Sulfur cubes holding wool, planks and iron, each landing its own way](https://media.forgecdn.net/attachments/description/1813758/description_66d4d50a-f080-4aa8-be4e-30ad50e340c6.gif)
 
 ## Sulfur caves
 
@@ -80,7 +80,7 @@ Wool and concrete come as stairs and slabs in all 16 colors. Cushions are made f
 
 Three hay bales make four straw beds. Sleep through the night on one without setting your spawn. It is used up after one night.
 
-![Wool and concrete stairs and slabs, cushions and straw beds](https://media.forgecdn.net/attachments/2318/310/gd-soft-blocks-jpg.jpg)
+![Cushions in rainbow colors on a soft wool sofa, cats riding them](https://media.forgecdn.net/attachments/2318/621/gd-soft-blocks-v2-jpg.jpg)
 
 ## Abandoned camps
 

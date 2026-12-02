@@ -74,8 +74,6 @@ config.gamedropsbackport.frostbite.tooltip=El escarchado de 26.4, las bolas de h
 config.gamedropsbackport.frostbite.enabled.tooltip=Si está desactivado, no se registra nada y un mundo que ya los tenga los pierde.
 config.gamedropsbackport.jukebox.tooltip=Las listas de reproducción de los tocadiscos de 26.4 (los discos de un cofre encima) y el disco de música Flurry.
 config.gamedropsbackport.jukebox.enabled.tooltip=Si está desactivado, no se registra nada y un mundo que ya los tenga los pierde.
-config.gamedropsbackport.biomes.tooltip=Con qué frecuencia se generan los biomas de este mod.
-config.gamedropsbackport.biomes.weights.tooltip=Con qué frecuencia se genera cada bioma, como 'biome=number': 1 es el valor predeterminado, 2 lo duplica, 0.5 lo reduce a la mitad y 0 lo desactiva. Solo cambian los chunks que se generen a partir de ahora; los chunks ya generados conservan sus biomas. Los mundos 1.18 de Caves & Cliffs los colocan según el clima, así que allí solo 0 cambia las cuevas de azufre y las cuevas de hielo (donde Caves & Cliffs no las genera por su cuenta).
 # --- end config tooltips ---
 
 # --- common ---
@@ -564,9 +562,6 @@ item.record.flurry.desc=Hyper Potions - Flurry
 config.gamedropsbackport.jukebox=Tocadiscos
 config.gamedropsbackport.jukebox.enabled=Activado
 
-# --- biomes ---
-config.gamedropsbackport.biomes=Biomas
-config.gamedropsbackport.biomes.weights=Pesos
 
 # --- changes264 ---
 subtitles.gamedropsbackport.block.ice.ambient=Hielo resuena

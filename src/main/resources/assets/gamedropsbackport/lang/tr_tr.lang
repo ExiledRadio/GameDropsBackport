@@ -74,8 +74,6 @@ config.gamedropsbackport.frostbite.tooltip=26.4'ün donuğu, buz topları, Donma
 config.gamedropsbackport.frostbite.enabled.tooltip=Kapalıyken hiçbir şey kaydedilmez ve bunları içeren bir dünya onları kaybeder.
 config.gamedropsbackport.jukebox.tooltip=26.4'ün müzik kutusu çalma listeleri (üstteki sandıktaki diskler) ve Flurry müzik diski.
 config.gamedropsbackport.jukebox.enabled.tooltip=Kapalıyken hiçbir şey kaydedilmez ve bunları içeren bir dünya onları kaybeder.
-config.gamedropsbackport.biomes.tooltip=Bu modun biyomlarının ne sıklıkla oluştuğu.
-config.gamedropsbackport.biomes.weights.tooltip=Her biyomun ne sıklıkla oluştuğu, 'biome=number' biçiminde: 1 varsayılandır, 2 iki katına çıkarır, 0.5 yarıya indirir, 0 kapatır. Yalnızca bundan sonra oluşturulan chunk'lar değişir; önceden oluşturulmuş chunk'lar biyomlarını korur. Caves & Cliffs'in 1.18 dünyaları onları iklime göre yerleştirir, bu yüzden orada yalnızca 0 sülfür mağaralarını ve buz mağaralarını değiştirir (Caves & Cliffs'in onları kendisinin oluşturmadığı yerlerde).
 # --- end config tooltips ---
 
 # --- common ---
@@ -564,9 +562,6 @@ item.record.flurry.desc=Hyper Potions - Flurry
 config.gamedropsbackport.jukebox=Müzik Kutusu
 config.gamedropsbackport.jukebox.enabled=Etkin
 
-# --- biomes ---
-config.gamedropsbackport.biomes=Biyomlar
-config.gamedropsbackport.biomes.weights=Ağırlıklar
 
 # --- changes264 ---
 subtitles.gamedropsbackport.block.ice.ambient=Buz tınıları

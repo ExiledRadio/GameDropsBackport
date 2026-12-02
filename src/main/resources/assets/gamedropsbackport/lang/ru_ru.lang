@@ -74,8 +74,6 @@ config.gamedropsbackport.frostbite.tooltip=Мерзляк из 26.4, ледыш�
 config.gamedropsbackport.frostbite.enabled.tooltip=При выключенной настройке ничего не регистрируется, а мир, в котором они есть, их теряет.
 config.gamedropsbackport.jukebox.tooltip=Плейлисты проигрывателей из 26.4 (пластинки в сундуке сверху) и пластинка Flurry.
 config.gamedropsbackport.jukebox.enabled.tooltip=При выключенной настройке ничего не регистрируется, а мир, в котором они есть, их теряет.
-config.gamedropsbackport.biomes.tooltip=Как часто генерируются биомы этого мода.
-config.gamedropsbackport.biomes.weights.tooltip=Как часто генерируется каждый биом, в виде 'biome=number': 1 — по умолчанию, 2 — вдвое чаще, 0.5 — вдвое реже, 0 — отключить. Меняются только чанки, сгенерированные с этого момента; уже сгенерированные чанки сохраняют свои биомы. В мирах 1.18 из Caves & Cliffs они размещаются по климату, поэтому там только 0 влияет на серные пещеры и ледяные пещеры (где Caves & Cliffs не создаёт их сам).
 # --- end config tooltips ---
 
 # --- common ---
@@ -564,9 +562,6 @@ item.record.flurry.desc=Hyper Potions — Flurry
 config.gamedropsbackport.jukebox=Проигрыватель
 config.gamedropsbackport.jukebox.enabled=Включено
 
-# --- biomes ---
-config.gamedropsbackport.biomes=Биомы
-config.gamedropsbackport.biomes.weights=Веса
 
 # --- changes264 ---
 subtitles.gamedropsbackport.block.ice.ambient=Лёд резонирует

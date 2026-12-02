@@ -20,7 +20,8 @@ Code: `src/main/java/com/exiledradio/gamedropsbackport/`. Entry points: `GameDro
 Other top-level classes:
 - `PatchCheck`: with `-Dgamedropsbackport.loadPatched=true`, loads every patched class on a started server and logs
   `PATCHCHECK ok` or `PATCHCHECK FAIL` (used by `tools/release/boot-server.sh`).
-- `BiomeWeights`: reads `biomes.weights` for the dappled forest, sulfur caves and ice caves.
+- `GameDropsBackport.BIOME_WEIGHTS`: registers this mod's biomes with Backport Core's one `biomes.weights` list and reads
+  them (Core 1.6.0 `worldgen.BiomeWeights`, set on Core's Biome Weights page).
 
 ## Features
 

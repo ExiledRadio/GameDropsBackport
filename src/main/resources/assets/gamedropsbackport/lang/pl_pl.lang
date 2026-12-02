@@ -74,8 +74,6 @@ config.gamedropsbackport.frostbite.tooltip=Zmarzlak z 26.4, kule lodu, efekt Zam
 config.gamedropsbackport.frostbite.enabled.tooltip=Po wyłączeniu nic nie jest rejestrowane, a świat, który je zawiera, traci je.
 config.gamedropsbackport.jukebox.tooltip=Listy odtwarzania szaf grających z 26.4 (płyty w skrzyni na górze) i płyta muzyczna Flurry.
 config.gamedropsbackport.jukebox.enabled.tooltip=Po wyłączeniu nic nie jest rejestrowane, a świat, który je zawiera, traci je.
-config.gamedropsbackport.biomes.tooltip=Jak często generują się biomy tego moda.
-config.gamedropsbackport.biomes.weights.tooltip=Jak często generuje się każdy biom, w postaci 'biome=number': 1 to wartość domyślna, 2 ją podwaja, 0.5 zmniejsza o połowę, 0 wyłącza biom. Zmieniają się tylko chunki wygenerowane od teraz; już wygenerowane chunki zachowują swoje biomy. Światy 1.18 z Caves & Cliffs rozmieszczają je według klimatu, więc tam tylko 0 zmienia jaskinie siarkowe i jaskinie lodowe (tam, gdzie Caves & Cliffs nie tworzy ich samo).
 # --- end config tooltips ---
 
 # --- common ---
@@ -564,9 +562,6 @@ item.record.flurry.desc=Hyper Potions — Flurry
 config.gamedropsbackport.jukebox=Szafa grająca
 config.gamedropsbackport.jukebox.enabled=Włączone
 
-# --- biomes ---
-config.gamedropsbackport.biomes=Biomy
-config.gamedropsbackport.biomes.weights=Wagi
 
 # --- changes264 ---
 subtitles.gamedropsbackport.block.ice.ambient=Lód rozbrzmiewa

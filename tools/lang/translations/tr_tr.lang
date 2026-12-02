@@ -147,7 +147,3 @@ config.gamedropsbackport.changes.steeringBoost.tooltip=Havuçlu olta bir domuzu 
 config.gamedropsbackport.changes.dragonPerchThrown=Konan Ejderha Atılanları Yok Sayar
 config.gamedropsbackport.changes.dragonPerchThrown.tooltip=Konmuş bir Ender Ejderhası kar toplarından, yumurtalardan, buz toplarından veya atılan diğer şeylerden hasar almaz (26.4).
 tile.gamedropsbackport.shelf_mushroom_sprout.name=Kav Mantarı Filizi
-config.gamedropsbackport.biomes=Biyomlar
-config.gamedropsbackport.biomes.tooltip=Bu modun biyomlarının ne sıklıkla oluştuğu.
-config.gamedropsbackport.biomes.weights=Ağırlıklar
-config.gamedropsbackport.biomes.weights.tooltip=Her biyomun ne sıklıkla oluştuğu, 'biome=number' biçiminde: 1 varsayılandır, 2 iki katına çıkarır, 0.5 yarıya indirir, 0 kapatır. Yalnızca bundan sonra oluşturulan chunk'lar değişir; önceden oluşturulmuş chunk'lar biyomlarını korur. Caves & Cliffs'in 1.18 dünyaları onları iklime göre yerleştirir, bu yüzden orada yalnızca 0 sülfür mağaralarını ve buz mağaralarını değiştirir (Caves & Cliffs'in onları kendisinin oluşturmadığı yerlerde).

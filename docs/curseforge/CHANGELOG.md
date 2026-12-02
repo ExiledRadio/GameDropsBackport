@@ -1,13 +1,12 @@
 # 1.2.0
 
-*   Less lag generating new chunks in Caves & Cliffs' worlds: the ice caves and sulfur caves read each spot's biome once instead of twice. Worlds generate exactly as before.
-*   `/gamerule`'s 26.3 messages now work with the current rule names (Backport Core 1.6.0's `/gamerule`).
-*   `/unpublish` is no longer on dedicated servers, as in 26.3, and its usage text is fixed.
-*   `/time query` only suggests timelines for the overworld's clock.
-*   **Biome weights moved to Backport Core 1.6.0**: how often the dappled forest, sulfur caves and ice caves generate is now set in the Biome Weights section of the settings screen's Family page, or in `config/backportcore.cfg` under `biomes.weights` as `gamedropsbackport:dappled_forest`, `gamedropsbackport:sulfur_caves` and `gamedropsbackport:ice_caves`. This mod's own `biomes.weights` is gone: the first start with this version copies your values across, then removes the old key.
-*   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
-*   For mod authors: the poplar wood set, the poplar boats and the biome weights now use Backport Core's shared code instead of copies of it. Nothing changes in game.
-*   Baby mob models and the rabbit animations now use Backport Core's shared model and animation code. Nothing changes in game.
+*   **Biome weights moved to Backport Core**: the dappled forest, sulfur caves and ice caves are set in the Biome Weights section at the bottom of Backport Core's Family page, or `biomes.weights` in `config/backportcore.cfg`. Your old `biomes.weights` values are copied over on first start.
+*   `/gamerule`'s 26.3 messages work with the current rule names.
+*   `/unpublish` is gone from dedicated servers, and its usage text is fixed.
+*   `/time query` only suggests the overworld clock's timelines.
+*   Less lag generating ice and sulfur caves in Caves & Cliffs worlds.
+*   The jar is now named `Backport-GameDrops-1.2.0.jar`. If you install by hand, delete the old `GameDropsBackport-*.jar` first, or Forge stops with a duplicate mod error.
+*   For mod authors: the coremod helpers, poplar wood set, boats, biome weights, baby models and rabbit animations use Backport Core's shared code.
 
 Needs Backport Core 1.6.0 or newer.
 

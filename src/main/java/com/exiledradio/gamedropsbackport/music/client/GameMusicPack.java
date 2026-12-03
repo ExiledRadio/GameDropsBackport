@@ -44,10 +44,12 @@ public final class GameMusicPack implements IResourcePack {
     /** Client pre-init: before the sound handler first reads the sound lists. */
     public static void install() {
         GameMusicPack pack = new GameMusicPack();
+        if (GameMusicPack.class.getResource(FILE) == null) {
+            // 1.3.0: the pack's sounds.json comes with Backport Music (the tracks' jar); without it there is nothing to add.
+            GameDropsBackport.LOGGER.info("Music: fingerspit's game music comes with Backport Music, which is not installed; skipped.");
+            return;
+        }
         try {
-            if (GameMusicPack.class.getResource(FILE) == null) {
-                throw new IllegalStateException(FILE + " is missing from the jar");
-            }
             Minecraft mc = Minecraft.getMinecraft();
             // Kept for every later reload (F3+T, a resource pack change), which rebuilds from this list...
             List<IResourcePack> defaults = ReflectionHelper.getPrivateValue(Minecraft.class, mc, "defaultResourcePacks", "field_110449_ao");

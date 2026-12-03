@@ -45,8 +45,8 @@ public final class GameMusicPack implements IResourcePack {
     public static void install() {
         GameMusicPack pack = new GameMusicPack();
         if (GameMusicPack.class.getResource(FILE) == null) {
-            // 1.3.0: the pack's sounds.json comes with Backport Music (the tracks' jar); without it there is nothing to add.
-            GameDropsBackport.LOGGER.info("Music: fingerspit's game music comes with Backport Music, which is not installed; skipped.");
+            // Skip quietly when the pack's sounds.json is not in the jar.
+            GameDropsBackport.LOGGER.info("Music: fingerspit's game music pack is missing its sounds.json; skipped.");
             return;
         }
         try {

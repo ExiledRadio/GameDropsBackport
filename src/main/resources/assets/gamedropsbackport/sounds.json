@@ -366,7 +366,12 @@
     ]
   },
   "music_disc.bounce": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "gamedropsbackport:records/bounce",
+        "stream": true
+      }
+    ]
   },
   "entity.sulfur_cube.absorb": {
     "sounds": [
@@ -2032,20 +2037,71 @@
   "music.overworld.sulfur_caves": {
     "sounds": [
       {
+        "name": "gamedropsbackport:music/game/an_ordinary_day",
+        "stream": true
+      },
+      {
         "name": "minecraft:music/game/hal4",
         "stream": true
+      },
+      {
+        "name": "gamedropsbackport:music/game/deeper",
+        "stream": true,
+        "volume": 0.4
+      },
+      {
+        "name": "gamedropsbackport:music/game/ebb",
+        "stream": true,
+        "volume": 0.4,
+        "weight": 2
+      },
+      {
+        "name": "gamedropsbackport:music/game/eld_unknown",
+        "stream": true,
+        "volume": 0.4
+      },
+      {
+        "name": "gamedropsbackport:music/game/endless",
+        "stream": true,
+        "volume": 0.4
+      },
+      {
+        "name": "gamedropsbackport:music/game/infinite_amethyst",
+        "stream": true,
+        "volume": 0.4
       },
       {
         "name": "minecraft:music/game/nuance1",
         "stream": true
       },
       {
+        "name": "gamedropsbackport:music/game/nightly",
+        "stream": true,
+        "weight": 2
+      },
+      {
         "name": "minecraft:music/game/nuance2",
         "stream": true
       },
       {
+        "name": "gamedropsbackport:music/game/pokopoko",
+        "stream": true,
+        "volume": 0.8
+      },
+      {
+        "name": "gamedropsbackport:music/game/shores",
+        "stream": true,
+        "volume": 0.4,
+        "weight": 2
+      },
+      {
         "name": "minecraft:music/game/hal1",
         "stream": true
+      },
+      {
+        "name": "gamedropsbackport:music/game/wending",
+        "stream": true,
+        "volume": 0.4
       }
     ]
   },
@@ -2680,7 +2736,12 @@
     "subtitle": "subtitles.gamedropsbackport.event.mob_effect.freezing"
   },
   "music_disc.flurry": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "gamedropsbackport:records/flurry",
+        "stream": true
+      }
+    ]
   },
   "block.ice.break": {
     "sounds": [

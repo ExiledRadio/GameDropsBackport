@@ -2,6 +2,7 @@
 
 *   Music now uses Mojang's current vanilla audio files, about half the size, same tracks.
 *   Sound effects and title panoramas shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds or looks different.
+*   Fixed sulfur springs that reach the surface: in forests they could be built on top of the tree canopy, leaving a floating rim, tuff and broken sulfur spikes in the leaves, or cut through trunks and crowns. They now only form on real ground and skip spots with trees in the way. Only newly generated chunks change.
 *   Needs Backport Core 1.7.0 or later.
 
 # 1.2.0

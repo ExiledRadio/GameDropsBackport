@@ -50,6 +50,7 @@ public final class SulfurCavesSelfTest implements SelfTest {
         pool(check);
         cluster(check);
         spring(check);
+        surfaceSprings(check);
         natural(check);
         weights(check);
         dump(check);
@@ -284,6 +285,95 @@ public final class SulfurCavesSelfTest implements SelfTest {
             }
         }
         check.ok(!new Springs(g).rootSystem(new BlockPos(x + 64 + 16, 44, z + 16)), "no spring where a wall rises 8 out");
+    }
+
+    /**
+     * The surface regression: a spring (and its tuff, water, rim and spikes) never goes on a forest canopy, whose leaves
+     * 1.12.2 calls solid, and never through a tree; on open ground beside trees it still places.
+     */
+    private void surfaceSprings(Check check) {
+        WorldServer w = check.world;
+        int x = 40000 + 256, z = 40256;
+        IBlockState stone = Blocks.STONE.getDefaultState();
+        IBlockState leaves = Blocks.LEAVES.getDefaultState();
+        IBlockState log = Blocks.LOG.getDefaultState();
+
+        // A: a solid canopy 2-4 blocks over the ground (so the ground level has no room), a cave under the ground.
+        Features a = site(w, x, z, 30, 70, 100, stone, 6);
+        cave(w, x, z);
+        canopy(w, x, z, 73, 75);
+        boolean placed = new Springs(a).rootSystem(new BlockPos(x + 16, 44, z + 16));
+        check.ok(!placed, "no spring on a forest canopy");
+        check.eq(0, count(w, x, z, 71, 100, a.sulfur) + count(w, x, z, 71, 100, a.potent) + count(w, x, z, 71, 100, Blocks.WATER)
+                + count(w, x, z, 71, 100, a.spike) + count(w, x, z, 71, 100, SulfurCavesContent.tuff().getBlock()),
+                "nothing sulfur, wet or tuff above the ground under a canopy");
+        check.eq(32 * 32 * 3, count(w, x, z, 73, 75, Blocks.LEAVES), "the canopy is untouched");
+
+        // B: open ground with a trunk and crown inside the spring's reach: skipped, tree intact.
+        Features b = site(w, x + 64, z, 30, 70, 100, stone, 7);
+        cave(w, x + 64, z);
+        for (int y = 71; y <= 78; y++) {
+            w.setBlockState(new BlockPos(x + 64 + 19, y, z + 17), log, 2 | 16);
+        }
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                if (dx != 0 || dz != 0) {
+                    w.setBlockState(new BlockPos(x + 64 + 19 + dx, 77, z + 17 + dz), leaves, 2 | 16);
+                }
+            }
+        }
+        check.ok(!new Springs(b).rootSystem(new BlockPos(x + 64 + 16, 44, z + 16)), "no spring through a tree");
+        check.eq(8, count(w, x + 64, z, 71, 78, Blocks.LOG), "the trunk is untouched");
+        check.eq(0, count(w, x + 64, z, 71, 100, b.potent) + count(w, x + 64, z, 71, 100, Blocks.WATER), "no pool by the tree");
+
+        // C: a tree far away (past the spring's reach and the level test's 8): the spring places on the ground.
+        Features c = site(w, x + 128, z, 30, 70, 100, stone, 8);
+        cave(w, x + 128, z);
+        for (int y = 71; y <= 78; y++) {
+            w.setBlockState(new BlockPos(x + 128 + 30, y, z + 2), log, 2 | 16);
+        }
+        check.ok(new Springs(c).rootSystem(new BlockPos(x + 128 + 16, 44, z + 16)), "a spring places on open ground with a far tree");
+        check.eq(8, count(w, x + 128, z, 71, 78, Blocks.LOG), "the far trunk is untouched");
+
+        // D: every spring block above the ground stands on ground or on its own blocks: nothing floats.
+        int floating = 0;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dx = 0; dx < 32; dx++) {
+            for (int dz = 0; dz < 32; dz++) {
+                for (int y = 71; y <= 80; y++) {
+                    Block bl = w.getBlockState(m.setPos(x + 128 + dx, y, z + dz)).getBlock();
+                    if (bl != c.sulfur && bl != c.spike && bl != c.potent && bl != SulfurCavesContent.tuff().getBlock()) {
+                        continue;
+                    }
+                    // Held: what is directly under it is not air.
+                    boolean held = !w.isAirBlock(new BlockPos(x + 128 + dx, y - 1, z + dz));
+                    if (!held) {
+                        floating++;
+                    }
+                }
+            }
+        }
+        check.eq(0, floating, "no spring block floats above the ground");
+    }
+
+    private static void cave(WorldServer w, int x, int z) {
+        for (int dx = 12; dx < 20; dx++) {
+            for (int dz = 12; dz < 20; dz++) {
+                for (int y = 40; y <= 44; y++) {
+                    w.setBlockState(new BlockPos(x + dx, y, z + dz), Blocks.AIR.getDefaultState(), 2 | 16);
+                }
+            }
+        }
+    }
+
+    private static void canopy(WorldServer w, int x, int z, int y0, int y1) {
+        for (int dx = 0; dx < 32; dx++) {
+            for (int dz = 0; dz < 32; dz++) {
+                for (int y = y0; y <= y1; y++) {
+                    w.setBlockState(new BlockPos(x + dx, y, z + dz), Blocks.LEAVES.getDefaultState(), 2 | 16);
+                }
+            }
+        }
     }
 
     // ------------------------------------------------------------------------------------------------ natural

@@ -59,7 +59,9 @@ final class Springs {
             if (f.air(w) && spaceForTree(w)) {
                 BlockPos below = w.down();
                 IBlockState b = f.get(below);
-                if (b.getMaterial() == Material.LAVA || !b.getMaterial().isSolid()) {
+                // Ground, not a canopy: 1.12.2's leaves are "solid", and the column climbs on up through a forest's
+                // trees to air above them, which would put the spring (and its water, tuff and spikes) in the sky.
+                if (b.getMaterial() == Material.LAVA || !f.solid(below)) {
                     return false;
                 }
                 if (spring(w.toImmutable())) {
@@ -156,6 +158,10 @@ final class Springs {
             count = 128;
             reach = 10;
         }
+        if (treesInReach(at, names == SMALL ? 5 : names == EXTRA_LARGE ? 9 : 7)) {
+            // Its basin, rim and spikes would cut through the trees there: not here.
+            return false;
+        }
         IBlockState tuff = SulfurCavesContent.tuff();
         for (int i = 0; i < count; i++) {
             BlockPos p = at.add(trapezoid(reach), trapezoid(3), trapezoid(reach));
@@ -176,6 +182,25 @@ final class Springs {
         }
         t.place(f, at.down(7), f.rand.nextInt(4));
         return true;
+    }
+
+    /**
+     * @return true if a tree's leaves or logs stand within {@code r} blocks of {@code at} (the spring's template box)
+     *     from the ground up four blocks, where the template's rim, spikes and air go
+     */
+    private boolean treesInReach(BlockPos at, int r) {
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dx = -r; dx <= r; dx++) {
+            for (int dz = -r; dz <= r; dz++) {
+                for (int dy = 0; dy <= 4; dy++) {
+                    m.setPos(at.getX() + dx, at.getY() + dy, at.getZ() + dz);
+                    if (f.in(m) && Features.treeBlock(f.get(m))) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     /** {@code trapezoid} from -r to r with no plateau: a triangle. */

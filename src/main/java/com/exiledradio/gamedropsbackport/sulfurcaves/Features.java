@@ -3,6 +3,8 @@ package com.exiledradio.gamedropsbackport.sulfurcaves;
 import com.exiledradio.backportcore.waterlog.Waterlogging;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockLeaves;
+import net.minecraft.block.BlockLog;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.state.BlockFaceShape;
 import net.minecraft.block.state.IBlockState;
@@ -78,10 +80,36 @@ final class Features {
         return in(p) && world.isAirBlock(p);
     }
 
-    /** 26.x's {@code solid} predicate: the legacy "solid" of a block. */
+    /**
+     * 26.x's {@code solid} predicate: the legacy "solid" of a block, here never a tree or a plant. 1.12.2 counts leaves
+     * as solid, so a scan or a ground check would take a forest canopy for ground and build on top of the trees.
+     */
     boolean solid(BlockPos p) {
         IBlockState s = get(p);
-        return s.getMaterial().isSolid();
+        return s.getMaterial().isSolid() && !vegetation(s);
+    }
+
+    /** @return true for what grows on the ground: leaves, logs, plants, vines, cacti, pumpkins and melons */
+    static boolean vegetation(IBlockState s) {
+        Block b = s.getBlock();
+        Material m = s.getMaterial();
+        if (b instanceof BlockLeaves || b instanceof BlockLog || m == Material.LEAVES || m == Material.PLANTS
+                || m == Material.VINE || m == Material.CACTUS || m == Material.GOURD) {
+            return true;
+        }
+        String path = b.getRegistryName() == null ? "" : b.getRegistryName().getPath();
+        return path.endsWith("_leaves") || path.endsWith("_log") || path.endsWith("_stem") || path.equals("mangrove_roots");
+    }
+
+    /** @return true for a tree's own blocks: leaves, logs and what hangs from them */
+    static boolean treeBlock(IBlockState s) {
+        Block b = s.getBlock();
+        Material m = s.getMaterial();
+        if (b instanceof BlockLeaves || b instanceof BlockLog || m == Material.LEAVES || m == Material.VINE) {
+            return true;
+        }
+        String path = b.getRegistryName() == null ? "" : b.getRegistryName().getPath();
+        return path.endsWith("_leaves") || path.endsWith("_log") || path.endsWith("_wood") || path.equals("mangrove_roots");
     }
 
     boolean water(IBlockState s) {

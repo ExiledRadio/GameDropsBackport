@@ -286,6 +286,8 @@ final class Springs {
                 wet[i] = props != null && "true".equals(props.getString("waterlogged"));
             }
             List<BlockPos> potent = new ArrayList<BlockPos>();
+            List<BlockPos> spikes = new ArrayList<BlockPos>();
+            List<Boolean> spikesWet = new ArrayList<Boolean>();
             for (int[] b : blocks) {
                 int x = b[0], z = b[2];
                 int rx, rz;
@@ -317,6 +319,8 @@ final class Springs {
                 }
                 if (s.getBlock() == f.spike) {
                     if (f.in(p)) {
+                        spikes.add(p);
+                        spikesWet.add(wet[b[3]]);
                         if (wet[b[3]]) {
                             com.exiledradio.backportcore.waterlog.Waterlogging.placeWithWater(f.world, p, s, 2 | 16);
                         } else {
@@ -327,9 +331,49 @@ final class Springs {
                 }
                 f.set(p, s);
             }
+            thickenSpikes(f, spikes, spikesWet);
             // Last, so it sees its magma and water when it works out its state.
             for (BlockPos p : potent) {
                 f.set(p, Features.with(f.potent.getDefaultState(), "potent_sulfur_state", "dormant"));
+            }
+        }
+
+        /**
+         * The templates save every spike as a lone tip. 26.3 fixes their shapes after a template is placed (each segment
+         * works its thickness out from its neighbors), and so must this: a spike two or more tall is a base, middles and a
+         * frustum with the tip on top, never tips stacked on tips. Tip end first, so each segment sees the one before it.
+         */
+        private static void thickenSpikes(Features f, final List<BlockPos> spikes, List<Boolean> wet) {
+            for (int pass = 0; pass < 2; pass++) {
+                EnumFacing dir = pass == 0 ? EnumFacing.UP : EnumFacing.DOWN;
+                List<Integer> order = new ArrayList<Integer>();
+                for (int i = 0; i < spikes.size(); i++) {
+                    IBlockState now = f.world.getBlockState(spikes.get(i));
+                    if (now.getBlock() == f.spike && now.getValue(com.exiledradio.gamedropsbackport.sulfur.BlockSulfurSpike.VERTICAL_DIRECTION) == dir) {
+                        order.add(i);
+                    }
+                }
+                final int sign = dir == EnumFacing.UP ? -1 : 1;
+                java.util.Collections.sort(order, new java.util.Comparator<Integer>() {
+                    @Override
+                    public int compare(Integer a, Integer b) {
+                        return sign * Integer.compare(spikes.get(a).getY(), spikes.get(b).getY());
+                    }
+                });
+                for (int i : order) {
+                    BlockPos p = spikes.get(i);
+                    IBlockState now = f.world.getBlockState(p);
+                    com.exiledradio.gamedropsbackport.sulfur.Thickness t = com.exiledradio.gamedropsbackport.sulfur.BlockSulfurSpike
+                            .calculateThickness(f.world, p, dir, true);
+                    if (now.getValue(com.exiledradio.gamedropsbackport.sulfur.BlockSulfurSpike.THICKNESS) != t) {
+                        IBlockState s = now.withProperty(com.exiledradio.gamedropsbackport.sulfur.BlockSulfurSpike.THICKNESS, t);
+                        if (wet.get(i)) {
+                            com.exiledradio.backportcore.waterlog.Waterlogging.placeWithWater(f.world, p, s, 2 | 16);
+                        } else {
+                            com.exiledradio.backportcore.waterlog.Waterlogging.placeDry(f.world, p, s, 2 | 16);
+                        }
+                    }
+                }
             }
         }
 

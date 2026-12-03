@@ -131,6 +131,10 @@ public final class IceCavesGenSelfTest implements SelfTest {
         check.ok(icicles > 0, "icicle cluster: icicles under packed ice (" + icicles + ")");
         check.ok(attached > 0, "icicle cluster: their bases attached (" + attached + ")");
         check.eq(0, stalagmites, "icicle cluster: ceiling only");
+        com.exiledradio.gamedropsbackport.sulfurcaves.SpikeShapeChecks shapes =
+                com.exiledradio.gamedropsbackport.sulfurcaves.SpikeShapeChecks.scan(w, ox, oz, ox + 32, oz + 32, y, y + 8);
+        com.exiledradio.gamedropsbackport.GameDropsBackport.LOGGER.info("SELFTEST icicle cluster pointed blocks: {}", shapes);
+        check.eq(0, shapes.stackedTips + shapes.badThickness, "icicle cluster: no stacked tips, every thickness matches its neighbors (" + shapes + ")");
         fill(w, ox, y - 2, oz, ox + 31, y + 10, oz + 31, Blocks.AIR.getDefaultState());
     }
 

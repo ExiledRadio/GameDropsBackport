@@ -70,6 +70,7 @@ public final class SulfurCavesGen implements IWorldGenerator {
         f.pools(x0, z0);
         f.spikeClusters(x0, z0);
         f.spikes(x0, z0);
+        f.settleSpikes();
         return changed;
     }
 

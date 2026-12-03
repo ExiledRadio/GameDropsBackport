@@ -80,6 +80,7 @@ final class Deferred {
             return;
         }
         f.single(p, f.rand.nextInt(2) == 0);
+        f.settleSpikes();
     }
 
     static void placeTuff(WorldServer world, BlockPos min, BlockPos max, NBTTagCompound data) {

@@ -240,7 +240,7 @@ public class BlockSulfurSpike extends BlockFalling implements Waterloggable {
         return isValidPlacement(world, pos, state.getValue(VERTICAL_DIRECTION));
     }
 
-    static Thickness calculateThickness(IBlockAccess world, BlockPos pos, EnumFacing direction, boolean mergeTips) {
+    public static Thickness calculateThickness(IBlockAccess world, BlockPos pos, EnumFacing direction, boolean mergeTips) {
         EnumFacing opposite = direction.getOpposite();
         IBlockState ahead = world.getBlockState(pos.offset(direction));
         if (withDirection(ahead, opposite)) {
@@ -360,6 +360,16 @@ public class BlockSulfurSpike extends BlockFalling implements Waterloggable {
 
     @Override
     public void randomTick(World world, BlockPos pos, IBlockState state, Random random) {
+        if (!world.isRemote && isSpike(state)) {
+            // Heals a segment placed without its neighbors' say (worlds made before the surface springs set their spikes'
+            // thickness: two tips stacked on each other become a frustum and a tip).
+            EnumFacing direction = state.getValue(VERTICAL_DIRECTION);
+            Thickness now = calculateThickness(world, pos, direction, state.getValue(THICKNESS) == Thickness.TIP_MERGE);
+            if (now != state.getValue(THICKNESS)) {
+                world.setBlockState(pos, state.withProperty(THICKNESS, now), 3);
+                return;
+            }
+        }
         if (!world.isRemote && random.nextFloat() < GROWTH_CHANCE && isStalactite(state) && !isSpike(world.getBlockState(pos.up()))) {
             growIfPossible(state, world, pos, random);
         }

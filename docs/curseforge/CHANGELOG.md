@@ -3,6 +3,7 @@
 *   Music now uses Mojang's current vanilla audio files, about half the size, same tracks.
 *   Sound effects and title panoramas shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds or looks different.
 *   Fixed sulfur springs that reach the surface: in forests they could be built on top of the tree canopy, leaving a floating rim, tuff and broken sulfur spikes in the leaves, or cut through trunks and crowns. They now only form on real ground and skip spots with trees in the way. Only newly generated chunks change.
+*   Fixed sulfur spikes in surface sulfur springs generating as two small tips stacked on top of each other. A spike two or more blocks tall is now one connected spike: a base, middle and frustum under a tip. Spikes in caves are checked the same way, and a leftover half of a merged tip becomes a plain tip. Spikes already in your world fix themselves over time as they get random ticks.
 *   Needs Backport Core 1.7.0 or later.
 
 # 1.2.0

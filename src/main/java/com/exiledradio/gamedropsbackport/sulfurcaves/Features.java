@@ -33,6 +33,8 @@ final class Features {
     final Random rand;
     final int minY, maxY;
     final Block sulfur, cinnabar, potent, spike;
+    /** Every spike segment this run placed, for {@link #settleSpikes}. */
+    private final java.util.List<BlockPos> placedSpikes = new java.util.ArrayList<BlockPos>();
 
     Features(World world, int ax, int az, Random rand) {
         this(world, ax, az, ax + 32, az + 32, rand);
@@ -407,10 +409,41 @@ final class Features {
         if (!in(p)) {
             return;
         }
+        placedSpikes.add(p.toImmutable());
         if (Waterlogging.hasWater(world, p)) {
             Waterlogging.placeWithWater(world, p, state, 2 | 16);
         } else {
             Waterlogging.placeDry(world, p, state, 2 | 16);
         }
+    }
+
+    /**
+     * 26.3 shapes every placed segment from its neighbors (a placed block's updateShape); worldgen here places them with no
+     * updates, and overlapping clusters can cut a pair or a column in two. Each segment this run placed takes the thickness
+     * its neighbors give it, a few rounds so a change carries along a column: two tips stacked on each other become a
+     * frustum under a tip, and a merged tip whose other half is gone becomes a plain tip.
+     */
+    void settleSpikes() {
+        for (int round = 0; round < 4; round++) {
+            boolean changed = false;
+            for (BlockPos p : new java.util.ArrayList<BlockPos>(placedSpikes)) {
+                IBlockState s = world.getBlockState(p);
+                if (s.getBlock() != spike) {
+                    continue;
+                }
+                EnumFacing d = s.getValue(com.exiledradio.gamedropsbackport.sulfur.BlockSulfurSpike.VERTICAL_DIRECTION);
+                com.exiledradio.gamedropsbackport.sulfur.Thickness now = s.getValue(com.exiledradio.gamedropsbackport.sulfur.BlockSulfurSpike.THICKNESS);
+                com.exiledradio.gamedropsbackport.sulfur.Thickness want = com.exiledradio.gamedropsbackport.sulfur.BlockSulfurSpike
+                        .calculateThickness(world, p, d, now == com.exiledradio.gamedropsbackport.sulfur.Thickness.TIP_MERGE);
+                if (want != now) {
+                    placeSpike(p, s.withProperty(com.exiledradio.gamedropsbackport.sulfur.BlockSulfurSpike.THICKNESS, want));
+                    changed = true;
+                }
+            }
+            if (!changed) {
+                break;
+            }
+        }
+        placedSpikes.clear();
     }
 }

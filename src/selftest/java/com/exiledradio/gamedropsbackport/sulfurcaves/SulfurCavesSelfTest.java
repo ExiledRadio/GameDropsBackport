@@ -11,6 +11,7 @@ import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntityCaveSpider;
 import net.minecraft.entity.monster.EntitySpider;
 import net.minecraft.init.Blocks;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.WorldServer;
@@ -51,6 +52,7 @@ public final class SulfurCavesSelfTest implements SelfTest {
         cluster(check);
         spring(check);
         surfaceSprings(check);
+        springSpikes(check);
         natural(check);
         weights(check);
         dump(check);
@@ -356,6 +358,69 @@ public final class SulfurCavesSelfTest implements SelfTest {
         check.eq(0, floating, "no spring block floats above the ground");
     }
 
+    /**
+     * Every spring template, all four turns: the placed spikes are never tips stacked on tips, and every segment's thickness
+     * is what its neighbors give it (the templates save every spike as a lone tip). A stacked pair also heals on a random
+     * tick, as in worlds made before.
+     */
+    private void springSpikes(Check check) {
+        WorldServer w = check.world;
+        String[] names = {"small_1", "small_2", "small_3", "small_4", "medium_1", "medium_2", "medium_3", "large_1", "large_2",
+            "extra_large_1"};
+        int x = 40000 + 1024, z = 40256, placed = 0, multi = 0;
+        SpikeShapeChecks all = new SpikeShapeChecks();
+        for (int n = 0; n < names.length; n++) {
+            int sx = x + n * 64;
+            Features f = site(w, sx, z, 30, 70, 100, Blocks.STONE.getDefaultState(), 20 + n);
+            Springs.Template t = Springs.template(names[n]);
+            for (int r = 0; r < 4; r++) {
+                t.place(f, new BlockPos(sx + 8 + (r & 1) * 16, 63, z + 8 + (r >> 1) * 16), r);
+                placed++;
+            }
+            SpikeShapeChecks one = SpikeShapeChecks.scan(w, sx, z, sx + 32, z + 32, 50, 90);
+            all.spikes += one.spikes;
+            all.stackedTips += one.stackedTips;
+            all.badThickness += one.badThickness;
+            if (all.firstBad.isEmpty()) {
+                all.firstBad = one.firstBad;
+            }
+            // Spikes taller than a tip in the placed spring.
+            for (int dx = 0; dx < 32; dx++) {
+                for (int dz = 0; dz < 32; dz++) {
+                    for (int y = 50; y < 90; y++) {
+                        IBlockState s = w.getBlockState(new BlockPos(sx + dx, y, z + dz));
+                        if (s.getBlock() == f.spike && s.getValue(com.exiledradio.gamedropsbackport.sulfur.BlockSulfurSpike.THICKNESS)
+                                == com.exiledradio.gamedropsbackport.sulfur.Thickness.FRUSTUM) {
+                            multi++;
+                        }
+                    }
+                }
+            }
+        }
+        GameDropsBackport.LOGGER.info("SELFTEST spring spikes: {} templates placed, {}; {} frustums", placed, all, multi);
+        check.ok(all.spikes > 400, "spring templates placed spikes (" + all.spikes + ")");
+        check.eq(0, all.stackedTips, "no tips stacked on tips in placed springs " + all);
+        check.eq(0, all.badThickness, "every spring spike's thickness matches its neighbors " + all);
+        check.ok(multi > 0, "some spring spikes are two tall: a frustum under a tip (" + multi + ")");
+
+        // Healing: two stacked tips, as old worlds have them, become a frustum and a tip on a random tick.
+        Features f = site(w, x + 700, z, 30, 70, 100, Blocks.STONE.getDefaultState(), 40);
+        com.exiledradio.gamedropsbackport.sulfur.BlockSulfurSpike spike = (com.exiledradio.gamedropsbackport.sulfur.BlockSulfurSpike) f.spike;
+        BlockPos low = new BlockPos(x + 700 + 5, 71, z + 5), high = low.up();
+        w.setBlockState(low.down(), f.sulfur.getDefaultState(), 2 | 16);
+        IBlockState tip = spike.state(EnumFacing.UP, com.exiledradio.gamedropsbackport.sulfur.Thickness.TIP);
+        w.setBlockState(low, tip, 2 | 16);
+        w.setBlockState(high, tip, 2 | 16);
+        check.eq(1, SpikeShapeChecks.scan(w, x + 700, z, x + 732, z + 32, 60, 90).stackedTips, "a stacked pair is detected");
+        spike.randomTick(w, low, w.getBlockState(low), new Random(1));
+        check.eq(com.exiledradio.gamedropsbackport.sulfur.Thickness.FRUSTUM,
+                w.getBlockState(low).getValue(com.exiledradio.gamedropsbackport.sulfur.BlockSulfurSpike.THICKNESS), "the lower tip becomes a frustum");
+        check.eq(com.exiledradio.gamedropsbackport.sulfur.Thickness.TIP,
+                w.getBlockState(high).getValue(com.exiledradio.gamedropsbackport.sulfur.BlockSulfurSpike.THICKNESS), "the upper stays the tip");
+        check.eq(0, SpikeShapeChecks.scan(w, x + 700, z, x + 732, z + 32, 60, 90).stackedTips + SpikeShapeChecks.scan(w, x + 700, z, x + 732, z + 32, 60, 90).badThickness,
+                "the healed spike is a valid shape");
+    }
+
     private static void cave(WorldServer w, int x, int z) {
         for (int dx = 12; dx < 20; dx++) {
             for (int dz = 12; dz < 20; dz++) {
@@ -450,6 +515,13 @@ public final class SulfurCavesSelfTest implements SelfTest {
                 }
             }
         }
+        SpikeShapeChecks shapes = SpikeShapeChecks.scan(w, (c0 + 1) * 16, (d0 + 1) * 16, c1 * 16, d1 * 16, 1, 128);
+        GameDropsBackport.LOGGER.info("SELFTEST sulfur caves pointed blocks: {}", shapes);
+        for (String line : shapes.all) {
+            GameDropsBackport.LOGGER.info("SELFTEST bad spike: {}", line);
+        }
+        check.eq(0, shapes.stackedTips, "no stacked tips in the generated sulfur caves " + shapes);
+        check.eq(0, shapes.badThickness, "every generated spike's thickness matches its neighbors " + shapes);
         GameDropsBackport.LOGGER.info("SELFTEST sulfur caves census: mask {} sulfur {} cinnabar {} spikes {} potent {} surface tuff {} far outside {}",
                 inMask, sulfur, cinnabar, spikes, potent, tuff, outside);
         check.ok(inMask > 1000, "the patch has sulfur cave blocks (" + inMask + ")");

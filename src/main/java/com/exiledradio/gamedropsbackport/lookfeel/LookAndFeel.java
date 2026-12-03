@@ -98,10 +98,12 @@ public final class LookAndFeel {
             }
         }
         if (cfg.panorama) {
-            v263.panorama(ID + ":textures/gui/title/background/panorama_")
+            // Core 1.7.0: the faces are Core's own copy (look/<version>/), byte for byte the ones this mod shipped.
+            v263.panorama("backportcore:look/26.3/textures/gui/title/background/panorama_")
                     .panoramaOverlay(new ResourceLocation(ID, "textures/gui/title/background/panorama_overlay.png"));
             // 26.4's Deep Freeze panorama (tools/lookfeel264).
-            v264.panorama(ID + ":textures/gui/title/background/deep_freeze/panorama_")
+            // Core 1.7.0: the faces are Core's own copy (look/<version>/), byte for byte the ones this mod shipped.
+            v264.panorama("backportcore:look/26.4/textures/gui/title/background/panorama_")
                     .panoramaOverlay(new ResourceLocation(ID, "textures/gui/title/background/panorama_overlay.png"));
         }
         v263.vanillaText(new ResourceLocation(ID, "vanilla_text"));

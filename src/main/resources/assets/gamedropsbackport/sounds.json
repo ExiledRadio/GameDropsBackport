@@ -1,122 +1,122 @@
 {
   "block.sulfur.break": {
     "sounds": [
-      "gamedropsbackport:block/sulfur/break1",
-      "gamedropsbackport:block/sulfur/break2",
-      "gamedropsbackport:block/sulfur/break3",
-      "gamedropsbackport:block/sulfur/break4",
-      "gamedropsbackport:block/sulfur/break5",
-      "gamedropsbackport:block/sulfur/break6",
-      "gamedropsbackport:block/sulfur/break7"
+      "backportcore:modern/block/sulfur/break1",
+      "backportcore:modern/block/sulfur/break2",
+      "backportcore:modern/block/sulfur/break3",
+      "backportcore:modern/block/sulfur/break4",
+      "backportcore:modern/block/sulfur/break5",
+      "backportcore:modern/block/sulfur/break6",
+      "backportcore:modern/block/sulfur/break7"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.sulfur.step": {
     "sounds": [
-      "gamedropsbackport:block/sulfur/step1",
-      "gamedropsbackport:block/sulfur/step2",
-      "gamedropsbackport:block/sulfur/step3",
-      "gamedropsbackport:block/sulfur/step4",
-      "gamedropsbackport:block/sulfur/step5",
-      "gamedropsbackport:block/sulfur/step6",
-      "gamedropsbackport:block/sulfur/step7"
+      "backportcore:modern/block/sulfur/step1",
+      "backportcore:modern/block/sulfur/step2",
+      "backportcore:modern/block/sulfur/step3",
+      "backportcore:modern/block/sulfur/step4",
+      "backportcore:modern/block/sulfur/step5",
+      "backportcore:modern/block/sulfur/step6",
+      "backportcore:modern/block/sulfur/step7"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.sulfur.place": {
     "sounds": [
-      "gamedropsbackport:block/sulfur/place1",
-      "gamedropsbackport:block/sulfur/place2",
-      "gamedropsbackport:block/sulfur/place3",
-      "gamedropsbackport:block/sulfur/place4",
-      "gamedropsbackport:block/sulfur/place5",
-      "gamedropsbackport:block/sulfur/place6",
-      "gamedropsbackport:block/sulfur/place7",
-      "gamedropsbackport:block/sulfur/place8"
+      "backportcore:modern/block/sulfur/place1",
+      "backportcore:modern/block/sulfur/place2",
+      "backportcore:modern/block/sulfur/place3",
+      "backportcore:modern/block/sulfur/place4",
+      "backportcore:modern/block/sulfur/place5",
+      "backportcore:modern/block/sulfur/place6",
+      "backportcore:modern/block/sulfur/place7",
+      "backportcore:modern/block/sulfur/place8"
     ],
     "subtitle": "subtitles.block.generic.place"
   },
   "block.sulfur.hit": {
     "sounds": [
-      "gamedropsbackport:block/sulfur/hit1",
-      "gamedropsbackport:block/sulfur/hit2",
-      "gamedropsbackport:block/sulfur/hit3",
-      "gamedropsbackport:block/sulfur/hit4",
-      "gamedropsbackport:block/sulfur/hit5",
-      "gamedropsbackport:block/sulfur/hit6",
-      "gamedropsbackport:block/sulfur/hit7"
+      "backportcore:modern/block/sulfur/hit1",
+      "backportcore:modern/block/sulfur/hit2",
+      "backportcore:modern/block/sulfur/hit3",
+      "backportcore:modern/block/sulfur/hit4",
+      "backportcore:modern/block/sulfur/hit5",
+      "backportcore:modern/block/sulfur/hit6",
+      "backportcore:modern/block/sulfur/hit7"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.sulfur.fall": {
     "sounds": [
-      "gamedropsbackport:block/sulfur/hit1",
-      "gamedropsbackport:block/sulfur/hit2",
-      "gamedropsbackport:block/sulfur/hit3",
-      "gamedropsbackport:block/sulfur/hit4",
-      "gamedropsbackport:block/sulfur/hit5",
-      "gamedropsbackport:block/sulfur/hit6",
-      "gamedropsbackport:block/sulfur/hit7"
+      "backportcore:modern/block/sulfur/hit1",
+      "backportcore:modern/block/sulfur/hit2",
+      "backportcore:modern/block/sulfur/hit3",
+      "backportcore:modern/block/sulfur/hit4",
+      "backportcore:modern/block/sulfur/hit5",
+      "backportcore:modern/block/sulfur/hit6",
+      "backportcore:modern/block/sulfur/hit7"
     ],
     "subtitle": "subtitles.gamedropsbackport.block.generic.fall"
   },
   "block.cinnabar.break": {
     "sounds": [
-      "gamedropsbackport:block/cinnabar/break1",
-      "gamedropsbackport:block/cinnabar/break2",
-      "gamedropsbackport:block/cinnabar/break3",
-      "gamedropsbackport:block/cinnabar/break4",
-      "gamedropsbackport:block/cinnabar/break5",
-      "gamedropsbackport:block/cinnabar/break6",
-      "gamedropsbackport:block/cinnabar/break7"
+      "backportcore:modern/block/cinnabar/break1",
+      "backportcore:modern/block/cinnabar/break2",
+      "backportcore:modern/block/cinnabar/break3",
+      "backportcore:modern/block/cinnabar/break4",
+      "backportcore:modern/block/cinnabar/break5",
+      "backportcore:modern/block/cinnabar/break6",
+      "backportcore:modern/block/cinnabar/break7"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.cinnabar.step": {
     "sounds": [
-      "gamedropsbackport:block/cinnabar/step1",
-      "gamedropsbackport:block/cinnabar/step2",
-      "gamedropsbackport:block/cinnabar/step3",
-      "gamedropsbackport:block/cinnabar/step4",
-      "gamedropsbackport:block/cinnabar/step5",
-      "gamedropsbackport:block/cinnabar/step6",
-      "gamedropsbackport:block/cinnabar/step7"
+      "backportcore:modern/block/cinnabar/step1",
+      "backportcore:modern/block/cinnabar/step2",
+      "backportcore:modern/block/cinnabar/step3",
+      "backportcore:modern/block/cinnabar/step4",
+      "backportcore:modern/block/cinnabar/step5",
+      "backportcore:modern/block/cinnabar/step6",
+      "backportcore:modern/block/cinnabar/step7"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.cinnabar.place": {
     "sounds": [
-      "gamedropsbackport:block/cinnabar/place1",
-      "gamedropsbackport:block/cinnabar/place2",
-      "gamedropsbackport:block/cinnabar/place3",
-      "gamedropsbackport:block/cinnabar/place4",
-      "gamedropsbackport:block/cinnabar/place5",
-      "gamedropsbackport:block/cinnabar/place6",
-      "gamedropsbackport:block/cinnabar/place7"
+      "backportcore:modern/block/cinnabar/place1",
+      "backportcore:modern/block/cinnabar/place2",
+      "backportcore:modern/block/cinnabar/place3",
+      "backportcore:modern/block/cinnabar/place4",
+      "backportcore:modern/block/cinnabar/place5",
+      "backportcore:modern/block/cinnabar/place6",
+      "backportcore:modern/block/cinnabar/place7"
     ],
     "subtitle": "subtitles.block.generic.place"
   },
   "block.cinnabar.hit": {
     "sounds": [
-      "gamedropsbackport:block/cinnabar/hit1",
-      "gamedropsbackport:block/cinnabar/hit2",
-      "gamedropsbackport:block/cinnabar/hit3",
-      "gamedropsbackport:block/cinnabar/hit4",
-      "gamedropsbackport:block/cinnabar/hit5",
-      "gamedropsbackport:block/cinnabar/hit6",
-      "gamedropsbackport:block/cinnabar/hit7"
+      "backportcore:modern/block/cinnabar/hit1",
+      "backportcore:modern/block/cinnabar/hit2",
+      "backportcore:modern/block/cinnabar/hit3",
+      "backportcore:modern/block/cinnabar/hit4",
+      "backportcore:modern/block/cinnabar/hit5",
+      "backportcore:modern/block/cinnabar/hit6",
+      "backportcore:modern/block/cinnabar/hit7"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.cinnabar.fall": {
     "sounds": [
-      "gamedropsbackport:block/cinnabar/hit1",
-      "gamedropsbackport:block/cinnabar/hit2",
-      "gamedropsbackport:block/cinnabar/hit3",
-      "gamedropsbackport:block/cinnabar/hit4",
-      "gamedropsbackport:block/cinnabar/hit5",
-      "gamedropsbackport:block/cinnabar/hit6",
-      "gamedropsbackport:block/cinnabar/hit7"
+      "backportcore:modern/block/cinnabar/hit1",
+      "backportcore:modern/block/cinnabar/hit2",
+      "backportcore:modern/block/cinnabar/hit3",
+      "backportcore:modern/block/cinnabar/hit4",
+      "backportcore:modern/block/cinnabar/hit5",
+      "backportcore:modern/block/cinnabar/hit6",
+      "backportcore:modern/block/cinnabar/hit7"
     ],
     "subtitle": "subtitles.gamedropsbackport.block.generic.fall"
   },
@@ -183,62 +183,62 @@
   },
   "block.sulfur_spike.break": {
     "sounds": [
-      "gamedropsbackport:block/sulfur/break1",
-      "gamedropsbackport:block/sulfur/break2",
-      "gamedropsbackport:block/sulfur/break3",
-      "gamedropsbackport:block/sulfur/break4",
-      "gamedropsbackport:block/sulfur/break5",
-      "gamedropsbackport:block/sulfur/break6",
-      "gamedropsbackport:block/sulfur/break7"
+      "backportcore:modern/block/sulfur/break1",
+      "backportcore:modern/block/sulfur/break2",
+      "backportcore:modern/block/sulfur/break3",
+      "backportcore:modern/block/sulfur/break4",
+      "backportcore:modern/block/sulfur/break5",
+      "backportcore:modern/block/sulfur/break6",
+      "backportcore:modern/block/sulfur/break7"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.sulfur_spike.step": {
     "sounds": [
-      "gamedropsbackport:block/sulfur/step1",
-      "gamedropsbackport:block/sulfur/step2",
-      "gamedropsbackport:block/sulfur/step3",
-      "gamedropsbackport:block/sulfur/step4",
-      "gamedropsbackport:block/sulfur/step5",
-      "gamedropsbackport:block/sulfur/step6",
-      "gamedropsbackport:block/sulfur/step7"
+      "backportcore:modern/block/sulfur/step1",
+      "backportcore:modern/block/sulfur/step2",
+      "backportcore:modern/block/sulfur/step3",
+      "backportcore:modern/block/sulfur/step4",
+      "backportcore:modern/block/sulfur/step5",
+      "backportcore:modern/block/sulfur/step6",
+      "backportcore:modern/block/sulfur/step7"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.sulfur_spike.place": {
     "sounds": [
-      "gamedropsbackport:block/sulfur/place1",
-      "gamedropsbackport:block/sulfur/place2",
-      "gamedropsbackport:block/sulfur/place3",
-      "gamedropsbackport:block/sulfur/place4",
-      "gamedropsbackport:block/sulfur/place5",
-      "gamedropsbackport:block/sulfur/place6",
-      "gamedropsbackport:block/sulfur/place7",
-      "gamedropsbackport:block/sulfur/place8"
+      "backportcore:modern/block/sulfur/place1",
+      "backportcore:modern/block/sulfur/place2",
+      "backportcore:modern/block/sulfur/place3",
+      "backportcore:modern/block/sulfur/place4",
+      "backportcore:modern/block/sulfur/place5",
+      "backportcore:modern/block/sulfur/place6",
+      "backportcore:modern/block/sulfur/place7",
+      "backportcore:modern/block/sulfur/place8"
     ],
     "subtitle": "subtitles.block.generic.place"
   },
   "block.sulfur_spike.hit": {
     "sounds": [
-      "gamedropsbackport:block/sulfur/hit1",
-      "gamedropsbackport:block/sulfur/hit2",
-      "gamedropsbackport:block/sulfur/hit3",
-      "gamedropsbackport:block/sulfur/hit4",
-      "gamedropsbackport:block/sulfur/hit5",
-      "gamedropsbackport:block/sulfur/hit6",
-      "gamedropsbackport:block/sulfur/hit7"
+      "backportcore:modern/block/sulfur/hit1",
+      "backportcore:modern/block/sulfur/hit2",
+      "backportcore:modern/block/sulfur/hit3",
+      "backportcore:modern/block/sulfur/hit4",
+      "backportcore:modern/block/sulfur/hit5",
+      "backportcore:modern/block/sulfur/hit6",
+      "backportcore:modern/block/sulfur/hit7"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.sulfur_spike.fall": {
     "sounds": [
-      "gamedropsbackport:block/sulfur/hit1",
-      "gamedropsbackport:block/sulfur/hit2",
-      "gamedropsbackport:block/sulfur/hit3",
-      "gamedropsbackport:block/sulfur/hit4",
-      "gamedropsbackport:block/sulfur/hit5",
-      "gamedropsbackport:block/sulfur/hit6",
-      "gamedropsbackport:block/sulfur/hit7"
+      "backportcore:modern/block/sulfur/hit1",
+      "backportcore:modern/block/sulfur/hit2",
+      "backportcore:modern/block/sulfur/hit3",
+      "backportcore:modern/block/sulfur/hit4",
+      "backportcore:modern/block/sulfur/hit5",
+      "backportcore:modern/block/sulfur/hit6",
+      "backportcore:modern/block/sulfur/hit7"
     ],
     "subtitle": "subtitles.gamedropsbackport.block.generic.fall"
   },
@@ -366,12 +366,7 @@
     ]
   },
   "music_disc.bounce": {
-    "sounds": [
-      {
-        "name": "gamedropsbackport:records/bounce",
-        "stream": true
-      }
-    ]
+    "sounds": []
   },
   "entity.sulfur_cube.absorb": {
     "sounds": [
@@ -1640,54 +1635,54 @@
   },
   "block.poplar_leaves.break": {
     "sounds": [
-      "gamedropsbackport:block/leaf_litter/break1",
-      "gamedropsbackport:block/leaf_litter/break2",
-      "gamedropsbackport:block/leaf_litter/break3",
-      "gamedropsbackport:block/leaf_litter/break4",
-      "gamedropsbackport:block/leaf_litter/break5"
+      "backportcore:modern/block/leaf_litter/break1",
+      "backportcore:modern/block/leaf_litter/break2",
+      "backportcore:modern/block/leaf_litter/break3",
+      "backportcore:modern/block/leaf_litter/break4",
+      "backportcore:modern/block/leaf_litter/break5"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.poplar_leaves.step": {
     "sounds": [
-      "gamedropsbackport:block/leaf_litter/step1",
-      "gamedropsbackport:block/leaf_litter/step2",
-      "gamedropsbackport:block/leaf_litter/step3",
-      "gamedropsbackport:block/leaf_litter/step4",
-      "gamedropsbackport:block/leaf_litter/step5",
-      "gamedropsbackport:block/leaf_litter/step6"
+      "backportcore:modern/block/leaf_litter/step1",
+      "backportcore:modern/block/leaf_litter/step2",
+      "backportcore:modern/block/leaf_litter/step3",
+      "backportcore:modern/block/leaf_litter/step4",
+      "backportcore:modern/block/leaf_litter/step5",
+      "backportcore:modern/block/leaf_litter/step6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.poplar_leaves.place": {
     "sounds": [
-      "gamedropsbackport:block/leaf_litter/place1",
-      "gamedropsbackport:block/leaf_litter/place2",
-      "gamedropsbackport:block/leaf_litter/place3",
-      "gamedropsbackport:block/leaf_litter/place4",
-      "gamedropsbackport:block/leaf_litter/place5"
+      "backportcore:modern/block/leaf_litter/place1",
+      "backportcore:modern/block/leaf_litter/place2",
+      "backportcore:modern/block/leaf_litter/place3",
+      "backportcore:modern/block/leaf_litter/place4",
+      "backportcore:modern/block/leaf_litter/place5"
     ],
     "subtitle": "subtitles.block.generic.place"
   },
   "block.poplar_leaves.hit": {
     "sounds": [
-      "gamedropsbackport:block/leaf_litter/step1",
-      "gamedropsbackport:block/leaf_litter/step2",
-      "gamedropsbackport:block/leaf_litter/step3",
-      "gamedropsbackport:block/leaf_litter/step4",
-      "gamedropsbackport:block/leaf_litter/step5",
-      "gamedropsbackport:block/leaf_litter/step6"
+      "backportcore:modern/block/leaf_litter/step1",
+      "backportcore:modern/block/leaf_litter/step2",
+      "backportcore:modern/block/leaf_litter/step3",
+      "backportcore:modern/block/leaf_litter/step4",
+      "backportcore:modern/block/leaf_litter/step5",
+      "backportcore:modern/block/leaf_litter/step6"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.poplar_leaves.fall": {
     "sounds": [
-      "gamedropsbackport:block/leaf_litter/step1",
-      "gamedropsbackport:block/leaf_litter/step2",
-      "gamedropsbackport:block/leaf_litter/step3",
-      "gamedropsbackport:block/leaf_litter/step4",
-      "gamedropsbackport:block/leaf_litter/step5",
-      "gamedropsbackport:block/leaf_litter/step6"
+      "backportcore:modern/block/leaf_litter/step1",
+      "backportcore:modern/block/leaf_litter/step2",
+      "backportcore:modern/block/leaf_litter/step3",
+      "backportcore:modern/block/leaf_litter/step4",
+      "backportcore:modern/block/leaf_litter/step5",
+      "backportcore:modern/block/leaf_litter/step6"
     ],
     "subtitle": "subtitles.gamedropsbackport.block.generic.fall"
   },
@@ -1825,19 +1820,19 @@
   },
   "block.red_shrub.break": {
     "sounds": [
-      "gamedropsbackport:block/red_shrub/break1",
-      "gamedropsbackport:block/red_shrub/break2",
-      "gamedropsbackport:block/red_shrub/break3",
-      "gamedropsbackport:block/red_shrub/break4"
+      "backportcore:modern/block/red_shrub/break1",
+      "backportcore:modern/block/red_shrub/break2",
+      "backportcore:modern/block/red_shrub/break3",
+      "backportcore:modern/block/red_shrub/break4"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.red_shrub.place": {
     "sounds": [
-      "gamedropsbackport:block/red_shrub/place1",
-      "gamedropsbackport:block/red_shrub/place2",
-      "gamedropsbackport:block/red_shrub/place3",
-      "gamedropsbackport:block/red_shrub/place4"
+      "backportcore:modern/block/red_shrub/place1",
+      "backportcore:modern/block/red_shrub/place2",
+      "backportcore:modern/block/red_shrub/place3",
+      "backportcore:modern/block/red_shrub/place4"
     ],
     "subtitle": "subtitles.block.generic.place"
   },
@@ -1945,38 +1940,38 @@
   "item.axe.strip": {
     "sounds": [
       {
-        "name": "gamedropsbackport:item/axe/strip1",
+        "name": "backportcore:shared/item/axe/strip1",
         "volume": 0.9
       },
       {
-        "name": "gamedropsbackport:item/axe/strip1",
+        "name": "backportcore:shared/item/axe/strip1",
         "pitch": 0.85,
         "volume": 0.9
       },
       {
-        "name": "gamedropsbackport:item/axe/strip2",
+        "name": "backportcore:shared/item/axe/strip2",
         "volume": 0.9
       },
       {
-        "name": "gamedropsbackport:item/axe/strip2",
+        "name": "backportcore:shared/item/axe/strip2",
         "pitch": 0.85,
         "volume": 0.9
       },
       {
-        "name": "gamedropsbackport:item/axe/strip3",
+        "name": "backportcore:shared/item/axe/strip3",
         "volume": 0.9
       },
       {
-        "name": "gamedropsbackport:item/axe/strip3",
+        "name": "backportcore:shared/item/axe/strip3",
         "pitch": 0.85,
         "volume": 0.9
       },
       {
-        "name": "gamedropsbackport:item/axe/strip4",
+        "name": "backportcore:shared/item/axe/strip4",
         "volume": 0.9
       },
       {
-        "name": "gamedropsbackport:item/axe/strip4",
+        "name": "backportcore:shared/item/axe/strip4",
         "pitch": 0.85,
         "volume": 0.9
       }
@@ -1985,123 +1980,72 @@
   },
   "block.tuff.break": {
     "sounds": [
-      "gamedropsbackport:block/tuff/break1",
-      "gamedropsbackport:block/tuff/break2",
-      "gamedropsbackport:block/tuff/break3",
-      "gamedropsbackport:block/tuff/break4"
+      "backportcore:modern/block/tuff/break1",
+      "backportcore:modern/block/tuff/break2",
+      "backportcore:modern/block/tuff/break3",
+      "backportcore:modern/block/tuff/break4"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.tuff.step": {
     "sounds": [
-      "gamedropsbackport:block/tuff/step1",
-      "gamedropsbackport:block/tuff/step2",
-      "gamedropsbackport:block/tuff/step3",
-      "gamedropsbackport:block/tuff/step4",
-      "gamedropsbackport:block/tuff/step5",
-      "gamedropsbackport:block/tuff/step6"
+      "backportcore:modern/block/tuff/step1",
+      "backportcore:modern/block/tuff/step2",
+      "backportcore:modern/block/tuff/step3",
+      "backportcore:modern/block/tuff/step4",
+      "backportcore:modern/block/tuff/step5",
+      "backportcore:modern/block/tuff/step6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.tuff.place": {
     "sounds": [
-      "gamedropsbackport:block/tuff/break1",
-      "gamedropsbackport:block/tuff/break2",
-      "gamedropsbackport:block/tuff/break3",
-      "gamedropsbackport:block/tuff/break4"
+      "backportcore:modern/block/tuff/break1",
+      "backportcore:modern/block/tuff/break2",
+      "backportcore:modern/block/tuff/break3",
+      "backportcore:modern/block/tuff/break4"
     ],
     "subtitle": "subtitles.block.generic.place"
   },
   "block.tuff.hit": {
     "sounds": [
-      "gamedropsbackport:block/tuff/step1",
-      "gamedropsbackport:block/tuff/step2",
-      "gamedropsbackport:block/tuff/step3",
-      "gamedropsbackport:block/tuff/step4",
-      "gamedropsbackport:block/tuff/step5",
-      "gamedropsbackport:block/tuff/step6"
+      "backportcore:modern/block/tuff/step1",
+      "backportcore:modern/block/tuff/step2",
+      "backportcore:modern/block/tuff/step3",
+      "backportcore:modern/block/tuff/step4",
+      "backportcore:modern/block/tuff/step5",
+      "backportcore:modern/block/tuff/step6"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.tuff.fall": {
     "sounds": [
-      "gamedropsbackport:block/tuff/step1",
-      "gamedropsbackport:block/tuff/step2",
-      "gamedropsbackport:block/tuff/step3",
-      "gamedropsbackport:block/tuff/step4",
-      "gamedropsbackport:block/tuff/step5",
-      "gamedropsbackport:block/tuff/step6"
+      "backportcore:modern/block/tuff/step1",
+      "backportcore:modern/block/tuff/step2",
+      "backportcore:modern/block/tuff/step3",
+      "backportcore:modern/block/tuff/step4",
+      "backportcore:modern/block/tuff/step5",
+      "backportcore:modern/block/tuff/step6"
     ],
     "subtitle": "subtitles.gamedropsbackport.block.generic.fall"
   },
   "music.overworld.sulfur_caves": {
     "sounds": [
       {
-        "name": "gamedropsbackport:music/game/an_ordinary_day",
-        "stream": true
-      },
-      {
         "name": "minecraft:music/game/hal4",
         "stream": true
-      },
-      {
-        "name": "gamedropsbackport:music/game/deeper",
-        "stream": true,
-        "volume": 0.4
-      },
-      {
-        "name": "gamedropsbackport:music/game/ebb",
-        "stream": true,
-        "volume": 0.4,
-        "weight": 2
-      },
-      {
-        "name": "gamedropsbackport:music/game/eld_unknown",
-        "stream": true,
-        "volume": 0.4
-      },
-      {
-        "name": "gamedropsbackport:music/game/endless",
-        "stream": true,
-        "volume": 0.4
-      },
-      {
-        "name": "gamedropsbackport:music/game/infinite_amethyst",
-        "stream": true,
-        "volume": 0.4
       },
       {
         "name": "minecraft:music/game/nuance1",
         "stream": true
       },
       {
-        "name": "gamedropsbackport:music/game/nightly",
-        "stream": true,
-        "weight": 2
-      },
-      {
         "name": "minecraft:music/game/nuance2",
         "stream": true
       },
       {
-        "name": "gamedropsbackport:music/game/pokopoko",
-        "stream": true,
-        "volume": 0.8
-      },
-      {
-        "name": "gamedropsbackport:music/game/shores",
-        "stream": true,
-        "volume": 0.4,
-        "weight": 2
-      },
-      {
         "name": "minecraft:music/game/hal1",
         "stream": true
-      },
-      {
-        "name": "gamedropsbackport:music/game/wending",
-        "stream": true,
-        "volume": 0.4
       }
     ]
   },
@@ -2163,19 +2107,19 @@
   "block.calcite.break": {
     "sounds": [
       {
-        "name": "gamedropsbackport:block/calcite/break1",
+        "name": "backportcore:modern/block/calcite/break1",
         "volume": 0.9
       },
       {
-        "name": "gamedropsbackport:block/calcite/break2",
+        "name": "backportcore:modern/block/calcite/break2",
         "volume": 0.9
       },
       {
-        "name": "gamedropsbackport:block/calcite/break3",
+        "name": "backportcore:modern/block/calcite/break3",
         "volume": 0.9
       },
       {
-        "name": "gamedropsbackport:block/calcite/break4",
+        "name": "backportcore:modern/block/calcite/break4",
         "volume": 0.9
       }
     ],
@@ -2183,31 +2127,31 @@
   },
   "block.calcite.step": {
     "sounds": [
-      "gamedropsbackport:block/calcite/step1",
-      "gamedropsbackport:block/calcite/step2",
-      "gamedropsbackport:block/calcite/step3",
-      "gamedropsbackport:block/calcite/step4",
-      "gamedropsbackport:block/calcite/step5",
-      "gamedropsbackport:block/calcite/step6"
+      "backportcore:modern/block/calcite/step1",
+      "backportcore:modern/block/calcite/step2",
+      "backportcore:modern/block/calcite/step3",
+      "backportcore:modern/block/calcite/step4",
+      "backportcore:modern/block/calcite/step5",
+      "backportcore:modern/block/calcite/step6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.calcite.place": {
     "sounds": [
       {
-        "name": "gamedropsbackport:block/calcite/place1",
+        "name": "backportcore:modern/block/calcite/place1",
         "volume": 0.94
       },
       {
-        "name": "gamedropsbackport:block/calcite/place2",
+        "name": "backportcore:modern/block/calcite/place2",
         "volume": 0.94
       },
       {
-        "name": "gamedropsbackport:block/calcite/place3",
+        "name": "backportcore:modern/block/calcite/place3",
         "volume": 0.94
       },
       {
-        "name": "gamedropsbackport:block/calcite/place4",
+        "name": "backportcore:modern/block/calcite/place4",
         "volume": 0.94
       }
     ],
@@ -2215,23 +2159,23 @@
   },
   "block.calcite.hit": {
     "sounds": [
-      "gamedropsbackport:block/calcite/step1",
-      "gamedropsbackport:block/calcite/step2",
-      "gamedropsbackport:block/calcite/step3",
-      "gamedropsbackport:block/calcite/step4",
-      "gamedropsbackport:block/calcite/step5",
-      "gamedropsbackport:block/calcite/step6"
+      "backportcore:modern/block/calcite/step1",
+      "backportcore:modern/block/calcite/step2",
+      "backportcore:modern/block/calcite/step3",
+      "backportcore:modern/block/calcite/step4",
+      "backportcore:modern/block/calcite/step5",
+      "backportcore:modern/block/calcite/step6"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.calcite.fall": {
     "sounds": [
-      "gamedropsbackport:block/calcite/step1",
-      "gamedropsbackport:block/calcite/step2",
-      "gamedropsbackport:block/calcite/step3",
-      "gamedropsbackport:block/calcite/step4",
-      "gamedropsbackport:block/calcite/step5",
-      "gamedropsbackport:block/calcite/step6"
+      "backportcore:modern/block/calcite/step1",
+      "backportcore:modern/block/calcite/step2",
+      "backportcore:modern/block/calcite/step3",
+      "backportcore:modern/block/calcite/step4",
+      "backportcore:modern/block/calcite/step5",
+      "backportcore:modern/block/calcite/step6"
     ],
     "subtitle": "subtitles.gamedropsbackport.block.generic.fall"
   },
@@ -2639,7 +2583,7 @@
   },
   "entity.frostbite.throw": {
     "sounds": [
-      "gamedropsbackport:random/bow"
+      "backportcore:shared/random/bow"
     ],
     "subtitle": "subtitles.gamedropsbackport.entity.frostbite.throw"
   },
@@ -2736,12 +2680,7 @@
     "subtitle": "subtitles.gamedropsbackport.event.mob_effect.freezing"
   },
   "music_disc.flurry": {
-    "sounds": [
-      {
-        "name": "gamedropsbackport:records/flurry",
-        "stream": true
-      }
-    ]
+    "sounds": []
   },
   "block.ice.break": {
     "sounds": [

@@ -22,3 +22,13 @@ __pycache__/
 /build-selftest.log
 /build-selftest-owner.log
 /build-release.log
+
+# Plans and internal docs stay local (2026-12-02)
+/ARCHITECTURE.md
+/docs/26.4/
+/docs/CORE_REQUESTS.md
+/docs/PATCHES.md
+/docs/PLAN.md
+/docs/PLAN_26_4.md
+/docs/streams/
+/logs/

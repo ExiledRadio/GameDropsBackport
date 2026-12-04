@@ -61,7 +61,7 @@ final class Springs {
                 IBlockState b = f.get(below);
                 // Ground, not a canopy: 1.12.2's leaves are "solid", and the column climbs on up through a forest's
                 // trees to air above them, which would put the spring (and its water, tuff and spikes) in the sky.
-                if (b.getMaterial() == Material.LAVA || !f.solid(below)) {
+                if (b.getMaterial() == Material.LAVA || !f.ground(below)) {
                     return false;
                 }
                 if (spring(w.toImmutable())) {
@@ -171,8 +171,8 @@ final class Springs {
                 Deferred.tuff(f.world, p);
                 continue;
             }
-            p = f.scan(p, EnumFacing.DOWN, 4, Features.Scan.ANY, Features.Scan.SOLID);
-            if (p != null && f.solid(p)) {
+            p = f.scan(p, EnumFacing.DOWN, 4, Features.Scan.ANY, Features.Scan.GROUND);
+            if (p != null && f.ground(p)) {
                 f.set(p, tuff);
             }
         }

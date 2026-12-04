@@ -82,11 +82,17 @@ final class Features {
         return in(p) && world.isAirBlock(p);
     }
 
-    /**
-     * 26.x's {@code solid} predicate: the legacy "solid" of a block, here never a tree or a plant. 1.12.2 counts leaves
-     * as solid, so a scan or a ground check would take a forest canopy for ground and build on top of the trees.
-     */
+    /** 26.x's {@code solid} predicate: the legacy "solid" of a block. */
     boolean solid(BlockPos p) {
+        IBlockState s = get(p);
+        return s.getMaterial().isSolid();
+    }
+
+    /**
+     * Ground for a sulfur spring and its tuff: {@link #solid}, but never a tree or a plant. 1.12.2 counts leaves as
+     * solid, so the spring's ground check and tuff scan would take a forest canopy for ground and build on the trees.
+     */
+    boolean ground(BlockPos p) {
         IBlockState s = get(p);
         return s.getMaterial().isSolid() && !vegetation(s);
     }
@@ -343,7 +349,7 @@ final class Features {
     // ------------------------------------------------------------------------------------------------ helpers
 
     enum Scan {
-        ANY, AIR, SOLID, EMPTY_OR_WATER, SOLID_UNDER_WATER
+        ANY, AIR, SOLID, GROUND, EMPTY_OR_WATER, SOLID_UNDER_WATER
     }
 
     boolean test(Scan s, BlockPos p) {
@@ -354,6 +360,8 @@ final class Features {
                 return air(p);
             case SOLID:
                 return solid(p);
+            case GROUND:
+                return ground(p);
             case EMPTY_OR_WATER:
                 return emptyOrWater(p);
             case SOLID_UNDER_WATER:

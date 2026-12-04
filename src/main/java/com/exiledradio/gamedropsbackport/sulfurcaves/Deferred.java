@@ -88,8 +88,8 @@ final class Deferred {
             return;
         }
         Features f = new Features(world, min.getX(), min.getZ(), max.getX() + 1, max.getZ() + 1, new Random(0L));
-        BlockPos p = f.scan(pos(data), EnumFacing.DOWN, 4, Features.Scan.ANY, Features.Scan.SOLID);
-        if (p != null && f.solid(p)) {
+        BlockPos p = f.scan(pos(data), EnumFacing.DOWN, 4, Features.Scan.ANY, Features.Scan.GROUND);
+        if (p != null && f.ground(p)) {
             f.set(p, SulfurCavesContent.tuff());
         }
     }

@@ -558,7 +558,7 @@ subtitles.gamedropsbackport.event.mob_effect.freezing=Beginnt zu erfrieren
 
 # --- jukebox ---
 item.gamedropsbackport.music_disc_flurry.name=Schallplatte
-item.record.flurry.desc=Hyper Potions – Flurry
+item.record.flurry.desc=Hyper Potions - Flurry
 config.gamedropsbackport.jukebox=Plattenspieler
 config.gamedropsbackport.jukebox.enabled=Aktiviert
 

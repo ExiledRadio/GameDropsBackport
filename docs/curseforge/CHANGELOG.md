@@ -1,3 +1,13 @@
+# 1.3.1
+
+Matches 26.4 Release Candidate 1.
+
+*   Straw beds break with their normal sound again when mined. A straw bed that breaks after being slept in, or in the Nether or End, plays its "leave" sound with no break particles.
+*   A wither at half health or less ignores ice balls, as it does arrows.
+*   Ice balls set off Thorns when they hurt something. A shield that blocks the ball stops it.
+*   Japanese, Brazilian Portuguese, Korean and German text updated from 26.4's translations.
+*   Chest and hopper minecarts and chest boats keep their contents with `doEntityDrops` off (Backport Core 1.7.1).
+
 # 1.3.0
 
 *   Fixed sulfur springs that reach the surface: in forests they could be built on top of the tree canopy, leaving a floating rim, tuff and broken sulfur spikes in the leaves, or cut through trunks and crowns. They now only form on real ground and skip spots with trees in the way. Only newly generated chunks change.

@@ -1,6 +1,9 @@
 package com.exiledradio.gamedropsbackport.frostbite;
 
+import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.item.Item;
 import net.minecraft.util.DamageSource;
@@ -40,6 +43,14 @@ public class EntityIceBall extends EntityThrowable {
         return MathHelper.ceil(MathHelper.clamp(speed * BASE_DAMAGE, 0.0D, Integer.MAX_VALUE));
     }
 
+    /**
+     * 26.4 Release Candidate 1's {@code WitherBoss.hurtServer}: a powered wither (half health or less) ignores ice balls
+     * as it does arrows. 1.12.2's {@code EntityWither} only checks {@code EntityArrow}.
+     */
+    public static boolean deflectedBy(Entity target) {
+        return target instanceof EntityWither && ((EntityWither) target).isArmored();
+    }
+
     @Override
     @SideOnly(Side.CLIENT)
     public void handleStatusUpdate(byte id) {
@@ -54,8 +65,13 @@ public class EntityIceBall extends EntityThrowable {
 
     @Override
     protected void onImpact(RayTraceResult result) {
-        if (result.entityHit != null) {
-            result.entityHit.attackEntityFrom(DamageSource.causeThrownDamage(this, getThrower()), damage());
+        if (result.entityHit != null && !deflectedBy(result.entityHit)) {
+            int damage = damage();
+            boolean hurt = result.entityHit.attackEntityFrom(DamageSource.causeThrownDamage(this, getThrower()), damage);
+            // 26.4 Release Candidate 1: post-attack effects (thorns) only when the hit hurt (not on a shield).
+            if (hurt && damage > 0 && result.entityHit instanceof EntityLivingBase) {
+                EnchantmentHelper.applyThornEnchantments((EntityLivingBase) result.entityHit, getThrower());
+            }
         }
         if (!this.world.isRemote) {
             this.world.setEntityState(this, (byte) 3);

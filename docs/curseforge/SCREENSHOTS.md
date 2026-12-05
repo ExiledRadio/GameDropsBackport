@@ -105,3 +105,22 @@ palette, under 4 MB. That size cap holds full frames to about 640 px wide.
 ### Known limits found while shooting
 
 * Set a sulfur cube to `Size:0` before killing it, or it splits.
+
+### Finals, 2026-12-02 (ready to upload)
+
+Shot with shaders (Complementary Reimagined r5.7.1, the family preset; the GIFs use its GIF copy). The two settings
+screens are GUI captures, exempt. Stills are 1920x1080 JPEG in `Releases/screenshot-scenes/tntgd-review/finals/`; GIFs
+are in the 2 MB format (840x473, one global table, transparent deltas) in `Releases/screenshot-scenes/gifs-2mb/game-drops/`.
+Recordings are kept in `G:\VBPTest\gifs50\tntgd\`, recorded with `G:\VBPTest\showcase-tntgd\tools\rec50.py`.
+
+| File | Size | On the live page |
+| --- | --- | --- |
+| `gd-hero-babies.jpg` | 0.99 MB | Replaces `01-gd-babies-jpg.jpg` (first image) |
+| `gd-sulfur-caves.jpg` | 0.63 MB | Replaces `09-gd-sulfur-caves-jpg.jpg` and `10-gd-sulfur-pool-jpg.jpg` (one cave shot instead of two) |
+| `gd-sulfur-cube.gif` | 1.48 MB, 4 s, 50 fps | Replaces `08-gd-sulfur-cube-jpg.jpg` (The sulfur cube) |
+| `gd-sulfur-spring.gif` | 1.24 MB, 4 s, 50 fps | New, after `03-gd-sulfur-spring-jpg.jpg`: the pool gassing, then the geyser. Camera moved in to 185.4 90.2 193.2 facing 141 / -10 so the whole plume fits |
+| `gd-soft-blocks.jpg` | 0.66 MB | Replaces `06-gd-soft-blocks-jpg.jpg` |
+| `gd-world-options.jpg` | 0.23 MB | Replaces `12-gd-world-options-jpg.jpg` |
+| `gd-game-rules.jpg` | 0.24 MB | Replaces `13-gd-game-rules-jpg.jpg`. Retaken with no hover tooltip (DraftProbe now draws GUI captures with the mouse off screen) |
+
+Brightness (`lumcheck.py`): babies 116, caves 79, soft blocks 123, World Options 69, Game Rules 64.

@@ -132,13 +132,13 @@ Every feature can be turned off in Backport Core's settings screen, under Mod Op
 
 **OptiFine**: works, shaders included.
 
-**Fluidlogged API** (optional): the new stairs, slabs and walls, sulfur spikes, and poplar fences, trapdoors, signs and leaves hold water, and potent sulfur bubbles under water kept in a block. Without it they stay dry and everything else works.
+**Waterlogging**: the new stairs, slabs and walls, sulfur spikes, and poplar fences, trapdoors, signs and leaves hold water through Backport Core, and potent sulfur bubbles under water kept in a block.
 
 Mods tested with the backports, with versions: [COMPATIBILITY.md](https://github.com/ExiledRadio/BackportCore/blob/main/docs/COMPATIBILITY.md). Report others in the Discord.
 
 ## Requirements
 
-Minecraft 1.12.2 with Forge 14.23.5.2847 or newer, and [Backport Core](https://www.curseforge.com/minecraft/mc-mods/backport-core) 1.5.1 or newer. The CurseForge app installs Backport Core with it. [Fluidlogged API](https://www.curseforge.com/minecraft/mc-mods/fluidlogged-api) 3.3.3 or newer is optional, for waterlogged blocks.
+Minecraft 1.12.2 with Forge 14.23.5.2847 or newer, and [Backport Core](https://www.curseforge.com/minecraft/mc-mods/backport-core) 1.7.0 or newer. The CurseForge app installs Backport Core with it. [Fluidlogged API](https://www.curseforge.com/minecraft/mc-mods/fluidlogged-api) is optional and takes over waterlogging when installed.
 
 ***
 

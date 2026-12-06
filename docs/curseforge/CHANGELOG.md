@@ -2,6 +2,7 @@
 
 Matches 26.4 Release Candidate 1.
 
+*   Fixed: baby animals and the pig, cow, chicken and cat sound variants were silent in game: every mob played its classic sounds. Piglets, chicks, kittens, puppies and foals now sound like babies, and mini and big pigs, moody cows, picky chickens and royal cats play their own calls.
 *   Straw beds break with their normal sound again when mined. A straw bed that breaks after being slept in, or in the Nether or End, plays its "leave" sound with no break particles.
 *   A wither at half health or less ignores ice balls, as it does arrows.
 *   Ice balls set off Thorns when they hurt something. A shield that blocks the ball stops it.

@@ -1,5 +1,7 @@
 package com.exiledradio.gamedropsbackport.camps;
 
+import com.exiledradio.backportcore.loot.ModernLoot;
+import com.exiledradio.backportcore.loot.PackLootTables;
 import com.exiledradio.backportcore.ownership.ItemOwnership;
 import com.exiledradio.backportcore.structure.ModernItems;
 import com.exiledradio.backportcore.structure.ModernPalette;
@@ -10,12 +12,10 @@ import com.google.gson.JsonSerializationContext;
 import net.minecraft.entity.Entity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.potion.PotionType;
-import net.minecraft.potion.PotionUtils;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 import net.minecraft.world.storage.loot.LootContext;
 import net.minecraft.world.storage.loot.LootEntry;
 import net.minecraft.world.storage.loot.LootPool;
@@ -25,7 +25,6 @@ import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
@@ -63,12 +62,14 @@ public final class CampLoot {
             OURS.put(ours, path);
             ModernPalette.lootTable("minecraft:" + path, ours);
         }
+        register();
     }
 
     @SubscribeEvent
     public void load(LootTableLoadEvent event) {
         String path = OURS.get(event.getName());
-        if (path != null) {
+        // A data pack's table of the same id has replaced ours already (Backport Core).
+        if (path != null && PackLootTables.find("minecraft:" + path) == null) {
             event.getTable().addPool(new LootPool(new LootEntry[] {new Modern(path)}, NONE, new RandomValueRange(1), new RandomValueRange(0),
                     GameDropsBackport.MOD_ID + ":camps"));
         }
@@ -91,7 +92,7 @@ public final class CampLoot {
                 origin = new BlockPos(player);
             }
             lastOrigin = origin;
-            stacks.addAll(roll(context.getWorld(), origin, this.table, rand));
+            stacks.addAll(ModernLoot.roll("minecraft:" + this.table, rand, context, origin));
         }
 
         @Override
@@ -102,164 +103,58 @@ public final class CampLoot {
 
     /** @return a roll of the 26.3 table at {@code path} ({@code chests/abandoned_camp_common_chest}) */
     public static List<ItemStack> roll(World world, @Nullable BlockPos origin, String path, Random random) {
-        List<ItemStack> out = new ArrayList<ItemStack>();
-        JsonObject table = CampSettings.read("camps/loot_table/" + path + ".json");
-        if (table == null) {
-            GameDropsBackport.LOGGER.warn("No camp loot table {}", path);
-            return out;
-        }
-        for (JsonElement p : table.getAsJsonArray("pools")) {
-            JsonObject pool = p.getAsJsonObject();
-            int rolls = intOf(pool.get("rolls"), random, 1);
-            List<JsonObject> entries = new ArrayList<JsonObject>();
-            for (JsonElement e : pool.getAsJsonArray("entries")) {
-                if (!stack(string(e.getAsJsonObject(), "name", "minecraft:air")).isEmpty()) {
-                    entries.add(e.getAsJsonObject());
-                }
-            }
-            for (int r = 0; r < rolls; r++) {
-                List<JsonObject> live = new ArrayList<JsonObject>();
-                int total = 0;
-                for (JsonObject e : entries) {
-                    if (condition(e.get("condition"), world, origin)) {
-                        live.add(e);
-                        total += Math.max(intOf(e.get("weight"), random, 1), 0);
-                    }
-                }
-                if (live.isEmpty() || total <= 0) {
-                    continue;
-                }
-                JsonObject chosen = live.get(0);
-                if (live.size() > 1) {
-                    int pick = random.nextInt(total);
-                    for (JsonObject e : live) {
-                        pick -= Math.max(intOf(e.get("weight"), random, 1), 0);
-                        if (pick < 0) {
-                            chosen = e;
-                            break;
-                        }
-                    }
-                }
-                ItemStack stack = expand(chosen, world, origin, random);
-                if (stack != null && !stack.isEmpty()) {
-                    while (stack.getCount() > stack.getMaxStackSize()) {
-                        out.add(stack.splitStack(stack.getMaxStackSize()));
-                    }
-                    out.add(stack);
-                }
-            }
-        }
-        return out;
+        return ModernLoot.roll("minecraft:" + path, random, new LootContext.Builder((WorldServer) world).build(), origin);
     }
 
-    @Nullable
-    private static ItemStack expand(JsonObject entry, World world, @Nullable BlockPos origin, Random random) {
-        String name = string(entry, "name", "minecraft:air");
-        ItemStack stack = stack(name);
-        if (stack.isEmpty()) {
-            return null;
-        }
-        JsonElement m = entry.get("modifier");
-        List<JsonObject> modifiers = new ArrayList<JsonObject>();
-        if (m != null && m.isJsonObject()) {
-            modifiers.add(m.getAsJsonObject());
-        } else if (m != null && m.isJsonArray()) {
-            for (JsonElement e : m.getAsJsonArray()) {
-                modifiers.add(e.getAsJsonObject());
+    /** The camp tables to Backport Core's loot reader, with what only they use. */
+    private static void register() {
+        ModernLoot.registerTableSource(id -> {
+            String path = id.startsWith("minecraft:") ? id.substring("minecraft:".length()) : null;
+            return path != null && OURS.containsValue(path) ? CampSettings.read("camps/loot_table/" + path + ".json") : null;
+        });
+        ModernLoot.registerFunction("exploration_map", (fn, stack, ctx) -> {
+            BlockPos origin = ctx.origin();
+            World world = ctx.world();
+            if (origin == null || world == null) {
+                return stack;
             }
-        }
-        boolean hasMapId = false;
-        for (JsonObject fn : modifiers) {
-            String type = string(fn, "type", "");
-            type = type.substring(type.indexOf(':') + 1);
-            switch (type) {
-                case "set_count":
-                    stack.setCount(intOf(fn.get("count"), random, 1));
-                    break;
-                case "set_name":
-                    JsonElement n = fn.get("name");
-                    if (n != null && n.isJsonObject() && n.getAsJsonObject().has("translate")) {
-                        stack.setTranslatableName(n.getAsJsonObject().get("translate").getAsString());
-                    }
-                    break;
-                case "set_potion":
-                    PotionType potion = PotionType.REGISTRY.getObject(new ResourceLocation(string(fn, "id", "")));
-                    if (potion == null || "empty".equals(potion.getRegistryName().getPath())) {
-                        return null;
-                    }
-                    PotionUtils.addPotionToItemStack(stack, potion);
-                    break;
-                case "exploration_map":
-                    if (origin == null) {
-                        break;
-                    }
-                    ItemStack map = ExplorerMaps.create(world, origin, stack.getItem(), string(fn, "destination", ""),
-                            string(fn, "decoration", "minecraft:mansion"), intOf(fn.get("search_radius"), random, 50),
-                            !fn.has("skip_existing_chunks") || fn.get("skip_existing_chunks").getAsBoolean());
-                    if (map != null) {
-                        if (stack.hasTagCompound() && stack.getTagCompound().hasKey("display", 10)) {
-                            map.setTagInfo("display", stack.getTagCompound().getCompoundTag("display").copy());
-                        }
-                        stack = map;
-                        hasMapId = true;
-                    }
-                    break;
-                case "filtered":
-                    // The camp tables' only filter: a map without an id is discarded.
-                    if (!hasMapId) {
-                        return null;
-                    }
-                    break;
-                default:
-                    GameDropsBackport.LOGGER.warn("Camp loot: modifier {} is not supported; skipped", type);
+            ItemStack map = ExplorerMaps.create(world, origin, stack.getItem(), ModernLoot.string(fn, "destination", ""),
+                    ModernLoot.string(fn, "decoration", "minecraft:mansion"), ModernLoot.intOf(fn.get("search_radius"), ctx, 50),
+                    !fn.has("skip_existing_chunks") || fn.get("skip_existing_chunks").getAsBoolean());
+            if (map == null) {
+                return stack;
             }
-        }
-        return stack;
-    }
-
-    /** 26.3's {@code inverted} and {@code location_check} (biomes) conditions. */
-    static boolean condition(@Nullable JsonElement c, World world, @Nullable BlockPos origin) {
-        if (c == null) {
-            return true;
-        }
-        if (c.isJsonArray()) {
-            for (JsonElement e : c.getAsJsonArray()) {
-                if (!condition(e, world, origin)) {
-                    return false;
-                }
+            if (stack.hasTagCompound() && stack.getTagCompound().hasKey("display", 10)) {
+                map.setTagInfo("display", stack.getTagCompound().getCompoundTag("display").copy());
             }
-            return true;
-        }
-        JsonObject o = c.getAsJsonObject();
-        String type = string(o, "type", "");
-        type = type.substring(type.indexOf(':') + 1);
-        switch (type) {
-            case "inverted":
-                return !condition(o.get("term"), world, origin);
-            case "location_check": {
-                if (origin == null) {
-                    return false;
-                }
-                JsonObject predicate = o.getAsJsonObject("predicate");
-                JsonElement biomes = predicate == null ? null : predicate.get("biomes");
-                if (biomes == null) {
-                    return true;
-                }
-                String here = CampBiomes.at(world, origin);
-                if (biomes.isJsonArray()) {
-                    for (JsonElement b : biomes.getAsJsonArray()) {
-                        if (b.getAsString().equals(here)) {
-                            return true;
-                        }
-                    }
-                    return false;
-                }
-                return biomes.getAsString().equals(here);
+            map.setCount(stack.getCount());
+            return map;
+        });
+        // The camp tables' only filter: a map that found no structure (no map id) is discarded.
+        ModernLoot.registerFunction("filtered", (fn, stack, ctx) -> stack.getItem() instanceof net.minecraft.item.ItemMap ? stack : null);
+        // 26.3's location_check on the biome, by today's biome name.
+        ModernLoot.registerCondition("location_check", (c, ctx) -> {
+            BlockPos origin = ctx.origin();
+            World world = ctx.world();
+            JsonObject predicate = c.has("predicate") && c.get("predicate").isJsonObject() ? c.getAsJsonObject("predicate") : null;
+            JsonElement biomes = predicate == null ? null : predicate.get("biomes");
+            if (biomes == null) {
+                return true;
             }
-            default:
-                GameDropsBackport.LOGGER.warn("Camp loot: condition {} is not supported; treated as failed", type);
+            if (origin == null || world == null) {
                 return false;
-        }
+            }
+            String here = CampBiomes.at(world, origin);
+            if (biomes.isJsonArray()) {
+                for (JsonElement b : biomes.getAsJsonArray()) {
+                    if (b.getAsString().equals(here)) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+            return biomes.getAsString().equals(here);
+        });
     }
 
     /**
@@ -274,22 +169,6 @@ public final class CampLoot {
             return new ItemStack(owned);
         }
         return ModernItems.stack(name);
-    }
-
-    static int intOf(@Nullable JsonElement e, Random random, int fallback) {
-        if (e == null) {
-            return fallback;
-        }
-        if (e.isJsonPrimitive()) {
-            return MathHelper.floor(e.getAsFloat());
-        }
-        JsonObject o = e.getAsJsonObject();
-        String type = string(o, "type", "minecraft:uniform");
-        if (type.endsWith("constant")) {
-            return MathHelper.floor(o.get("value").getAsFloat());
-        }
-        // 26.3's UniformGenerator.getInt: Mth.nextInt(min, max), both ends included.
-        return MathHelper.getInt(random, intOf(o.get("min"), random, 0), intOf(o.get("max"), random, 0));
     }
 
     static String string(JsonObject o, String key, String fallback) {

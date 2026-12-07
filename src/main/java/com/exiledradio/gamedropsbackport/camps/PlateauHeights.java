@@ -38,7 +38,9 @@ final class PlateauHeights {
                 return bare;
             }
             for (TerrainAdaptation.Entry e : TerrainAdaptation.registered()) {
-                if (e.adaptation == TerrainAdaptation.Kind.PLATEAU) {
+                // Sites on fixed ground only (Dregora's): Recurrent Complex's planned structures keep their distance from
+                // camps through Structure Spacing, which asks whether a camp starts, so reading them here would loop.
+                if (e.adaptation == TerrainAdaptation.Kind.PLATEAU && !e.kind.startsWith("reccomplex:")) {
                     plateaus.add(e);
                 }
             }

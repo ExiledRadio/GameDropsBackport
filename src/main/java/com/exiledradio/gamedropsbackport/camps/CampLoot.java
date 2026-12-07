@@ -113,12 +113,17 @@ public final class CampLoot {
             return path != null && OURS.containsValue(path) ? CampSettings.read("camps/loot_table/" + path + ".json") : null;
         });
         ModernLoot.registerFunction("exploration_map", (fn, stack, ctx) -> {
+            String destination = ModernLoot.string(fn, "destination", "");
+            // Only the camp maps' own structure tags; any other destination is another mod's or Core's.
+            if (!destination.startsWith("#") || CampSettings.structureTag(destination).isEmpty()) {
+                return ModernLoot.PASS;
+            }
             BlockPos origin = ctx.origin();
             World world = ctx.world();
             if (origin == null || world == null) {
                 return stack;
             }
-            ItemStack map = ExplorerMaps.create(world, origin, stack.getItem(), ModernLoot.string(fn, "destination", ""),
+            ItemStack map = ExplorerMaps.create(world, origin, stack.getItem(), destination,
                     ModernLoot.string(fn, "decoration", "minecraft:mansion"), ModernLoot.intOf(fn.get("search_radius"), ctx, 50),
                     !fn.has("skip_existing_chunks") || fn.get("skip_existing_chunks").getAsBoolean());
             if (map == null) {

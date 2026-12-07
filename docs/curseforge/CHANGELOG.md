@@ -8,6 +8,10 @@ Matches 26.4 Release Candidate 1.
 *   Ice balls set off Thorns when they hurt something. A shield that blocks the ball stops it.
 *   Japanese, Brazilian Portuguese, Korean and German text updated from 26.4's translations.
 *   Chest and hopper minecarts and chest boats keep their contents with `doEntityDrops` off (Backport Core 1.7.1).
+*   In Caves & Cliffs worlds, abandoned camps level the 1.18 terrain to their ground instead of sitting on bare slopes.
+*   The Freezing effect and its potions use current Java's `minecraft:` ids. Effects, potions and tipped arrows in existing worlds carry over.
+*   The mod list shows the mod's icon.
+*   Needs Backport Core 1.8.0 or later.
 
 # 1.3.0
 

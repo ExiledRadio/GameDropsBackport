@@ -12,6 +12,8 @@ Minecraft's 26.x game drops, 26.1 to 26.4, on Minecraft 1.12.2. It needs Backpor
 
 > 💬 [Join the Discord](https://discord.gg/kxQvMDJBTN) for bug reports and questions.
 >
+> ☕ [Support the backports on Ko-fi](https://ko-fi.com/exiledradio).
+>
 > 🧩 [Tested mods and known conflicts](https://github.com/ExiledRadio/BackportCore/blob/main/docs/COMPATIBILITY.md): what works with the backports, by version.
 
 ## The golden dandelion and the babies

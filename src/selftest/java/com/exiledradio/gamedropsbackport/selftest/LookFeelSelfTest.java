@@ -53,11 +53,11 @@ final class LookFeelSelfTest implements SelfTest {
         List<Presentation.Panorama> panoramas = Presentation.panoramas();
         Presentation.Panorama newest = panoramas.isEmpty() ? null : panoramas.get(panoramas.size() - 1);
         check.ok(newest != null && newest.version.equals(GameVersion.parse("26.4")) && newest.faces.length == 6
-                && newest.faces[0].getNamespace().equals(ID), "the 26.4 (Deep Freeze) panorama is the newest");
+                && newest.faces[0].getNamespace().equals("backportcore"), "the 26.4 (Deep Freeze) panorama (Core's look) is the newest");
         int size = -1;
         boolean square = true;
         for (int i = 0; i < 6; i++) {
-            BufferedImage img = image("textures/gui/title/background/deep_freeze/panorama_" + i + ".png");
+            BufferedImage img = image("/assets/backportcore/look/26.4/textures/gui/title/background/panorama_" + i + ".png");
             square &= img != null && img.getWidth() == img.getHeight() && (size < 0 || img.getWidth() == size);
             size = img == null ? size : img.getWidth();
         }
@@ -216,7 +216,7 @@ final class LookFeelSelfTest implements SelfTest {
     }
 
     private static BufferedImage image(String path) {
-        try (InputStream in = LookFeelSelfTest.class.getResourceAsStream("/assets/" + ID + "/" + path)) {
+        try (InputStream in = LookFeelSelfTest.class.getResourceAsStream(path.startsWith("/") ? path : "/assets/" + ID + "/" + path)) {
             return in == null ? null : ImageIO.read(in);
         } catch (java.io.IOException e) {
             return null;

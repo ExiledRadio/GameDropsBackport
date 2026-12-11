@@ -73,11 +73,21 @@ public final class Playlists {
         return p.startsWith("record_") ? p.substring(7) : p.startsWith("music_disc_") ? p.substring(11) : null;
     }
 
-    /** @return the song's length in ticks, or -1 when unknown */
+    /**
+     * @return the song's length in ticks, or -1 when unknown: a data pack's {@code jukebox_song} length first
+     * (Backport Core 1.9.0), then 26.4's, then whatever Core knows of the song
+     */
     public static int lengthTicks(ItemStack disc) {
-        String song = disc.isEmpty() ? null : song(disc.getItem());
+        if (disc.isEmpty()) {
+            return -1;
+        }
+        String id = com.exiledradio.backportcore.datapack.registry.JukeboxSongs.songId(disc.getItem());
+        if (id != null && com.exiledradio.backportcore.datapack.registry.JukeboxSongs.REGISTRY.fromPack(id)) {
+            return com.exiledradio.backportcore.datapack.registry.JukeboxSongs.lengthTicks(disc);
+        }
+        String song = song(disc.getItem());
         Float s = song == null ? null : LENGTHS.get(song);
-        return s == null ? -1 : (int) (s * 20.0F);
+        return s != null ? (int) (s * 20.0F) : com.exiledradio.backportcore.datapack.registry.JukeboxSongs.lengthTicks(disc);
     }
 
     /** {@code #jukebox_containers}: chests, trapped chests and any mod's copper chests. */

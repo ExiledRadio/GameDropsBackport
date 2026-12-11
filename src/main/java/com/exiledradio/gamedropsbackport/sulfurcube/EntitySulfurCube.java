@@ -901,6 +901,10 @@ public class EntitySulfurCube extends EntityAgeable {
             if (!this.world.isRemote) {
                 this.playSound(SulfurCubes.bucketFill, 1.0F, 1.0F);
                 ItemStack bucket = ItemSulfurCubeBucket.of(this);
+                if (player instanceof EntityPlayerMP) {
+                    // Today's Bucketable.bucketMobPickup.
+                    com.exiledradio.backportcore.advancement.ModernTriggers.filledBucket((EntityPlayerMP) player, bucket.copy());
+                }
                 if (player.capabilities.isCreativeMode) {
                     if (!player.inventory.addItemStackToInventory(bucket)) {
                         player.dropItem(bucket, false);

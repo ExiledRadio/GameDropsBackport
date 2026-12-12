@@ -455,7 +455,7 @@ argument.time.invalid_unit=Unidade inválida
 argument.time.tick_count_too_low=O número de tiques não deve ser menor que %s (encontrado: %s)
 argument.float.big=O valor float não deve ser maior que %s (encontrado: %s)
 argument.float.low=O valor float não deve ser menor que %s (encontrado: %s)
-parsing.float.invalid=Valor float inválido: %s
+parsing.float.invalid=Valor float inválido: "%s"
 commands.advancement.grant.criterion.to.many.failure=Não foi possível conceder o critério "%s" do progresso %s a %s jogadores porque eles já o possuem
 commands.advancement.grant.criterion.to.many.success=Você concedeu o critério "%s" do progresso %s a %s jogadores
 commands.advancement.grant.criterion.to.one.failure=Não foi possível conceder o critério "%s" do progresso %s a %s porque o jogador já o possui
@@ -487,7 +487,7 @@ commands.team.leave.success.single=Você removeu %s de sua equipe
 commands.unpublish.notPublished=Nenhum jogo multijogador publicado
 commands.unpublish.success=O jogo multijogador não está mais publicado
 menu.multiplayerOptions.publish.stopped=Esse mundo não está mais aberto para o multijogador
-team.notFound=Equipe desconhecida: %s
+team.notFound=Equipe desconhecida: "%s"
 
 # --- iceblocks ---
 tile.gamedropsbackport.calcite_double_slab.name=Laje de Calcita
@@ -496,7 +496,7 @@ tile.gamedropsbackport.calcite_slab.name=Laje de Calcita
 tile.gamedropsbackport.calcite_stairs.name=Escadas de Calcita
 tile.gamedropsbackport.calcite_wall.name=Muro de Calcita
 tile.gamedropsbackport.chiseled_packed_ice.name=Gelo Compactado Cinzelado
-tile.gamedropsbackport.chiseled_soulshale.name=Folhelho das Almas Talhado
+tile.gamedropsbackport.chiseled_soulshale.name=Folhelho das Almas Cinzelado
 tile.gamedropsbackport.packed_ice_brick_double_slab.name=Laje de Tijolos de Gelo Compactado
 tile.gamedropsbackport.packed_ice_brick_slab.name=Laje de Tijolos de Gelo Compactado
 tile.gamedropsbackport.packed_ice_brick_stairs.name=Escadas de Tijolos de Gelo Compactado

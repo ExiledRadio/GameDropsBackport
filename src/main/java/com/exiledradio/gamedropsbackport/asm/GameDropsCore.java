@@ -16,7 +16,7 @@ import java.util.Map;
  * environment, by {@code -Dfml.coreMods.load}. A transformer only rewrites a call or adds a call to a hook in the
  * mod's own packages; the hook keeps 1.12.2's behavior while its stream is off.
  *
- * <p>The patches: the changes stream's P1-P5 ({@link ChangesTransformer}); the camps' P6 ({@link LootOriginTransformer}); the changes stream's P7 (spam counters); 26.4's P8-P11 ({@link DeepFreezeTransformer}).
+ * <p>The patches: the changes stream's P1-P5 ({@link ChangesTransformer}); the camps' P6 ({@link LootOriginTransformer}); the changes stream's P7 (spam counters); 26.4's P8-P11 ({@link DeepFreezeTransformer}); the babies' P12 ({@link SoundVariantsTransformer}).
  */
 @IFMLLoadingPlugin.Name("Game Drops Backport Core")
 @IFMLLoadingPlugin.MCVersion("1.12.2")
@@ -36,7 +36,8 @@ public final class GameDropsCore implements IFMLLoadingPlugin {
             return new String[0];
         }
         return new String[]{"com.exiledradio.gamedropsbackport.asm.ChangesTransformer",
-                "com.exiledradio.gamedropsbackport.asm.LootOriginTransformer", "com.exiledradio.gamedropsbackport.asm.DeepFreezeTransformer"};
+                "com.exiledradio.gamedropsbackport.asm.LootOriginTransformer", "com.exiledradio.gamedropsbackport.asm.DeepFreezeTransformer",
+                "com.exiledradio.gamedropsbackport.asm.SoundVariantsTransformer"};
     }
 
     /** The classes the transformers patch on both sides, for {@code PatchCheck}: each transformer's TARGETS. */
@@ -45,6 +46,7 @@ public final class GameDropsCore implements IFMLLoadingPlugin {
         java.util.Collections.addAll(out, ChangesTransformer.TARGETS);
         java.util.Collections.addAll(out, LootOriginTransformer.TARGETS);
         java.util.Collections.addAll(out, DeepFreezeTransformer.TARGETS);
+        java.util.Collections.addAll(out, SoundVariantsTransformer.TARGETS);
         return out.toArray(new String[0]);
     }
 

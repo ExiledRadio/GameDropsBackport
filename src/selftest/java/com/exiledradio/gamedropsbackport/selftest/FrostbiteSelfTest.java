@@ -110,6 +110,11 @@ final class FrostbiteSelfTest implements SelfTest {
         ball.motionX = 1.6D;
         check.eq(3, ball.damage(), "ice ball at 1.6: 3 damage");
         check.eq(16, FrostbiteContent.iceBall.getItemStackLimit(new ItemStack(FrostbiteContent.iceBall)), "ice balls stack to 16");
+        // 26.4 Release Candidate 1: a powered wither ignores ice balls, as arrows.
+        net.minecraft.entity.boss.EntityWither wither = new net.minecraft.entity.boss.EntityWither(w);
+        check.ok(!EntityIceBall.deflectedBy(wither), "full-health wither: ice balls hit");
+        wither.setHealth(wither.getMaxHealth() / 2.0F);
+        check.ok(EntityIceBall.deflectedBy(wither), "wither at half health: ice balls ignored (26.4 Release Candidate 1)");
 
         // Drowning into a zombie: 300 more ticks once the 600 in water are done.
         EntityFrostbite drowning = new EntityFrostbite(w);

@@ -53,6 +53,10 @@ public final class AbandonedCampStructure extends ScatteredStructure {
     static IntBinaryOperator surface(World world) {
         TerrainHeights heights = TerrainHeights.forWorld(world);
         int sea = world.getSeaLevel();
+        if (heights != null) {
+            // Where a levelled site reshapes the land after the bare terrain, the camp sits on the levelled ground.
+            return PlateauHeights.over(world, heights::height);
+        }
         return (x, z) -> {
             if (heights != null) {
                 return heights.height(x, z);

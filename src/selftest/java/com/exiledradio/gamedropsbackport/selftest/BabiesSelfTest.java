@@ -442,6 +442,7 @@ public final class BabiesSelfTest implements SelfTest {
         check.ok(!moo.getEntityData().hasKey(SoundVariants.KEY), "mooshrooms have no variant");
         moo.setDead();
 
+        check.ok(com.exiledradio.gamedropsbackport.asm.SoundVariantsTransformer.appliedP12, "P12 applied (Entity.playSound)");
         EntityPig pig = new EntityPig(world);
         SoundVariants.setVariant(pig, "mini");
         check.eq(M + ":entity.pig_mini.hurt", replaced(pig, "entity.pig.hurt"), "mini pig hurt");
@@ -492,10 +493,28 @@ public final class BabiesSelfTest implements SelfTest {
         if (sound == null) {
             return "missing " + vanilla;
         }
-        net.minecraftforge.event.entity.PlaySoundAtEntityEvent ev =
-                new net.minecraftforge.event.entity.PlaySoundAtEntityEvent(e, sound, net.minecraft.util.SoundCategory.NEUTRAL, 1, 1);
-        MinecraftForge.EVENT_BUS.post(ev);
-        return ev.getSound() == sound ? null : String.valueOf(ev.getSound().getRegistryName());
+        // The real path (patch P12): Entity.playSound -> World.playSound, whose event names no entity.
+        SoundCatcher catcher = new SoundCatcher();
+        MinecraftForge.EVENT_BUS.register(catcher);
+        try {
+            e.playSound(sound, 1.0F, 1.0F);
+        } finally {
+            MinecraftForge.EVENT_BUS.unregister(catcher);
+        }
+        if (catcher.heard == null) {
+            return "nothing heard for " + vanilla;
+        }
+        return catcher.heard == sound ? null : String.valueOf(catcher.heard.getRegistryName());
+    }
+
+    /** Hears the sound World.playSound is about to play. */
+    public static final class SoundCatcher {
+        net.minecraft.util.SoundEvent heard;
+
+        @net.minecraftforge.fml.common.eventhandler.SubscribeEvent(priority = net.minecraftforge.fml.common.eventhandler.EventPriority.LOWEST)
+        public void on(net.minecraftforge.event.entity.PlaySoundAtEntityEvent event) {
+            this.heard = event.getSound();
+        }
     }
 
     // ------------------------------------------------------------------------------------------

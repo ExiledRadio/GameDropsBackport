@@ -147,21 +147,24 @@ public final class SoundVariants {
     // ------------------------------------------------------------------------------------------
     // Playing
 
+    /**
+     * Patch P12's hook, at the head of {@code Entity.playSound}: a mob's own sounds (ambient, hurt, death, steps, eating)
+     * reach {@code World.playSound} with no player, so the {@code PlaySoundAtEntityEvent} below never sees the mob.
+     */
+    public static SoundEvent swap(Entity e, SoundEvent sound) {
+        if (sound == null || e == null || !BabiesContent.on()) {
+            return sound;
+        }
+        ResourceLocation id = sound.getRegistryName();
+        String ours = id == null ? null : replacement(e, id.getPath());
+        SoundEvent swapped = ours == null ? null : BabiesContent.sound(ours);
+        return swapped == null ? sound : swapped;
+    }
+
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onSound(PlaySoundAtEntityEvent event) {
-        if (!BabiesContent.on() || event.getSound() == null || event.getEntity() == null) {
-            return;
-        }
-        ResourceLocation id = event.getSound().getRegistryName();
-        if (id == null) {
-            return;
-        }
-        String ours = replacement(event.getEntity(), id.getPath());
-        if (ours != null) {
-            SoundEvent sound = BabiesContent.sound(ours);
-            if (sound != null) {
-                event.setSound(sound);
-            }
+        if (event.getSound() != null && event.getEntity() != null) {
+            event.setSound(swap(event.getEntity(), event.getSound()));
         }
     }
 

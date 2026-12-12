@@ -38,6 +38,22 @@ public final class IceCavesGenSelfTest implements SelfTest {
         check.eq(null, IceCavesGen.band(0.8, p, c), "band 0.8: stone stays");
         check.eq(null, IceCavesGen.band(-0.7, p, c), "band -0.7: stone stays");
 
+        // CellHash.remainderUnsigned matches the JDK's exactly (cell positions and rolls must not move)
+        long[] edges = {0L, 1L, 2L, 3L, -1L, -2L, -3L, Long.MIN_VALUE, Long.MAX_VALUE, Long.MIN_VALUE + 1, 511L, 512L, -512L};
+        long[] divisors = {3L, 4L, 50L, 512L};
+        java.util.Random rnd = new java.util.Random(77L);
+        int wrong = 0;
+        for (long d : divisors) {
+            for (long e : edges) {
+                wrong += CellHash.remainderUnsigned(e, d) == Long.remainderUnsigned(e, d) ? 0 : 1;
+            }
+            for (int i = 0; i < 200000; i++) {
+                long e = rnd.nextLong();
+                wrong += CellHash.remainderUnsigned(e, d) == Long.remainderUnsigned(e, d) ? 0 : 1;
+            }
+        }
+        check.eq(0, wrong, "cell hash remainders match Long.remainderUnsigned");
+
         WorldServer w = check.world;
         weights(check, w.getSeed());
         // Off Caves & Cliffs' 1.18 terrain with its 26.4 edition, our own regions and our /locate answer.

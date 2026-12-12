@@ -201,15 +201,15 @@ public final class IceCaves {
     @Nullable
     static int[] patch(long seed, int cellX, int cellZ, double weight) {
         long h = mix(seed ^ 0x1CEC4E5L, cellX, cellZ);
-        boolean rolled = Long.remainderUnsigned(h, CHANCE) == 0;
+        boolean rolled = CellHash.remainderUnsigned(h, CHANCE) == 0;
         if (weight == 1.0D ? !rolled : !BiomeWeights.hit(rolled, CHANCE, weight,
                 BiomeWeights.unit(mix(h, 29, 31)))) {
             return null;
         }
         long h2 = mix(h, 11, 17);
-        int x = cellX * CELL + (int) Long.remainderUnsigned(h2, CELL);
-        int z = cellZ * CELL + (int) Long.remainderUnsigned(h2 >>> 20, CELL);
-        int r = MIN_RADIUS + (int) Long.remainderUnsigned(h2 >>> 40, RADIUS_SPREAD);
+        int x = cellX * CELL + (int) CellHash.remainderUnsigned(h2, CELL);
+        int z = cellZ * CELL + (int) CellHash.remainderUnsigned(h2 >>> 20, CELL);
+        int r = MIN_RADIUS + (int) CellHash.remainderUnsigned(h2 >>> 40, RADIUS_SPREAD);
         return new int[] {x, z, r};
     }
 

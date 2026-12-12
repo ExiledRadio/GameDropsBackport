@@ -2,6 +2,7 @@ package com.exiledradio.gamedropsbackport.sulfurcaves;
 
 import com.exiledradio.backportcore.worldgen.BiomeWeights;
 import com.exiledradio.gamedropsbackport.GameDropsBackport;
+import com.exiledradio.gamedropsbackport.icecaves.CellHash;
 
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -43,15 +44,15 @@ final class LegacyRegions {
     @Nullable
     static int[] patch(long seed, int cellX, int cellZ, double weight) {
         long h = mix(seed ^ 0x5EB1F0C4A3E5L, cellX, cellZ);
-        boolean rolled = Long.remainderUnsigned(h, CHANCE) == 0;
+        boolean rolled = CellHash.remainderUnsigned(h, CHANCE) == 0;
         if (weight == 1.0D ? !rolled : !BiomeWeights.hit(rolled, CHANCE, weight,
                 BiomeWeights.unit(mix(h, 29, 31)))) {
             return null;
         }
         long h2 = mix(h, 7, 13);
-        int x = cellX * CELL + (int) Long.remainderUnsigned(h2, CELL);
-        int z = cellZ * CELL + (int) Long.remainderUnsigned(h2 >>> 20, CELL);
-        int r = MIN_RADIUS + (int) Long.remainderUnsigned(h2 >>> 40, RADIUS_SPREAD);
+        int x = cellX * CELL + (int) CellHash.remainderUnsigned(h2, CELL);
+        int z = cellZ * CELL + (int) CellHash.remainderUnsigned(h2 >>> 20, CELL);
+        int r = MIN_RADIUS + (int) CellHash.remainderUnsigned(h2 >>> 40, RADIUS_SPREAD);
         return new int[] {x, z, r};
     }
 

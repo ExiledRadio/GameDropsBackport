@@ -135,31 +135,19 @@ public final class CampLoot {
             map.setCount(stack.getCount());
             return map;
         });
-        // The camp tables' only filter: a map that found no structure (no map id) is discarded.
-        ModernLoot.registerFunction("filtered", (fn, stack, ctx) -> stack.getItem() instanceof net.minecraft.item.ItemMap ? stack : null);
-        // 26.3's location_check on the biome, by today's biome name.
-        ModernLoot.registerCondition("location_check", (c, ctx) -> {
-            BlockPos origin = ctx.origin();
-            World world = ctx.world();
-            JsonObject predicate = c.has("predicate") && c.get("predicate").isJsonObject() ? c.getAsJsonObject("predicate") : null;
-            JsonElement biomes = predicate == null ? null : predicate.get("biomes");
-            if (biomes == null) {
-                return true;
-            }
-            if (origin == null || world == null) {
-                return false;
-            }
-            String here = CampBiomes.at(world, origin);
-            if (biomes.isJsonArray()) {
-                for (JsonElement b : biomes.getAsJsonArray()) {
-                    if (b.getAsString().equals(here)) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-            return biomes.getAsString().equals(here);
-        });
+        // The camp tables' filter: a map that found no structure (no map id) is discarded. Any other filter is Core's to read.
+        ModernLoot.registerFunction("filtered", (fn, stack, ctx) -> !forMaps(fn) ? ModernLoot.PASS
+                : stack.getItem() instanceof net.minecraft.item.ItemMap ? stack : null);
+    }
+
+    /** @return true for the camp tables' {@code filtered}: only a map id is asked for, and nothing else is done */
+    private static boolean forMaps(JsonObject fn) {
+        JsonElement filter = fn.get("item_filter");
+        JsonElement predicates = filter == null || !filter.isJsonObject() ? null : filter.getAsJsonObject().get("predicates");
+        return predicates != null && predicates.isJsonObject() && predicates.getAsJsonObject().entrySet().size() == 1
+                && predicates.getAsJsonObject().has("minecraft:map_id") && !fn.has("on_pass") && !fn.has("modifier")
+                && fn.has("on_fail") && fn.get("on_fail").isJsonObject()
+                && "minecraft:discard".equals(string(fn.getAsJsonObject("on_fail"), "type", ""));
     }
 
     /**

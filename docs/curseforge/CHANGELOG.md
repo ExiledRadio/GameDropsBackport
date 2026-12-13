@@ -1,3 +1,7 @@
+# Next version
+
+*   Fixed: data packs' loot lost its biome and dimension conditions and its item filters while this mod was installed.
+
 # 1.3.1
 
 Matches 26.4 Release Candidate 1.

@@ -1,5 +1,7 @@
 package com.exiledradio.gamedropsbackport.selftest;
 
+import com.exiledradio.backportcore.structure.ModernItems;
+import com.exiledradio.backportcore.structure.ModernPalette;
 import com.exiledradio.backportcore.waterlog.Waterloggable;
 import com.exiledradio.backportcore.waterlog.Waterlogging;
 import com.exiledradio.gamedropsbackport.GameDropsBackport;
@@ -78,6 +80,7 @@ final class SoftBlocksSelfTest implements SelfTest {
         check.eq(22, SoftBlocks.items().size(), "items (stairs and slabs, cushion, straw bed)");
 
         colors(check);
+        modernNames(check);
         recipes(check);
         dumpAssets(check);
 
@@ -167,6 +170,54 @@ final class SoftBlocksSelfTest implements SelfTest {
             }
         }
         return CraftingManager.findMatchingResult(inv, world());
+    }
+
+    /** 26.3's name of every color gives that color in every shape, as a data pack's structure and loot files ask for it. */
+    private static void modernNames(Check check) {
+        for (String mat : SoftBlocks.MATERIALS) {
+            for (EnumDyeColor c : EnumDyeColor.values()) {
+                String n = "minecraft:" + SoftColors.modern(c) + "_" + mat;
+                IBlockState stairs = SoftBlocks.stairs(mat, c).withColor(c);
+                placed(check, stairs, n + "_stairs", false);
+                for (EnumFacing f : EnumFacing.HORIZONTALS) {
+                    for (net.minecraft.block.BlockStairs.EnumHalf h : net.minecraft.block.BlockStairs.EnumHalf.values()) {
+                        placed(check, stairs.withProperty(net.minecraft.block.BlockStairs.FACING, f)
+                                        .withProperty(net.minecraft.block.BlockStairs.HALF, h),
+                                n + "_stairs[facing=" + f.getName() + ",half=" + h.getName() + ",shape=straight,waterlogged=true]", true);
+                    }
+                }
+                IBlockState slab = SoftBlocks.slab(mat, c).withColor(c);
+                IBlockState bottom = slab.withProperty(BlockSlab.HALF, BlockSlab.EnumBlockHalf.BOTTOM);
+                placed(check, bottom, n + "_slab", false);
+                placed(check, bottom, n + "_slab[type=bottom,waterlogged=true]", true);
+                placed(check, slab.withProperty(BlockSlab.HALF, BlockSlab.EnumBlockHalf.TOP), n + "_slab[type=top]", false);
+                placed(check, SoftBlocks.DOUBLE_SLABS.get(mat).withColor(c), n + "_slab[type=double]", false);
+                item(check, SoftBlocks.stairs(mat, c), c, n + "_stairs");
+                item(check, SoftBlocks.slab(mat, c), c, n + "_slab");
+            }
+        }
+        for (EnumDyeColor c : EnumDyeColor.values()) {
+            ItemStack stack = ModernItems.stack("minecraft:" + SoftColors.modern(c) + "_cushion");
+            check.ok(stack.getItem() == SoftBlocks.cushion && stack.getMetadata() == c.getMetadata(), c + " cushion by 26.3's name");
+        }
+        // Every other block of this mod has 26.3's own name, so a name that stops resolving here shares a block too.
+        for (Block b : net.minecraftforge.fml.common.registry.ForgeRegistries.BLOCKS) {
+            String path = b.getRegistryName().getPath();
+            if (GameDropsBackport.MOD_ID.equals(b.getRegistryName().getNamespace()) && !path.endsWith("_double_slab")) {
+                check.ok(ModernPalette.resolve("minecraft:" + path).state != null, path + " resolves by 26.3's name");
+            }
+        }
+    }
+
+    private static void placed(Check check, IBlockState want, String name, boolean water) {
+        ModernPalette.Resolved r = ModernPalette.resolve(name);
+        check.eq(want, r.state, name + " in a structure");
+        check.eq(water, r.water, name + " waterlogged");
+    }
+
+    private static void item(Check check, Block want, EnumDyeColor c, String name) {
+        ItemStack stack = ModernItems.stack(name);
+        check.ok(stack.getItem() == Item.getItemFromBlock(want) && stack.getMetadata() == c.getMetadata(), name + " as an item");
     }
 
     private static void recipes(Check check) {

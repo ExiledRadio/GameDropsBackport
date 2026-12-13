@@ -1,11 +1,16 @@
 package com.exiledradio.gamedropsbackport.softblocks;
 
 import com.exiledradio.backportcore.creative.CreativePlacement;
+import com.exiledradio.backportcore.structure.ModernItems;
+import com.exiledradio.backportcore.structure.ModernPalette;
+import com.exiledradio.backportcore.util.BlockStates;
 import com.exiledradio.gamedropsbackport.GameDropsBackport;
 import com.exiledradio.gamedropsbackport.ModConfig;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockSlab;
 import net.minecraft.block.SoundType;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.init.Blocks;
@@ -147,6 +152,7 @@ public final class SoftBlocks {
             SLABS.put(mat, new BlockSoftSlab.Half[]{a, b});
             DOUBLE_SLABS.put(mat, full);
         }
+        modernNames();
         strawBed = block(r, "straw_bed", new BlockStrawBed());
 
         // FireBlock.bootStrap (26.3): wool shapes and the straw bed burn like wool.
@@ -154,6 +160,41 @@ public final class SoftBlocks {
             if (block.getDefaultState().getMaterial() == net.minecraft.block.material.Material.CLOTH) {
                 Blocks.FIRE.setFireInfo(block, 30, 60);
             }
+        }
+    }
+
+    /**
+     * 26.3's name of every color, for structures, tags, loot and recipes read from newer files. Backport Core finds a
+     * block by its own registry name, and a block here holds several colors under its first one's ({@link SoftColors}):
+     * without this {@code minecraft:gray_wool_slab} is no block at all, and a double light gray slab a single one.
+     */
+    private static void modernNames() {
+        for (String mat : MATERIALS) {
+            for (EnumDyeColor c : EnumDyeColor.values()) {
+                String n = "minecraft:" + SoftColors.modern(c) + "_" + mat;
+                ModernPalette.map(n + "_stairs", props -> {
+                    IBlockState state = stairs(mat, c).withColor(c);
+                    for (String p : new String[]{"facing", "half", "shape"}) {
+                        if (props.containsKey(p)) {
+                            state = BlockStates.withOrSame(state, p, props.get(p));
+                        }
+                    }
+                    return state;
+                });
+                ModernPalette.map(n + "_slab", props -> {
+                    String type = props.get("type");
+                    if ("double".equals(type)) {
+                        return DOUBLE_SLABS.get(mat).withColor(c);
+                    }
+                    return slab(mat, c).withColor(c).withProperty(BlockSlab.HALF,
+                            "top".equals(type) ? BlockSlab.EnumBlockHalf.TOP : BlockSlab.EnumBlockHalf.BOTTOM);
+                });
+                ModernItems.map(n + "_stairs", () -> new ItemStack(stairs(mat, c), 1, c.getMetadata()));
+                ModernItems.map(n + "_slab", () -> new ItemStack(slab(mat, c), 1, c.getMetadata()));
+            }
+        }
+        for (EnumDyeColor c : EnumDyeColor.values()) {
+            ModernItems.map("minecraft:" + SoftColors.modern(c) + "_cushion", () -> new ItemStack(cushion, 1, c.getMetadata()));
         }
     }
 

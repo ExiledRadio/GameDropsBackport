@@ -3,6 +3,7 @@
 Matches the full release of 26.4.
 
 *   German, Polish and Brazilian Portuguese text updated from 26.4's translations.
+*   Fixed: data packs' structures were missing most colors of wool and concrete stairs and slabs, such as the gray wool on tents, and their loot couldn't give them or cushions. Only newly generated chunks change.
 *   Fixed: data packs' loot lost its biome and dimension conditions and its item filters while this mod was installed.
 
 # 1.3.1

@@ -250,6 +250,10 @@ final class ChangesGapsSelfTest {
 
     private static void host(Check check, MinecraftServer server) {
         ICommand gamemode = server.getCommandManager().getCommands().get("gamemode");
+        // Core 1.9.0 puts today's syntax behind a command both have; the one before it still runs first.
+        if (gamemode instanceof com.exiledradio.backportcore.mcfunction.TopLevelCommands.Fallback) {
+            gamemode = ((com.exiledradio.backportcore.mcfunction.TopLevelCommands.Fallback) gamemode).vanilla();
+        }
         check.ok(gamemode instanceof HostGameModeCommand, "/gamemode is the changes stream's (1.12.2's while off)");
         check.ok(!ModConfig.changes.hostGameModeDefault, "hostGameModeDefault is off by default (26.3 took it back out)");
         check.ok(!HostGameModeCommand.isHost(server, FakePlayerFactory.getMinecraft(server.getWorld(0))),

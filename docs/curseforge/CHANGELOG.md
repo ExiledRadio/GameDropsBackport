@@ -1,10 +1,13 @@
-# Next version
+# 1.4.0
 
 Matches the full release of 26.4.
 
 *   German, Polish and Brazilian Portuguese text updated from 26.4's translations.
-*   Fixed: data packs' structures were missing most colors of wool and concrete stairs and slabs, such as the gray wool on tents, and their loot couldn't give them or cushions. Only newly generated chunks change.
-*   Fixed: data packs' loot lost its biome and dimension conditions and its item filters while this mod was installed.
+*   Data packs can replace the loot of abandoned camps and set how long a song plays in a playlist.
+*   Data pack advancements can test for a bucketed sulfur cube.
+*   Ice and sulfur caves are not added to dimensions a data pack generates, as in 26.4.
+*   Fixed: data packs' structures were missing most colors of wool and concrete stairs and slabs, such as the gray wool on tents. New chunks only.
+*   Needs Backport Core 1.9.0 or later.
 
 # 1.3.1
 

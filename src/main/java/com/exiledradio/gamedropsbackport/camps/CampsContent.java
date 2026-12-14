@@ -92,7 +92,7 @@ public final class CampsContent {
         }
         MapGenStructureIO.registerStructure(AbandonedCampStructure.Start.class, AbandonedCampStructure.SAVE_NAME);
         MapGenStructureIO.registerStructureComponent(CampPiece.class, "GDB_AbandonedCampPiece");
-        ScatteredStructure.register(KIND, world -> generates() && world.provider.getDimension() == 0 && FlatWorlds.structure(world, KIND)
+        ScatteredStructure.register(KIND, world -> generates() && (world.provider.getDimension() == 0 || com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world)) && FlatWorlds.structure(world, KIND)
                 ? new AbandonedCampStructure() : null);
         List<String> ids = new ArrayList<String>();
         for (CampSettings.Variant v : CampSettings.get().variants) {

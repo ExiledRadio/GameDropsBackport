@@ -59,11 +59,16 @@ public final class IceCaves {
         return ModConfig.iceCaves.enabled;
     }
 
+    /** Not in a world data packs make: it lays its own, or has none. */
     public static boolean generates(World world) {
-        return enabled() && world.provider.getDimension() == 0 && !world.isRemote;
+        return enabled() && world.provider.getDimension() == 0 && !world.isRemote
+                && !com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world);
     }
 
     public static boolean at(World world, BlockPos pos) {
+        if (enabled() && !world.isRemote && com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world)) {
+            return IceCavesContent.biome != null && com.exiledradio.backportcore.worldgen.UndergroundBiomes.biomeAt(world, pos) == IceCavesContent.biome;
+        }
         if (!generates(world)) {
             return false;
         }
@@ -83,7 +88,8 @@ public final class IceCaves {
             x &= ~3;
             z &= ~3;
         }
-        long key = (long) x << 32 | (z & 0xFFFFFFFFL);
+        // Mixed: a Long's own hash is its halves' xor, the same for most columns near each other.
+        long key = ((long) x << 32 | (z & 0xFFFFFFFFL)) * 0x9E3779B97F4A7C15L;
         Map<Long, boolean[]> cache;
         synchronized (MASKS) {
             cache = MASKS.get(world);

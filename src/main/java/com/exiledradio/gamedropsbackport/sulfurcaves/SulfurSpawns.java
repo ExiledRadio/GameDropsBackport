@@ -28,6 +28,8 @@ public final class SulfurSpawns {
         World world = event.getWorld();
         EnumCreatureType type = event.getType();
         if ((type != EnumCreatureType.MONSTER && type != EnumCreatureType.AMBIENT) || SulfurCavesContent.biome == null
+                // A world data packs make asks their own biome's lists.
+                || com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world)
                 || !world.isBlockLoaded(event.getPos()) || !SulfurCaves.at(world, event.getPos())) {
             return;
         }

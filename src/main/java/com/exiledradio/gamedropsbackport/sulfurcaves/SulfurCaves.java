@@ -57,12 +57,17 @@ public final class SulfurCaves {
     }
 
     /** @return true if this world can have sulfur caves at all: the overworld, with the stream on */
+    /** Not in a world data packs make: it lays its own, or has none. */
     public static boolean generates(World world) {
-        return enabled() && world.provider.getDimension() == 0 && !world.isRemote;
+        return enabled() && world.provider.getDimension() == 0 && !world.isRemote
+                && !com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world);
     }
 
     /** @return true if this block is in the sulfur caves (server side) */
     public static boolean at(World world, BlockPos pos) {
+        if (enabled() && !world.isRemote && com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world)) {
+            return SulfurCavesContent.biome != null && com.exiledradio.backportcore.worldgen.UndergroundBiomes.biomeAt(world, pos) == SulfurCavesContent.biome;
+        }
         if (!generates(world)) {
             return false;
         }
@@ -87,7 +92,7 @@ public final class SulfurCaves {
             x &= ~3;
             z &= ~3;
         }
-        long key = (long) x << 32 | (z & 0xFFFFFFFFL);
+        long key = ((long) x << 32 | (z & 0xFFFFFFFFL)) * 0x9E3779B97F4A7C15L;
         Map<Long, boolean[]> cache;
         synchronized (MASKS) {
             cache = MASKS.get(world);
@@ -308,7 +313,7 @@ public final class SulfurCaves {
      *     server thread with the ice caves' mask, same profile).
      */
     public static String[] modernColumn(World world, int x, int z, int min, int height) {
-        long key = (long) x << 32 | (z & 0xFFFFFFFFL);
+        long key = ((long) x << 32 | (z & 0xFFFFFFFFL)) * 0x9E3779B97F4A7C15L;
         Map<Long, String[]> cache;
         synchronized (COLUMNS) {
             cache = COLUMNS.get(world);

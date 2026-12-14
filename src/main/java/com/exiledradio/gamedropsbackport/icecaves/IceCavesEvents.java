@@ -43,7 +43,8 @@ public final class IceCavesEvents {
     public void potentialSpawns(net.minecraftforge.event.world.WorldEvent.PotentialSpawns event) {
         net.minecraft.entity.EnumCreatureType type = event.getType();
         if ((type != net.minecraft.entity.EnumCreatureType.MONSTER && type != net.minecraft.entity.EnumCreatureType.AMBIENT)
-                || IceCavesContent.biome == null || !event.getWorld().isBlockLoaded(event.getPos())
+                // A world data packs make asks their own biome's lists.
+                || IceCavesContent.biome == null || com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(event.getWorld()) || !event.getWorld().isBlockLoaded(event.getPos())
                 || !IceCaves.at(event.getWorld(), event.getPos())) {
             return;
         }

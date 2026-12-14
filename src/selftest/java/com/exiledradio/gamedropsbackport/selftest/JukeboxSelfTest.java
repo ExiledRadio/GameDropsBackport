@@ -67,21 +67,21 @@ final class JukeboxSelfTest implements SelfTest {
         check.ok(chest.getStackInSlot(2).isEmpty(), "its slot is empty");
         check.ok(w.getBlockState(at).getValue(BlockJukebox.HAS_RECORD), "the jukebox shows a disc");
         // The song ends: the cat disc goes into Flurry's slot and Flurry plays.
-        jukebox.getTileData().setLong("gamedropsbackport:song_started", w.getTotalWorldTime() - 185 * 20);
+        jukebox.getTileData().setLong("gamedropsbackport:song_started", w.getTotalWorldTime() - (185 * 20 + 20));
         tick(w, at);
         check.ok(jukebox.getRecord().getItem() == JukeboxContent.flurry, "at the song's end the next disc plays");
         check.ok(chest.getStackInSlot(9).getItem() == Items.RECORD_CAT, "the played disc takes its place");
         jukebox.getTileData().setLong("gamedropsbackport:song_started", w.getTotalWorldTime() - 100);
         tick(w, at);
         check.ok(jukebox.getRecord().getItem() == JukeboxContent.flurry, "mid-song nothing changes");
-        jukebox.getTileData().setLong("gamedropsbackport:song_started", w.getTotalWorldTime() - 154 * 20);
+        jukebox.getTileData().setLong("gamedropsbackport:song_started", w.getTotalWorldTime() - (154 * 20 + 20));
         tick(w, at);
         check.ok(jukebox.getRecord().getItem() == Items.RECORD_CAT, "it loops back to the cat disc");
         check.ok(chest.getStackInSlot(9).getItem() == JukeboxContent.flurry, "Flurry back in slot 9");
         for (int i = 0; i < 27; i++) {
             chest.setInventorySlotContents(i, ItemStack.EMPTY);
         }
-        jukebox.getTileData().setLong("gamedropsbackport:song_started", w.getTotalWorldTime() - 185 * 20);
+        jukebox.getTileData().setLong("gamedropsbackport:song_started", w.getTotalWorldTime() - (185 * 20 + 20));
         tick(w, at);
         check.ok(jukebox.getRecord().getItem() == Items.RECORD_CAT, "with no other disc the same one plays again");
         check.eq(w.getTotalWorldTime(), jukebox.getTileData().getLong("gamedropsbackport:song_started"), "and starts over");

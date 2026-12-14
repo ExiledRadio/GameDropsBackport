@@ -1,8 +1,10 @@
 package com.exiledradio.gamedropsbackport.jukebox;
 
+import com.exiledradio.backportcore.datapack.registry.JukeboxSongs;
 import com.exiledradio.backportcore.gameevent.GameEvent;
 import com.exiledradio.backportcore.gameevent.GameEventContext;
 import com.exiledradio.backportcore.gameevent.GameEvents;
+import com.exiledradio.backportcore.mechanics.Jukeboxes;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockChest;
 import net.minecraft.block.BlockJukebox;
@@ -41,7 +43,8 @@ import java.util.Map;
  * </ul>
  * 1.12.2's jukebox doesn't know when a song ends; 26.4's lengths ({@code jukebox_song/*.json}) tell it, by the disc's
  * song name ({@code record_13}'s 13, {@code music_disc_otherside}'s otherside). A disc with no known length (another
- * mod's) never ends, as in 1.12.2. Checked every tick, for the jukeboxes in loaded chunks.
+ * mod's) never ends, as in 1.12.2. Checked every tick, for the jukeboxes in loaded chunks. Any stack with a
+ * {@code jukebox_playable} song is a disc here too (Backport Core's {@code Jukeboxes} plays it).
  */
 public final class Playlists {
 
@@ -81,13 +84,12 @@ public final class Playlists {
         if (disc.isEmpty()) {
             return -1;
         }
-        String id = com.exiledradio.backportcore.datapack.registry.JukeboxSongs.songId(disc.getItem());
-        if (id != null && com.exiledradio.backportcore.datapack.registry.JukeboxSongs.REGISTRY.fromPack(id)) {
-            return com.exiledradio.backportcore.datapack.registry.JukeboxSongs.lengthTicks(disc);
+        if (JukeboxSongs.custom(disc)) {
+            return JukeboxSongs.lengthTicks(disc);
         }
         String song = song(disc.getItem());
         Float s = song == null ? null : LENGTHS.get(song);
-        return s != null ? (int) (s * 20.0F) : com.exiledradio.backportcore.datapack.registry.JukeboxSongs.lengthTicks(disc);
+        return s != null ? (int) (s * 20.0F) : JukeboxSongs.lengthTicks(disc);
     }
 
     /** {@code #jukebox_containers}: chests, trapped chests and any mod's copper chests. */
@@ -123,7 +125,7 @@ public final class Playlists {
         for (int offset = 1; offset <= size; offset++) {
             int slot = (from + offset) % size;
             ItemStack s = chest.getStackInSlot(slot);
-            if (!s.isEmpty() && s.getItem() instanceof ItemRecord) {
+            if (JukeboxSongs.playable(s)) {
                 return slot;
             }
         }
@@ -155,15 +157,10 @@ public final class Playlists {
     }
 
     private static void play(World world, BlockPos pos, BlockJukebox.TileEntityJukebox jukebox, ItemStack disc) {
-        jukebox.setRecord(disc);
-        IBlockState state = world.getBlockState(pos);
-        if (!state.getValue(BlockJukebox.HAS_RECORD)) {
-            world.setBlockState(pos, state.withProperty(BlockJukebox.HAS_RECORD, true), 2);
-        }
+        // Puts it in and starts it on clients (stopping what played before).
+        Jukeboxes.insert(world, pos, disc);
         jukebox.getTileData().setLong(STARTED, world.getTotalWorldTime());
         jukebox.markDirty();
-        // Level event 1010 starts the disc on clients (stopping what played before).
-        world.playEvent(null, 1010, pos, Item.getIdFromItem(disc.getItem()));
     }
 
     /** Every jukebox in loaded chunks, every tick, on the server. */
@@ -215,7 +212,7 @@ public final class Playlists {
                 return;
             }
             int length = lengthTicks(record);
-            if (length > 0 && world.getTotalWorldTime() - data.getLong(STARTED) >= length) {
+            if (length > 0 && world.getTotalWorldTime() - data.getLong(STARTED) >= length + Jukeboxes.END_PADDING) {
                 advance(world, pos, jukebox, chest, true);
             }
         }

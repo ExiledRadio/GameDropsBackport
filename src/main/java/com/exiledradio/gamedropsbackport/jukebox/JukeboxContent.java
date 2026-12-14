@@ -50,6 +50,7 @@ public final class JukeboxContent {
             return;
         }
         MinecraftForge.EVENT_BUS.register(new Playlists.Events());
+        com.exiledradio.backportcore.mechanics.Jukeboxes.playlists((world, pos) -> Playlists.playlistChest(world, pos) != null);
         MinecraftForge.EVENT_BUS.register(new Loot());
     }
 

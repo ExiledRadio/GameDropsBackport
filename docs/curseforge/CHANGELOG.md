@@ -7,6 +7,7 @@ Matches the full release of 26.4.
 *   Data pack advancements can test for a bucketed sulfur cube.
 *   Ice and sulfur caves are not added to dimensions a data pack generates, as in 26.4.
 *   Fixed: data packs' structures were missing most colors of wool and concrete stairs and slabs, such as the gray wool on tents. New chunks only.
+*   26.x's sounds: ender chests, chickens and putting out fire are quieter, and dyeing a wolf's or cat's collar makes a sound. Setting: Core's Newer Sounds (on).
 *   Needs Backport Core 1.9.0 or later.
 
 # 1.3.1

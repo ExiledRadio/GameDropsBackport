@@ -573,3 +573,6 @@ config.gamedropsbackport.changes.frostedIceVibrations=Вибрации тало�
 config.gamedropsbackport.changes.snowballKnockback=Отбрасывание снежками
 config.gamedropsbackport.changes.steeringBoost=Ускорение верхом
 config.gamedropsbackport.changes.dragonPerchThrown=Сидящий дракон не замечает брошенного
+
+# --- sounds ---
+subtitles.gamedropsbackport.item.dye.use=Краситель нанесён

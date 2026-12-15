@@ -573,3 +573,6 @@ config.gamedropsbackport.changes.frostedIceVibrations=Trillingen van gerijpt ijs
 config.gamedropsbackport.changes.snowballKnockback=Terugslag van sneeuwballen
 config.gamedropsbackport.changes.steeringBoost=Rijversnelling
 config.gamedropsbackport.changes.dragonPerchThrown=Zittende draak negeert gegooide dingen
+
+# --- sounds ---
+subtitles.gamedropsbackport.item.dye.use=Kleurstof verft

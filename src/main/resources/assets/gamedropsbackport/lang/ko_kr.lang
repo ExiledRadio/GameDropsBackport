@@ -573,3 +573,6 @@ config.gamedropsbackport.changes.frostedIceVibrations=살얼음 진동
 config.gamedropsbackport.changes.snowballKnockback=눈덩이 밀치기
 config.gamedropsbackport.changes.steeringBoost=탑승 가속
 config.gamedropsbackport.changes.dragonPerchThrown=앉은 드래곤은 던진 것을 무시
+
+# --- sounds ---
+subtitles.gamedropsbackport.item.dye.use=염료를 묻힘

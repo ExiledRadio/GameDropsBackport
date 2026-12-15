@@ -573,3 +573,6 @@ config.gamedropsbackport.changes.frostedIceVibrations=霜冰震動
 config.gamedropsbackport.changes.snowballKnockback=雪球擊退
 config.gamedropsbackport.changes.steeringBoost=騎乘加速
 config.gamedropsbackport.changes.dragonPerchThrown=棲息的龍無視投擲物
+
+# --- sounds ---
+subtitles.gamedropsbackport.item.dye.use=染色

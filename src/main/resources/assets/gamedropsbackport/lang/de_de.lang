@@ -573,3 +573,6 @@ config.gamedropsbackport.changes.frostedIceVibrations=Frosteis-Vibrationen
 config.gamedropsbackport.changes.snowballKnockback=Schneeball-Rückstoß
 config.gamedropsbackport.changes.steeringBoost=Reit-Schub
 config.gamedropsbackport.changes.dragonPerchThrown=Sitzender Drache ignoriert Geworfenes
+
+# --- sounds ---
+subtitles.gamedropsbackport.item.dye.use=Farbstoff färbt

@@ -573,3 +573,6 @@ config.gamedropsbackport.changes.frostedIceVibrations=Kırağı Titreşimleri
 config.gamedropsbackport.changes.snowballKnockback=Kar Topu Geri Tepmesi
 config.gamedropsbackport.changes.steeringBoost=Binek Hızlandırması
 config.gamedropsbackport.changes.dragonPerchThrown=Konan Ejderha Atılanları Yok Sayar
+
+# --- sounds ---
+subtitles.gamedropsbackport.item.dye.use=Boya lekeledi

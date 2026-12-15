@@ -3001,5 +3001,25 @@
       }
     ],
     "subtitle": "subtitles.gamedropsbackport.block.ice.ambient"
+  },
+  "item.dye.use": {
+    "sounds": [
+      {
+        "name": "gamedropsbackport:item/dye/dye"
+      },
+      {
+        "name": "gamedropsbackport:item/dye/dye",
+        "pitch": 0.9
+      },
+      {
+        "name": "gamedropsbackport:item/dye/dye",
+        "pitch": 0.95
+      },
+      {
+        "name": "gamedropsbackport:item/dye/dye",
+        "pitch": 1.1
+      }
+    ],
+    "subtitle": "subtitles.gamedropsbackport.item.dye.use"
   }
 }

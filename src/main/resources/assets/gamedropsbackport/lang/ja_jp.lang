@@ -573,3 +573,6 @@ config.gamedropsbackport.changes.frostedIceVibrations=薄氷の振動
 config.gamedropsbackport.changes.snowballKnockback=雪玉のノックバック
 config.gamedropsbackport.changes.steeringBoost=騎乗ブースト
 config.gamedropsbackport.changes.dragonPerchThrown=止まっているドラゴンは投げ物を無視
+
+# --- sounds ---
+subtitles.gamedropsbackport.item.dye.use=染料で染色する

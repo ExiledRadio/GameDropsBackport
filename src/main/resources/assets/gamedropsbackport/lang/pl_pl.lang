@@ -573,3 +573,6 @@ config.gamedropsbackport.changes.frostedIceVibrations=Wibracje oszronionego lodu
 config.gamedropsbackport.changes.snowballKnockback=Odrzut od śnieżek
 config.gamedropsbackport.changes.steeringBoost=Przyspieszenie przy jeździe
 config.gamedropsbackport.changes.dragonPerchThrown=Siedzący smok ignoruje rzucane rzeczy
+
+# --- sounds ---
+subtitles.gamedropsbackport.item.dye.use=Barwnik barwi

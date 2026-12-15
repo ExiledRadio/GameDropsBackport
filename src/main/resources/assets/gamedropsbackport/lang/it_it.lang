@@ -573,3 +573,6 @@ config.gamedropsbackport.changes.frostedIceVibrations=Vibrazioni del gelo
 config.gamedropsbackport.changes.snowballKnockback=Contraccolpo delle palle di neve
 config.gamedropsbackport.changes.steeringBoost=Spinta in sella
 config.gamedropsbackport.changes.dragonPerchThrown=Il drago appollaiato ignora i lanci
+
+# --- sounds ---
+subtitles.gamedropsbackport.item.dye.use=Colorante tinge

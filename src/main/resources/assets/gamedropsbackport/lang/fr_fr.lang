@@ -573,3 +573,6 @@ config.gamedropsbackport.changes.frostedIceVibrations=Vibrations de la glace giv
 config.gamedropsbackport.changes.snowballKnockback=Recul des boules de neige
 config.gamedropsbackport.changes.steeringBoost=Accélération en monture
 config.gamedropsbackport.changes.dragonPerchThrown=Le dragon posé ignore les projectiles lancés
+
+# --- sounds ---
+subtitles.gamedropsbackport.item.dye.use=Teinture qui teint

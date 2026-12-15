@@ -572,3 +572,6 @@ config.gamedropsbackport.changes.frostedIceVibrations=Frosted Ice Vibrations
 config.gamedropsbackport.changes.snowballKnockback=Snowball Knockback
 config.gamedropsbackport.changes.steeringBoost=Steering Boost
 config.gamedropsbackport.changes.dragonPerchThrown=Perching Dragon Ignores Thrown Things
+
+# --- sounds ---
+subtitles.gamedropsbackport.item.dye.use=Dye stains

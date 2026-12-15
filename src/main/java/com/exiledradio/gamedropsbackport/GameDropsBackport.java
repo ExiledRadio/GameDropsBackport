@@ -60,6 +60,7 @@ public final class GameDropsBackport {
         BackportSettings.register(MOD_ID, ModConfig.class);
         com.exiledradio.gamedropsbackport.frostbite.VanillaIds.registerFixes();
         com.exiledradio.gamedropsbackport.network.NetworkHandler.init();
+        com.exiledradio.gamedropsbackport.changes.VanillaSounds.init();
         com.exiledradio.gamedropsbackport.sulfur.SulfurContent.preInit();
         com.exiledradio.gamedropsbackport.poplar.PoplarContent.preInit(event.getSide().isClient());
         // Boats are Backport Core's (boat/); ours saved before load as Core's.

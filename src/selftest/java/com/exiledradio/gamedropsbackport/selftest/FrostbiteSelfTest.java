@@ -73,6 +73,7 @@ final class FrostbiteSelfTest implements SelfTest {
         }
         check.ok(balls > 400 && balls < 600, "frostbite: about 25% hold an ice ball (" + balls + "/2000)");
         intervals(check, w);
+        reinforcements(check, w, at.add(160, 0, 0));
 
         // Freezing on a pig: 1 a tick, held, 1.5 damage at full.
         EntityPig pig = new EntityPig(w);
@@ -165,6 +166,55 @@ final class FrostbiteSelfTest implements SelfTest {
         check.ok(hunter != null && hunter.getCriteria().containsKey("gamedropsbackport:frostbite"), "Monster Hunter counts the frostbite");
         Advancement hunted = w.getMinecraftServer().getAdvancementManager().getAdvancement(new ResourceLocation("adventure/kill_all_mobs"));
         check.ok(hunted != null && hunted.getCriteria().containsKey("gamedropsbackport:frostbite"), "Monsters Hunted needs the frostbite");
+    }
+
+    /** Reinforcements by 26.4's rule: Hard, an attacker, the caller's chance. Burning ones doubled every second (issue 2). */
+    private static void reinforcements(Check check, WorldServer w, BlockPos at) {
+        net.minecraft.world.EnumDifficulty old = w.getDifficulty();
+        boolean spawning = w.getGameRules().getBoolean("doMobSpawning");
+        w.getGameRules().setOrCreateGameRule("doMobSpawning", "true");
+        EntityFrostbite f = new EntityFrostbite(w);
+        f.setPosition(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        EntityPig foe = new EntityPig(w);
+        w.getWorldInfo().setDifficulty(net.minecraft.world.EnumDifficulty.HARD);
+        check.ok(!called(f, null, 1.0D), "frostbite: no reinforcement without an attacker (daylight, lava)");
+        check.ok(!called(f, foe, 0.0D), "frostbite: no reinforcement at chance 0");
+        check.ok(called(f, foe, 1.0D), "frostbite: Hard, an attacker, chance 1: a frostbite comes");
+        w.getGameRules().setOrCreateGameRule("doMobSpawning", "false");
+        check.ok(!called(f, foe, 1.0D), "frostbite: no reinforcement with doMobSpawning off");
+        w.getGameRules().setOrCreateGameRule("doMobSpawning", "true");
+        w.getWorldInfo().setDifficulty(net.minecraft.world.EnumDifficulty.NORMAL);
+        check.ok(!called(f, foe, 1.0D), "frostbite: no reinforcement on Normal");
+
+        // The real thing: a dark hall, one frostbite burned 30 times.
+        w.getWorldInfo().setDifficulty(net.minecraft.world.EnumDifficulty.HARD);
+        for (BlockPos p : BlockPos.getAllInBox(at.add(-20, -1, -20), at.add(20, -1, 20))) {
+            w.setBlockState(p, Blocks.STONE.getDefaultState(), 2);
+            w.setBlockState(p.up(4), Blocks.STONE.getDefaultState(), 2);
+        }
+        w.spawnEntity(f);
+        for (int i = 0; i < 30; i++) {
+            f.hurtResistantTime = 0;
+            f.setHealth(f.getMaxHealth());
+            f.attackEntityFrom(net.minecraft.util.DamageSource.ON_FIRE, 1.0F);
+        }
+        java.util.List<EntityZombie> all = w.getEntitiesWithinAABB(EntityZombie.class, new net.minecraft.util.math.AxisAlignedBB(at).grow(45));
+        check.eq(1, all.size(), "one frostbite burned 30 times is still one frostbite");
+        for (EntityZombie z : all) {
+            z.setDead();
+        }
+        for (BlockPos p : BlockPos.getAllInBox(at.add(-20, -1, -20), at.add(20, -1, 20))) {
+            w.setBlockToAir(p);
+            w.setBlockToAir(p.up(4));
+        }
+        w.getGameRules().setOrCreateGameRule("doMobSpawning", String.valueOf(spawning));
+        w.getWorldInfo().setDifficulty(old);
+    }
+
+    private static boolean called(EntityFrostbite f, net.minecraft.entity.EntityLivingBase foe, double chance) {
+        net.minecraftforge.event.entity.living.ZombieEvent.SummonAidEvent e = net.minecraftforge.event.ForgeEventFactory.fireZombieSummonAid(f, f.world,
+                (int) f.posX, (int) f.posY, (int) f.posZ, foe, chance);
+        return e.getResult() == net.minecraftforge.fml.common.eventhandler.Event.Result.ALLOW && e.getCustomSummonedAid() instanceof EntityFrostbite;
     }
 
     private static void intervals(Check check, WorldServer w) {

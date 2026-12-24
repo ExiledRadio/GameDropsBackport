@@ -1,3 +1,7 @@
+# 1.4.1
+
+*   Fixed: a frostbite that took damage always called another one, on every difficulty, so frostbites burning in daylight multiplied by the hundreds. They now call help as zombies do: on Hard, when attacked, by chance.
+
 # 1.4.0
 
 Matches the full release of 26.4.

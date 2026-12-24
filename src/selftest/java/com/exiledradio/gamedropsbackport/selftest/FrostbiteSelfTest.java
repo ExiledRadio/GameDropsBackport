@@ -192,14 +192,18 @@ final class FrostbiteSelfTest implements SelfTest {
             w.setBlockState(p, Blocks.STONE.getDefaultState(), 2);
             w.setBlockState(p.up(4), Blocks.STONE.getDefaultState(), 2);
         }
+        net.minecraft.util.math.AxisAlignedBB hall = new net.minecraft.util.math.AxisAlignedBB(at).grow(45);
+        java.util.List<EntityZombie> before = w.getEntitiesWithinAABB(EntityZombie.class, hall);
         w.spawnEntity(f);
         for (int i = 0; i < 30; i++) {
             f.hurtResistantTime = 0;
             f.setHealth(f.getMaxHealth());
             f.attackEntityFrom(net.minecraft.util.DamageSource.ON_FIRE, 1.0F);
         }
-        java.util.List<EntityZombie> all = w.getEntitiesWithinAABB(EntityZombie.class, new net.minecraft.util.math.AxisAlignedBB(at).grow(45));
-        check.eq(1, all.size(), "one frostbite burned 30 times is still one frostbite");
+        java.util.List<EntityZombie> all = w.getEntitiesWithinAABB(EntityZombie.class, hall);
+        all.removeAll(before); // other tests' zombies
+        com.exiledradio.gamedropsbackport.GameDropsBackport.LOGGER.info("SELFTEST frostbite hall: there before {}, new {}", names(before), names(all));
+        check.eq(1, all.size(), "one frostbite burned 30 times is still one frostbite (" + before.size() + " zombies were there before: " + names(before) + "; now " + names(all) + ")");
         for (EntityZombie z : all) {
             z.setDead();
         }
@@ -209,6 +213,14 @@ final class FrostbiteSelfTest implements SelfTest {
         }
         w.getGameRules().setOrCreateGameRule("doMobSpawning", String.valueOf(spawning));
         w.getWorldInfo().setDifficulty(old);
+    }
+
+    private static String names(java.util.List<EntityZombie> list) {
+        java.util.Map<String, Integer> n = new java.util.TreeMap<>();
+        for (EntityZombie z : list) {
+            n.merge(z.getClass().getSimpleName(), 1, Integer::sum);
+        }
+        return n.toString();
     }
 
     private static boolean called(EntityFrostbite f, net.minecraft.entity.EntityLivingBase foe, double chance) {
